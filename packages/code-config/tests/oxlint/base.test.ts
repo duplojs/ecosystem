@@ -35,6 +35,14 @@ describe("base import rules", () => {
 			expected: "import * as DContainer from \"@duplojs/lang/container\";\nDContainer;",
 		},
 		{
+			code: "import { CT } from \"@duplojs/lang\";\nCT;",
+			expected: "import * as DContainer from \"@duplojs/lang/container\";\nDContainer;",
+		},
+		{
+			code: "import { CT, pipe } from \"@duplojs/lang\";\npipe(CT);",
+			expected: "import * as DCommon from \"@duplojs/lang/common\";\nimport * as DContainer from \"@duplojs/lang/container\";\nDCommon.pipe(DContainer);",
+		},
+		{
 			code: "import * as Container from \"@duplojs/lang/container\";\nContainer;",
 			expected: "import * as DContainer from \"@duplojs/lang/container\";\nDContainer;",
 		},

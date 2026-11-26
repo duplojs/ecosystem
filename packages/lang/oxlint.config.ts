@@ -95,6 +95,7 @@ export default oxlint.defineConfig({
 									"DInvocation",
 									"DPath",
 									"DPrinter",
+									"CT",
 									"DContainer",
 								],
 							},
