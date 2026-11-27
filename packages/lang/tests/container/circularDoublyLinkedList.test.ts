@@ -302,6 +302,38 @@ describe("createCircularDoublyLinkedList", () => {
 		});
 	});
 
+	describe("clear", () => {
+		it("empties the list and allows it to be cleared again and reused", () => {
+			const list = DContainer.createCircularDoublyLinkedList([1, 2, 3]);
+			const result = list.clear();
+
+			type _CheckResult = DCommon.ExpectType<typeof result, void, "strict">;
+
+			expect(result).toBeUndefined();
+			expect(list.firstNode).toBeUndefined();
+			expect([...list]).toStrictEqual([]);
+			expect(list.length).toBe(0);
+			expect(list.first()).toBeUndefined();
+			expect(list.last()).toBeUndefined();
+			expect(list.pop()).toBeUndefined();
+			expect(list.shift()).toBeUndefined();
+
+			list.clear();
+			expect(list.length).toBe(0);
+			expect([...list]).toStrictEqual([]);
+
+			list.add(5);
+			list.prepend(4);
+			expect([...list]).toStrictEqual([4, 5]);
+			expect(list.length).toBe(2);
+			expect(list.firstNode!.next.previous).toBe(list.firstNode);
+			expect(list.firstNode!.previous.next).toBe(list.firstNode);
+			expect(list.shift()).toBe(4);
+			expect(list.pop()).toBe(5);
+			expect(list.length).toBe(0);
+		});
+	});
+
 	describe("first and last", () => {
 		it("returns undefined at both ends of an empty list", () => {
 			const list = DContainer.createCircularDoublyLinkedList<number>();

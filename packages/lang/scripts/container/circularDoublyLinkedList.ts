@@ -81,7 +81,7 @@ export interface CircularDoublyLinkedList<
 	shift(): GenericValue | undefined;
 	first(): GenericValue | undefined;
 	last(): GenericValue | undefined;
-
+	clear(): void;
 }
 
 class _CircularDoublyLinkedList implements Record<
@@ -156,6 +156,11 @@ class _CircularDoublyLinkedList implements Record<
 
 	public last() {
 		return this.firstNode?.previous.value;
+	}
+
+	public clear() {
+		this.length = 0;
+		this.firstNode = undefined;
 	}
 
 	public [Symbol.iterator]() {
