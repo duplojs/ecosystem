@@ -43,13 +43,13 @@ describe("createMap", () => {
 		expect([...map]).toStrictEqual([["first", 3], ["second", 2]]);
 	});
 
-	it("adds and replaces entries without returning the mutable container", () => {
+	it("adds and replaces entries using the native method", () => {
 		const map = DContainer.createMap<string, number>([["first", 1], ["second", 2]]);
 		const result = map.set("first", 3);
 
 		type _CheckResult = DCommon.ExpectType<typeof result, void, "strict">;
 
-		expect(result).toBeUndefined();
+		expect(result).toBe(map);
 		expect(map.get("first")).toBe(3);
 		expect(map.has("first")).toBe(true);
 		expect(map.size).toBe(2);
@@ -146,7 +146,7 @@ describe("createMap", () => {
 		expect(second.next().done).toBe(true);
 	});
 
-	it("limits the public API and offers a readonly view of the current state", () => {
+	it("limits the native map interface and offers a readonly view of the current state", () => {
 		const map = DContainer.createMap<string, number>();
 		const readonlyMap: DContainer.ReadonlyMap<string, number | boolean> = map;
 
@@ -162,9 +162,12 @@ describe("createMap", () => {
 
 		expect(widenedValue).toBe(map);
 		expect(widenedKey).toBe(map);
-		expect(map).not.toBeInstanceOf(Map);
-		expect(map).not.toHaveProperty("clear");
-		expect(map).not.toHaveProperty("forEach");
+		expect(map).toBeInstanceOf(Map);
+		expect(map.get).toBe(Map.prototype.get);
+		expect(map.has).toBe(Map.prototype.has);
+		expect(map.set).toBe(Map.prototype.set);
+		expect(map.delete).toBe(Map.prototype.delete);
+		expect(map[Symbol.iterator]).toBe(Map.prototype[Symbol.iterator]);
 		map.set("first", 1);
 		expect(readonlyMap.get("first")).toBe(1);
 		expect(readonlyMap.size).toBe(1);

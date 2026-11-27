@@ -18,40 +18,10 @@ export interface Set<
 	readonly delete: DCommon.Forward<(value: GenericValue) => boolean>;
 }
 
-class _Set implements DKind.Remove<Set> {
-	private readonly set: globalThis.Set<unknown>;
-
-	public constructor(values?: Iterable<unknown>) {
-		this.set = new globalThis.Set(values);
-	}
-
-	public get size() {
-		return this.set.size;
-	}
-
-	public has(value: unknown) {
-		return this.set.has(value);
-	}
-
-	public add(value: unknown): void {
-		this.set.add(value);
-	}
-
-	public delete(value: unknown) {
-		return this.set.delete(value);
-	}
-
-	public [Symbol.iterator]() {
-		return this.set[Symbol.iterator]();
-	}
-
-	public [setKind.runTimeKey] = null;
-}
-
 export function createSet<
 	GenericValue extends unknown = unknown,
 >(
 	values?: Iterable<GenericValue>,
 ): Set<GenericValue> {
-	return new _Set(values) as never;
+	return setKind.setTo(new globalThis.Set(values), null);
 }

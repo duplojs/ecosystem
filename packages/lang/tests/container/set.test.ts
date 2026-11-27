@@ -39,13 +39,13 @@ describe("createSet", () => {
 		expect(set.size).toBe(2);
 	});
 
-	it("adds values without returning the mutable container or moving duplicates", () => {
+	it("adds values using the native method without moving duplicates", () => {
 		const set = DContainer.createSet([1, 2]);
 		const result = set.add(1);
 
 		type _CheckResult = DCommon.ExpectType<typeof result, void, "strict">;
 
-		expect(result).toBeUndefined();
+		expect(result).toBe(set);
 		expect(set.size).toBe(2);
 		set.add(3);
 		expect(set.has(3)).toBe(true);
@@ -156,7 +156,7 @@ describe("createSet", () => {
 		expect(second.next().done).toBe(true);
 	});
 
-	it("limits the public API and offers a readonly view of the current state", () => {
+	it("limits the native set interface and offers a readonly view of the current state", () => {
 		const set = DContainer.createSet<number>();
 		const readonlySet: DContainer.ReadonlySet<number> = set;
 
@@ -169,9 +169,11 @@ describe("createSet", () => {
 		const widened: DContainer.Set<number | string> = set;
 
 		expect(widened).toBe(set);
-		expect(set).not.toBeInstanceOf(Set);
-		expect(set).not.toHaveProperty("clear");
-		expect(set).not.toHaveProperty("forEach");
+		expect(set).toBeInstanceOf(Set);
+		expect(set.has).toBe(Set.prototype.has);
+		expect(set.add).toBe(Set.prototype.add);
+		expect(set.delete).toBe(Set.prototype.delete);
+		expect(set[Symbol.iterator]).toBe(Set.prototype[Symbol.iterator]);
 		set.add(1);
 		expect(readonlySet.has(1)).toBe(true);
 		expect(readonlySet.size).toBe(1);
