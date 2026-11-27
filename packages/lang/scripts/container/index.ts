@@ -4,3 +4,4 @@ export * from "./kind";
 export * from "./map";
 export * from "./queue";
 export * from "./set";
+export * from "./stack";
