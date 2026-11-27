@@ -339,12 +339,7 @@ export const baseRules = defineRules({
 		"error",
 		"always",
 	],
-	"max-params": [
-		"error",
-		{
-			max: 4,
-		},
-	],
+	"max-params": "off",
 	"no-array-constructor": "error",
 	"no-dupe-class-members": "error",
 	"no-empty-function": "warn",
