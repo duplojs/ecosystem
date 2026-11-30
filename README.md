@@ -19,4 +19,4 @@ DuploJS is an ecosystem of TypeScript libraries built on functional programming 
 
 ## Packages in development
 
-- [`@duploadjs/BITE`](packages/bite): experimental streaming binary transfer protocol.
+- [`@duplojs/BITE`](packages/bite): experimental streaming binary transfer protocol.
