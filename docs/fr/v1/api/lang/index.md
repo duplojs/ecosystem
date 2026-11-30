@@ -1,13 +1,33 @@
 ---
 title: "Lang — référence API DuploJS"
 description: "Référence des primitives fonctionnelles de @duplojs/lang pour composer des transformations et manipuler les données."
-outline: [2, 3]
+outline: 2
+lastUpdated: false
 pageClass: docs-layout-api-index
+prev:
+  text: "Référence API"
+  link: "/fr/v1/api/"
+next:
+  text: "String"
+  link: "/fr/v1/api/lang/string/"
 ---
 
 # Lang
 
-`@duplojs/lang` regroupe les primitives fonctionnelles communes de l'ecosysteme.
+`@duplojs/lang` rassemble les primitives fonctionnelles communes de l’écosystème. Ses domaines aident à transformer les données, composer des traitements et exprimer leurs garanties dans les types.
 
-- [Array](/fr/v1/api/lang/array/)
-- [String](/fr/v1/api/lang/string/)
+Les fonctions sont disponibles par sous-export : par exemple, `@duplojs/lang/string` donne accès aux outils du domaine String. Chaque domaine reste utilisable indépendamment de la plateforme.
+
+## Explorer les domaines
+
+### [Array](/fr/v1/api/lang/array/)
+
+Lire, sélectionner et transformer les éléments d’un tableau en conservant les informations de typage utiles.
+
+### [String](/fr/v1/api/lang/string/)
+
+Manipuler, rechercher et vérifier des chaînes de caractères.
+
+### [Either](/fr/v1/api/lang/either/)
+
+Représenter les résultats d’une opération et traiter explicitement leurs différentes issues.

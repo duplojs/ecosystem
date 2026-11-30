@@ -1,0 +1,278 @@
+.duplo-toolbar {
+	display: none;
+}
+
+@media (min-width: 60rem) {
+	.duplo-toolbar {
+		display: block;
+		position: fixed;
+		z-index: calc(var(--vp-z-index-local-nav) + 1);
+		top: var(--vp-nav-height);
+		right: 0;
+		left: 0;
+		height: var(--duplo-toolbar-height);
+		border-bottom: 1px solid var(--duplo-border);
+		background: var(--duplo-surface);
+	}
+
+	.duplo-toolbar-inner {
+		display: flex;
+		align-items: center;
+		height: 100%;
+		margin: 0 var(--duplo-gutter);
+		border-left: 1px solid var(--duplo-border);
+		border-right: 1px solid var(--duplo-border);
+	}
+
+	.duplo-toolbar button {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		gap: 0.55rem;
+		min-height: 40px;
+		padding: 0 1rem;
+		color: var(--vp-c-text-2);
+		font-size: 0.75rem;
+		font-weight: 600;
+	}
+
+	.duplo-toolbar button:hover,
+	.duplo-toolbar button[aria-pressed="true"]:hover {
+		color: var(--vp-c-text-1);
+		background: var(--duplo-surface-muted);
+	}
+
+	.duplo-toolbar button[aria-pressed="false"] {
+		color: var(--vp-c-text-3);
+	}
+
+	.duplo-toolbar .focus-control {
+		margin-left: auto;
+	}
+
+	.panel-icon {
+		width: 16px;
+		height: 14px;
+		border: 1.5px solid currentColor;
+		border-radius: 2px;
+	}
+
+	.panel-icon-left::before,
+	.panel-icon-right::after {
+		display: block;
+		width: 4px;
+		height: 100%;
+		content: "";
+		background: currentColor;
+	}
+
+	.panel-icon-right::after {
+		margin-left: auto;
+	}
+
+	.focus-icon {
+		font-size: 1rem;
+		line-height: 1;
+	}
+}
+
+@media (60rem <= width < 80rem) {
+	.duplo-doc .VPLocalNav {
+		top: calc(var(--vp-nav-height) + var(--duplo-toolbar-height));
+	}
+
+	.duplo-doc .VPLocalNav::before {
+		top: 0;
+	}
+
+	.duplo-doc .VPLocalNav.has-sidebar {
+		padding-left: calc(var(--duplo-gutter) + var(--duplo-sidebar-width));
+	}
+
+	.duplo-doc.duplo-left-closed .VPLocalNav.has-sidebar {
+		padding-left: var(--duplo-gutter);
+	}
+
+	.duplo-toolbar .outline-control,
+	.duplo-toolbar .focus-control {
+		display: none;
+	}
+}
+
+.duplo-breadcrumb {
+	margin-bottom: 2.5rem;
+	font-size: 0.8rem;
+	font-weight: 500;
+	color: var(--vp-c-text-2);
+}
+
+.duplo-breadcrumb ol {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.6rem;
+	padding: 0;
+	list-style: none;
+}
+
+.duplo-breadcrumb li {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.6rem;
+}
+
+.duplo-breadcrumb .separator {
+	color: var(--vp-c-text-3);
+}
+
+.duplo-breadcrumb [aria-current="page"] {
+	color: var(--vp-c-text-1);
+}
+
+.duplo-breadcrumb a:hover {
+	color: var(--vp-c-brand-1);
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}
+
+.duplo-package-switcher {
+	position: relative;
+	margin: 0 0 1.5rem;
+	border: 1px solid var(--duplo-border);
+	border-radius: 4px;
+	background: var(--duplo-surface);
+}
+
+.duplo-package-switcher summary {
+	display: flex;
+	align-items: center;
+	gap: 0.65rem;
+	min-height: 60px;
+	padding: 0.55rem;
+	list-style: none;
+	cursor: pointer;
+}
+
+.duplo-package-switcher summary::-webkit-details-marker {
+	display: none;
+}
+
+.duplo-package-mark {
+	display: grid;
+	width: 32px;
+	height: 32px;
+	place-items: center;
+	background: var(--duplo-yellow);
+	color: #171717;
+	font-family: var(--vp-font-family-mono);
+	font-weight: 800;
+}
+
+.duplo-package-switcher .package-label {
+	display: grid;
+	gap: 0.05rem;
+	line-height: 1.25;
+}
+
+.duplo-package-switcher small {
+	color: var(--vp-c-text-2);
+	font-size: 0.65rem;
+	text-transform: uppercase;
+	letter-spacing: 0.08em;
+}
+
+.duplo-package-switcher strong {
+	font-size: 0.875rem;
+}
+
+.duplo-package-switcher .chevron {
+	margin-left: auto;
+	width: 0.5rem;
+	height: 0.5rem;
+	margin-right: 0.25rem;
+	border-right: 1.5px solid currentColor;
+	border-bottom: 1.5px solid currentColor;
+	transform: rotate(45deg) translateY(-2px);
+	transition: transform 0.18s ease;
+}
+
+.duplo-package-switcher[open] .chevron {
+	transform: rotate(225deg) translate(-1px, -1px);
+}
+
+.duplo-package-switcher ul {
+	margin: 0;
+	padding: 0.35rem;
+	border-top: 1px solid var(--duplo-border);
+	list-style: none;
+}
+
+.duplo-package-switcher a {
+	display: block;
+	padding: 0.5rem;
+	font-size: 0.8rem;
+}
+
+.duplo-package-switcher a:hover,
+.duplo-package-switcher a[aria-current] {
+	background: var(--duplo-surface-muted);
+	color: var(--vp-c-brand-1);
+}
+
+.duplo-doc .VPSidebarItem.is-active > .item .link {
+	font-weight: 700;
+}
+
+/* VitePress hides collapsed lists with display:none; keep them in the grid so
+   their height can transition while the native component controls the state. */
+.duplo-doc .VPSidebarItem.collapsed .items,
+.duplo-doc .VPSidebarItem.collapsible > .items {
+	display: grid;
+}
+
+.duplo-doc .VPSidebarItem.collapsible > .items {
+	grid-template-rows: 1fr;
+	opacity: 1;
+	transition: grid-template-rows 0.18s ease, opacity 0.18s ease, visibility 0.18s;
+}
+
+.duplo-doc .VPSidebarItem.collapsible.collapsed > .items {
+	grid-template-rows: 0fr;
+	opacity: 0;
+	visibility: hidden;
+}
+
+.duplo-doc .VPSidebarItem.collapsible > .items > li {
+	min-height: 0;
+	overflow: hidden;
+}
+
+.duplo-doc .VPSidebarItem.collapsible.level-0 {
+	transition: padding-bottom 0.18s ease;
+}
+
+.duplo-doc .VPSidebar .no-transition .VPSidebarItem.collapsible,
+.duplo-doc .VPSidebar .no-transition .VPSidebarItem.collapsible > .items {
+	transition: none;
+}
+
+@supports (interpolate-size: allow-keywords) {
+	.duplo-package-switcher {
+		interpolate-size: allow-keywords;
+	}
+
+	.duplo-package-switcher::details-content {
+		height: 0;
+		overflow: clip;
+		transition: height 0.18s ease, content-visibility 0.18s allow-discrete;
+	}
+
+	.duplo-package-switcher[open]::details-content {
+		height: auto;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.duplo-package-switcher::details-content {
+		transition: none;
+	}
+}

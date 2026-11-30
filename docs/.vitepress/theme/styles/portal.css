@@ -1,0 +1,133 @@
+.docs-api-portal .VPDoc {
+	padding-top: 4rem;
+}
+
+.docs-api-portal .VPDoc:not(.has-sidebar) .container,
+.docs-api-portal .VPDoc:not(.has-sidebar) .content,
+.docs-api-portal .VPDoc .content-container {
+	max-width: 76rem;
+}
+
+.docs-api-portal .vp-doc h1 {
+	max-width: 18ch;
+	font-size: clamp(2.6rem, 5vw, 4.5rem);
+	line-height: 1.03;
+}
+
+.duplo-portal-label {
+	display: table;
+	margin-bottom: 1.25rem;
+	padding: 0.5rem 0.65rem;
+	background: var(--duplo-yellow);
+	color: #171717;
+	font-family: var(--vp-font-family-mono);
+	font-size: 0.7rem;
+	font-weight: 600;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+}
+
+.docs-api-portal .vp-doc h1 + p {
+	max-width: 58ch;
+	margin: 1.2rem 0 2.5rem;
+	color: var(--vp-c-text-2);
+	font-size: 1.05rem;
+}
+
+.duplo-package-grid {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 1px;
+	border: 1px solid var(--duplo-border);
+	background: var(--duplo-border);
+}
+
+.duplo-package-card {
+	position: relative;
+	display: flex;
+	min-height: 215px;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 0.4rem;
+	overflow: hidden;
+	padding: 1.5rem;
+	background-color: var(--duplo-surface);
+	color: var(--vp-c-text-1) !important;
+	text-decoration: none !important;
+	transition: background-color 0.18s;
+}
+
+.duplo-package-card:hover,
+.duplo-package-card:focus-visible {
+	background-color: var(--duplo-surface-muted);
+}
+
+.duplo-package-card .card-meta {
+	display: flex;
+	width: 100%;
+	align-items: center;
+	justify-content: space-between;
+	margin-bottom: auto;
+	color: var(--vp-c-text-2);
+	font-family: var(--vp-font-family-mono);
+	font-size: 0.65rem;
+	font-weight: 600;
+	letter-spacing: 0.06em;
+}
+
+.duplo-package-card .card-arrow {
+	display: grid;
+	width: 32px;
+	height: 32px;
+	place-items: center;
+	border: 1px solid var(--duplo-border);
+	font-family: var(--vp-font-family-base);
+	font-size: 1rem;
+}
+
+.duplo-package-card:hover .card-arrow {
+	border-color: var(--duplo-yellow);
+	background: var(--duplo-yellow);
+	color: #171717;
+}
+
+.duplo-package-card .card-name {
+	font-size: 1.35rem;
+	font-weight: 700;
+	letter-spacing: -0.03em;
+}
+
+.docs-api-portal .vp-doc .duplo-package-card code {
+	padding: 0;
+	background: none;
+	color: var(--vp-c-brand-1);
+	font-size: 0.75rem;
+}
+
+.duplo-package-card .card-description {
+	max-width: 35ch;
+	margin-top: 0.35rem;
+	color: var(--vp-c-text-2);
+	font-size: 0.82rem;
+	line-height: 1.5;
+}
+
+.duplo-package-card .card-corner {
+	position: absolute;
+	right: 0;
+	bottom: 0;
+	width: 44px;
+	height: 44px;
+	background-image: linear-gradient(135deg, transparent 49%, var(--duplo-border) 50%, transparent 51%);
+	opacity: 0.8;
+}
+
+@media (max-width: 60rem) {
+	.duplo-package-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 40rem) {
+	.docs-api-portal .VPDoc { padding-top: 2.5rem; }
+	.duplo-package-grid { grid-template-columns: 1fr; }
+	.duplo-package-card { min-height: 180px; }
+}

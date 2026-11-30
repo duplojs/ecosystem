@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref, useId, watch } from "vue";
-import { useRoute } from "vitepress";
+import { useData, useRoute, withBase } from "vitepress";
 import { documentationVersions, type DocumentationVersionName } from "../../navigation/versions";
 
 defineProps<{
@@ -9,12 +9,13 @@ defineProps<{
 }>();
 
 const route = useRoute();
+const { page } = useData();
 const isOpen = ref(false);
 const listId = useId();
 let openedByHover = false;
 
 const currentVersion = computed(
-	() => getVersionFromPath(route.path),
+	() => getVersionFromPath(page.value.relativePath),
 );
 
 const currentVersionLabel = computed(
@@ -71,7 +72,8 @@ function close() {
 }
 
 function getVersionFromPath(path: string): DocumentationVersionName {
-	const [, , version] = path.split("/");
+	const segments = path.split("/").filter(Boolean);
+	const version = /^v[0-9]+$/.test(segments[0] ?? "") ? segments[0] : segments[1];
 
 	return documentationVersions.some((item) => item.name === version)
 		? version as DocumentationVersionName
@@ -79,14 +81,23 @@ function getVersionFromPath(path: string): DocumentationVersionName {
 }
 
 function createVersionLink(version: DocumentationVersionName): string {
-	const segments = route.path.split("/").filter(Boolean);
-	const locale = segments[0] ?? "fr";
+	const relativePath = page.value.relativePath;
+	const isIndex = /(?:^|\/)index\.md$/.test(relativePath);
+	const segments = relativePath
+		.replace(/(?:^|\/)index\.md$/, "")
+		.replace(/\.md$/, "")
+		.split("/")
+		.filter(Boolean);
+	const locale = /^v[0-9]+$/.test(segments[0] ?? "") ? "" : segments[0] ?? "";
+	const versionIndex = locale ? 1 : 0;
 
-	if (!/^v[0-9]+$/.test(segments[1] ?? "")) {
-		return `/${locale}/${version}/guide/`;
+	if (!/^v[0-9]+$/.test(segments[versionIndex] ?? "")) {
+		return withBase(`${locale ? `/${locale}` : ""}/${version}/guide/`);
 	}
 
-	return `/${[locale, version, ...segments.slice(2)].join("/")}${route.path.endsWith("/") ? "/" : ""}${route.hash}`;
+	const prefix = locale ? `/${locale}` : "";
+	const suffix = segments.slice(versionIndex + 1).join("/");
+	return withBase(`${prefix}/${version}${suffix ? `/${suffix}` : ""}${isIndex ? "/" : ""}${route.hash}`);
 }
 
 watch(
@@ -231,7 +242,7 @@ watch(
 }
 
 .VPNavVersionSwitcher:hover .text {
-	color: var(--vp-c-text-2);
+	color: var(--vp-c-brand-1);
 }
 
 .button {
@@ -240,7 +251,7 @@ watch(
 	height: var(--vp-nav-height);
 	padding: 0 0.75rem;
 	color: var(--vp-c-text-1);
-	transition: color 0.5s;
+	transition: color 0.18s ease;
 }
 
 .text {
@@ -250,12 +261,15 @@ watch(
 	font-size: 0.875rem;
 	font-weight: 500;
 	color: var(--vp-c-text-1);
-	transition: color 0.25s;
+	transition: color 0.18s ease;
 }
 
 .text-icon {
-	margin-left: 0.25rem;
-	font-size: 0.875rem;
+	margin-left: 0.4rem;
+	width: 0.75rem;
+	height: 0.75rem;
+	flex-shrink: 0;
+	user-select: none;
 }
 
 .menu {
@@ -264,7 +278,7 @@ watch(
 	right: 0;
 	opacity: 0;
 	visibility: hidden;
-	transition: opacity 0.25s, visibility 0.25s;
+	transition: opacity 0.18s ease, visibility 0.18s;
 }
 
 .button[aria-expanded="true"] + .menu,
@@ -275,14 +289,13 @@ watch(
 
 .VPMenu {
 	max-height: calc(100vh - var(--vp-nav-height));
-	min-width: 8rem;
+	min-width: 10rem;
 	overflow-y: auto;
-	border: 1px solid var(--vp-c-divider);
-	border-radius: 0.75rem;
-	background-color: var(--vp-c-bg-elv);
-	padding: 0.75rem;
-	box-shadow: var(--vp-shadow-3);
-	transition: background-color 0.5s;
+	border: 1px solid var(--duplo-border);
+	border-radius: 4px;
+	background-color: var(--duplo-surface);
+	padding: 0.35rem;
+	box-shadow: var(--vp-shadow-2);
 }
 
 .group > .title {
@@ -294,16 +307,16 @@ watch(
 }
 
 .VPMenu .item {
-	padding: 0 1rem;
+	padding: 0;
 	white-space: nowrap;
 }
 
 .link {
 	display: block;
-	border-radius: 0.375rem;
-	padding: 0 0.75rem;
-	line-height: 2.2857143;
-	font-size: 0.875rem;
+	border-radius: 0;
+	padding: 0.5rem;
+	line-height: 1.5;
+	font-size: 0.8rem;
 	font-weight: 500;
 	color: var(--vp-c-text-1);
 	text-align: left;
@@ -311,8 +324,9 @@ watch(
 	transition: background-color 0.25s, color 0.25s;
 }
 
-.link:hover {
-	background-color: var(--vp-c-default-soft);
+.link:hover,
+.link.active {
+	background-color: var(--duplo-surface-muted);
 	color: var(--vp-c-brand-1);
 }
 
@@ -367,5 +381,15 @@ watch(
 
 .VPNavScreenTranslations .link:hover {
 	background-color: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.menu,
+	.button,
+	.text,
+	.link,
+	.VPNavScreenTranslations .icon.chevron {
+		transition: none;
+	}
 }
 </style>

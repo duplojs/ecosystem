@@ -20,6 +20,8 @@ export default defineConfig({
 	title: "DuploJS",
 	description: "Documentation de l'ecosysteme DuploJS.",
 	cleanUrls: true,
+	// Restore link validation once the documentation pages have been written.
+	ignoreDeadLinks: true,
 	lastUpdated: true,
 	base: "/",
 	outDir,
@@ -114,6 +116,22 @@ export default defineConfig({
 			{
 				icon: "github",
 				link: "https://github.com/duplojs/ecosystem",
+			},
+			{
+				icon: "linkedin",
+				link: "https://www.linkedin.com/company/duplojs",
+			},
+			{
+				icon: "x",
+				link: "https://x.com/DuploJS",
+			},
+			{
+				icon: "reddit",
+				link: "https://www.reddit.com/r/DuploJS/",
+			},
+			{
+				icon: "youtube",
+				link: "https://www.youtube.com/@duplojs",
 			},
 		],
 	},

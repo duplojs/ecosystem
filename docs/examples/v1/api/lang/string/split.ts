@@ -20,3 +20,5 @@ const colors = DCommon.pipe(
 
 const mixedSeparators = DString.split("red,green;blue", /[,;]/);
 //    ^?
+
+

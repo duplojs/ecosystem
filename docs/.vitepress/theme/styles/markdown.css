@@ -1,0 +1,80 @@
+.duplo-doc .vp-doc {
+	font-size: 16px;
+	line-height: 1.75;
+}
+
+.duplo-doc .vp-doc h1 {
+	font-size: clamp(2.2rem, 3.2vw, 3.25rem);
+	line-height: 1.12;
+	letter-spacing: -0.045em;
+	font-weight: 700;
+}
+
+.duplo-doc .vp-doc h2 {
+	margin-top: 3.5rem;
+	padding-top: 1.5rem;
+	border-top: 1px solid var(--duplo-border);
+	font-size: 1.5rem;
+	letter-spacing: -0.025em;
+}
+
+.duplo-doc .vp-doc h3 {
+	font-size: 1.05rem;
+	letter-spacing: -0.01em;
+}
+
+.duplo-doc .vp-doc p,
+.duplo-doc .vp-doc li {
+	max-width: 78ch;
+}
+
+.duplo-doc .vp-doc a {
+	text-decoration-thickness: 1px;
+	text-underline-offset: 0.2em;
+}
+
+.duplo-doc .vp-doc code {
+	font-variant-ligatures: none;
+	font-size: 0.875em;
+}
+
+.duplo-doc .vp-doc div[class*="language-"] {
+	border: 1px solid var(--duplo-border);
+	border-radius: 4px;
+	background: var(--duplo-surface-code);
+}
+
+.duplo-doc .vp-doc div[class*="language-"] pre {
+	font-size: 14px;
+	line-height: 1.7;
+}
+
+.duplo-doc .vp-doc pre code {
+	font-size: inherit;
+}
+
+.duplo-doc .vp-doc table {
+	display: block;
+	max-width: 100%;
+	overflow-x: auto;
+}
+
+.docs-layout-api-index .vp-doc h3:has(a) {
+	margin-top: 1.75rem;
+	font-family: var(--vp-font-family-mono);
+	font-size: 0.95rem;
+}
+
+.docs-layout-api-index .vp-doc h3:has(a) + p {
+	margin-top: 0.35rem;
+	color: var(--vp-c-text-2);
+}
+
+.duplo-doc .VPDocFooter .pager-link {
+	border-radius: 4px;
+	padding: 1rem 1.125rem;
+}
+
+.duplo-doc .VPDocFooter .pager-link:hover {
+	background: var(--duplo-surface-muted);
+}

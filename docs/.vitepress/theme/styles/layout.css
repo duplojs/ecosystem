@@ -1,0 +1,138 @@
+/* These selectors adapt the VitePress 2 default layout; navigation and outline
+   remain its native components. Keep structural overrides confined here. */
+.duplo-doc .VPDoc .content-container {
+	min-width: 0;
+}
+
+.VPNavBarTitle .title {
+	font-size: 1.125rem;
+}
+
+.VPNavBarTitle .logo {
+	--vp-nav-logo-height: 1.8rem;
+	margin-right: 0.625rem;
+}
+
+@media (min-width: 48rem) {
+	.VPNavBar .wrapper {
+		padding-inline: var(--duplo-gutter);
+	}
+
+	.VPNavBar .container {
+		max-width: var(--vp-layout-max-width);
+	}
+
+	.VPNavBar .container > .title {
+		margin-right: 2rem;
+	}
+
+	.VPNavBar .content-body > .menu {
+		order: -2;
+		justify-content: flex-start;
+	}
+
+	.VPNavBar .content-body > .search {
+		order: -1;
+		margin-right: 0;
+	}
+}
+
+@media (min-width: 60rem) {
+	.VPNavBar:not(.home) .container > .title {
+		min-width: 0;
+	}
+
+	.duplo-doc .VPNavBar.has-sidebar {
+		--vp-nav-col-offset: 0px;
+	}
+
+	.duplo-doc .VPNavBar.has-sidebar .divider::before {
+		display: none;
+	}
+
+	.duplo-doc .VPSidebar {
+		top: calc(var(--vp-nav-height) + var(--duplo-toolbar-height));
+		left: var(--duplo-gutter);
+		width: var(--duplo-sidebar-width);
+		padding: 1.5rem 1.25rem 4rem;
+		border-left: 1px solid var(--duplo-border);
+		border-right: 1px solid var(--duplo-border);
+	}
+
+	.duplo-doc .VPSidebar .curtain {
+		display: none;
+	}
+
+	.duplo-doc .VPContent.has-sidebar {
+		padding-top: calc(var(--vp-nav-height) + var(--duplo-toolbar-height));
+		padding-left: calc(var(--duplo-gutter) + var(--duplo-sidebar-width));
+		padding-right: var(--duplo-gutter);
+	}
+
+	.duplo-doc.duplo-left-closed .VPSidebar {
+		display: none;
+	}
+
+	.duplo-doc.duplo-left-closed .VPContent.has-sidebar {
+		padding-left: var(--duplo-gutter);
+	}
+
+	.duplo-doc .VPDoc.has-sidebar {
+		padding: 0;
+	}
+
+	.duplo-doc .VPDoc.has-sidebar .container {
+		max-width: none;
+		min-height: calc(100vh - var(--vp-nav-height) - var(--duplo-toolbar-height));
+	}
+
+	.duplo-doc .VPDoc.has-sidebar .container > .content {
+		padding: 2.5rem clamp(2rem, 4vw, 4rem) 7rem;
+		max-width: none;
+		border-right: 1px solid var(--duplo-border);
+	}
+
+	.duplo-doc.duplo-left-closed .VPDoc.has-sidebar .container > .content {
+		border-left: 1px solid var(--duplo-border);
+	}
+
+	.duplo-doc .VPDoc.has-sidebar .content-container {
+		max-width: 72rem;
+	}
+}
+
+@media (min-width: 80rem) {
+	.duplo-doc .VPDoc.has-sidebar .container {
+		display: flex;
+		justify-content: stretch;
+	}
+
+	.duplo-doc .VPDoc.has-sidebar .container > .content {
+		flex: 1 1 0;
+		min-width: 0;
+	}
+
+	.duplo-doc .VPDoc.has-sidebar .aside {
+		flex: 0 0 var(--duplo-aside-width);
+		max-width: var(--duplo-aside-width);
+		padding: 0;
+		border-right: 1px solid var(--duplo-border);
+	}
+
+	.duplo-doc .VPDoc.has-sidebar .aside-container {
+		top: calc(var(--vp-nav-height) + var(--duplo-toolbar-height));
+		width: calc(var(--duplo-aside-width) - 1px);
+		height: calc(100vh - var(--vp-nav-height) - var(--duplo-toolbar-height));
+		padding: 2.5rem 1.25rem;
+	}
+
+	.duplo-doc .VPDoc.has-sidebar .aside-curtain {
+		display: none;
+	}
+
+	.duplo-doc.duplo-right-closed .VPDoc .aside,
+	.duplo-doc .VPDoc .aside:not(:has(.VPDocAsideOutline.has-outline)) {
+		display: none;
+	}
+}
+
