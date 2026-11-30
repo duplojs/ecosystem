@@ -16,3 +16,7 @@ DuploJS is an ecosystem of TypeScript libraries built on functional programming 
 | `@duplojs/code-config` | Shared configurations for TypeScript, Oxlint, Commitlint, and code quality tools. | [npm](https://www.npmjs.com/package/@duplojs/code-config) |
 | `@duplojs/eslint` | Shared ESLint configurations and rules. | [npm](https://www.npmjs.com/package/@duplojs/eslint) |
 | `@duplojs/agents-kit` | Agent skills, setup tools, and conceptual documentation for the DuploJS ecosystem. | [npm](https://www.npmjs.com/package/@duplojs/agents-kit) |
+
+## Packages in development
+
+- [`@duploadjs/BITE`](packages/bite): experimental streaming binary transfer protocol.

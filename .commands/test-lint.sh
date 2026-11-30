@@ -16,6 +16,9 @@ pnpm --filter @duplojs/eslint test:lint
 printf "\n${GREEN}@duplojs/lang${RESET}\n"
 pnpm --filter @duplojs/lang test:lint
 
+printf "\n${GREEN}@duploadjs/BITE${RESET}\n"
+pnpm --filter @duploadjs/BITE test:lint
+
 printf "\n${GREEN}@duplojs/server${RESET}\n"
 pnpm --filter @duplojs/server test:lint
 

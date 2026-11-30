@@ -29,6 +29,10 @@
 			"path": "../packages/tools"
 		},
 		{
+			"name": "@duploadjs/BITE",
+			"path": "../packages/bite"
+		},
+		{
 			"name": "@duplojs/eslint",
 			"path": "../packages/eslint"
 		},

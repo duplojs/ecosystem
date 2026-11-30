@@ -17,6 +17,9 @@ pnpm --filter @duplojs/eslint build
 printf "\n${GREEN}@duplojs/lang${RESET}\n"
 pnpm --filter @duplojs/lang build
 
+printf "\n${GREEN}@duploadjs/BITE${RESET}\n"
+pnpm --filter @duploadjs/BITE build
+
 printf "\n${GREEN}@duplojs/server${RESET}\n"
 pnpm --filter @duplojs/server build
 

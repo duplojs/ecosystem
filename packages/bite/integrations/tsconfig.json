@@ -1,0 +1,12 @@
+{
+  "extends": "@duplojs/code-config/tsconfig/base.json",
+  "compilerOptions": {
+    "types": [
+      "node",
+      "vitest/globals"
+    ]
+  },
+  "include": [
+    "./**/*.ts"
+  ]
+}

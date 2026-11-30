@@ -1,0 +1,15 @@
+{
+  "extends": "./tsconfig.app.json",
+  "compilerOptions": {
+	"types": ["./global.d.ts", "vitest/globals"],
+    "paths": {
+	  "@scripts": ["./scripts/index.ts"],
+      "@scripts/*": ["./scripts/*"],
+      "@tests/*": ["./tests/*"],
+    },
+  },
+  "include": [
+	"tests/**/*.ts",
+	"scripts/**/*.ts", 
+  ],
+}
