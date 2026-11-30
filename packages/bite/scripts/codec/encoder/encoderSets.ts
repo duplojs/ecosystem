@@ -1,10 +1,10 @@
-import { type Encoder, type EncoderValueConstructor, type EncodeOperationsStack } from "./base";
+import { type CurrentEncodeBuffer, type Encoder, type EncoderValueConstructor, type EncodeOperationsStack } from "./base";
 import { createEncoderOperationsStore, type EncoderOperationsStore } from "./encoderOperationsStore";
 
 export interface EncoderSets {
 	findAndStart(
 		value: unknown,
-		controller: ReadableByteStreamController,
+		currentBuffer: CurrentEncodeBuffer,
 		operationsStore: EncoderOperationsStore,
 		operationsStack: EncodeOperationsStack,
 	): void;
@@ -23,7 +23,7 @@ export function createEncoderSets(
 	const encoderSets: EncoderSets = {
 		findAndStart(
 			value,
-			controller,
+			currentBuffer,
 			operationsStore,
 			operationsStack,
 		) {
@@ -38,7 +38,7 @@ export function createEncoderSets(
 
 			encoder.start(
 				value as never,
-				controller,
+				currentBuffer,
 				encoder.byteIdentifier,
 				operationsStore.get(encoder),
 				operationsStack,

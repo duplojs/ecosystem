@@ -7,13 +7,18 @@ export type GetEncoderInstance<
 > = GenericConstructor extends (abstract new(...args: never[]) => infer GenericInstance)
 	? GenericInstance
 	: GenericConstructor;
+export interface CurrentEncodeBuffer {
+	value: Uint8Array<ArrayBuffer>;
+	offset: number;
+}
+
 export interface EncodeOperation {
 	isBeingUsed: boolean;
 	init(
 		...args: unknown[]
 	): void;
 	exec(
-		controller: ReadableByteStreamController,
+		currentBuffer: CurrentEncodeBuffer,
 		operationsStack: EncodeOperationsStack,
 		encoderSets: EncoderSets,
 		encoderOperationsStore: EncoderOperationsStore
@@ -30,7 +35,7 @@ export interface Encoder<
 	readonly operationConstructor: GenericOperationConstructor;
 	start(
 		value: GetEncoderInstance<GenericValueConstructor>,
-		controller: ReadableByteStreamController,
+		currentBuffer: CurrentEncodeBuffer,
 		byteIdentifier: number,
 		operation: InstanceType<GenericOperationConstructor>,
 		operationsStack: EncodeOperationsStack,

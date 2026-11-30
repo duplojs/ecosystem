@@ -1,4 +1,4 @@
-import { endByte, endByteLength } from "@scripts/constants";
+import { endByte } from "@scripts/constants";
 import { createEncoder } from "@scripts/codec/encoder/base";
 import { ObjectEncodeOperation } from "./operation";
 
@@ -8,21 +8,17 @@ export const objectEncoder = createEncoder({
 	operationConstructor: ObjectEncodeOperation,
 	start(
 		value: object,
-		controller,
+		currentBuffer,
 		byteIdentifier,
 		operation,
 		operationsStack,
 	) {
-		const identifier = new Uint8Array(1);
-		identifier[0] = byteIdentifier;
-		controller.enqueue(identifier);
+		currentBuffer.value[currentBuffer.offset++] = byteIdentifier;
 
 		const keys = Object.keys(value);
 
 		if (keys.length === 0) {
-			const endBuffer = new Uint8Array(endByteLength);
-			endBuffer[0] = endByte;
-			controller.enqueue(endBuffer);
+			currentBuffer.value[currentBuffer.offset++] = endByte;
 		} else {
 			operation.init(
 				value,

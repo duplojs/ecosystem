@@ -1,4 +1,4 @@
-import { endByte, endByteLength } from "@scripts/constants";
+import { endByte } from "@scripts/constants";
 import { createEncoder } from "@scripts/codec/encoder/base";
 import { StringEncodeOperation } from "./operation";
 import { stringByteIdentifier } from "@scripts/codec/stringConstants";
@@ -9,19 +9,15 @@ export const stringEncoder = createEncoder({
 	operationConstructor: StringEncodeOperation,
 	start(
 		value: string,
-		controller,
+		currentBuffer,
 		byteIdentifier,
 		operation,
 		operationsStack,
 	) {
-		const identifier = new Uint8Array(1);
-		identifier[0] = byteIdentifier;
-		controller.enqueue(identifier);
+		currentBuffer.value[currentBuffer.offset++] = byteIdentifier;
 
 		if (value === "") {
-			const endBuffer = new Uint8Array(endByteLength);
-			endBuffer[0] = endByte;
-			controller.enqueue(endBuffer);
+			currentBuffer.value[currentBuffer.offset++] = endByte;
 		} else {
 			operation.init(value);
 			operationsStack.push(operation);

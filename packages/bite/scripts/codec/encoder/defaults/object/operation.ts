@@ -1,6 +1,6 @@
-import { type EncodeOperation, type EncodeOperationsStack } from "@scripts/codec/encoder/base";
+import { type CurrentEncodeBuffer, type EncodeOperation, type EncodeOperationsStack } from "@scripts/codec/encoder/base";
 import { type EncoderSets } from "../../encoderSets";
-import { endByte, endByteLength } from "@scripts/constants";
+import { endByte } from "@scripts/constants";
 import { type EncoderOperationsStore } from "../../encoderOperationsStore";
 
 const defaultValue = {};
@@ -25,7 +25,7 @@ export class ObjectEncodeOperation implements EncodeOperation {
 	}
 
 	public exec(
-		controller: ReadableByteStreamController,
+		currentBuffer: CurrentEncodeBuffer,
 		operationsStack: EncodeOperationsStack,
 		encoderSets: EncoderSets,
 		encoderOperationsStore: EncoderOperationsStore,
@@ -34,9 +34,7 @@ export class ObjectEncodeOperation implements EncodeOperation {
 			this.isBeingUsed = false;
 			this.value = defaultValue;
 			this.keys = defaultKeys;
-			const endBuffer = new Uint8Array(endByteLength);
-			endBuffer[0] = endByte;
-			controller.enqueue(endBuffer);
+			currentBuffer.value[currentBuffer.offset++] = endByte;
 			return;
 		}
 
@@ -44,7 +42,7 @@ export class ObjectEncodeOperation implements EncodeOperation {
 			operationsStack.push(this);
 			encoderSets.findAndStart(
 				this.value[this.currentKey as never],
-				controller,
+				currentBuffer,
 				encoderOperationsStore,
 				operationsStack,
 			);
@@ -58,7 +56,7 @@ export class ObjectEncodeOperation implements EncodeOperation {
 			operationsStack.push(this);
 			encoderSets.findAndStart(
 				currentKey,
-				controller,
+				currentBuffer,
 				encoderOperationsStore,
 				operationsStack,
 			);
