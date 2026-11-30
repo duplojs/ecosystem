@@ -2,7 +2,10 @@ import { endByte } from "@scripts/constants";
 import { type DecodeOperationsStack, type LastProcessedValue, type DecodeOperation, type CurrentBuffer } from "@scripts/codec/decoder/base";
 import { type DecoderSets } from "@scripts/codec/decoder/decoderSets";
 
-const defaultTextDecoderParams = { ignoreBOM: true };
+const defaultTextDecoderParams = {
+	ignoreBOM: true,
+	fatal: true,
+};
 const defaultDecodeParams = { stream: true };
 
 export class StringDecodeOperation implements DecodeOperation {
@@ -34,6 +37,7 @@ export class StringDecodeOperation implements DecodeOperation {
 			if (currentBuffer.value[currentBuffer.offset] === endByte) {
 				currentBuffer.offset += 1;
 				this.isBeingUsed = false;
+				this.value += this.decoder.decode();
 				lastProcessedValue.value = this.value;
 				this.value = "";
 				return;

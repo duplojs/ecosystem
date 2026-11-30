@@ -1,9 +1,5 @@
 import { type CurrentEncodeBuffer, type EncodeOperationsStack, type EncoderSets } from "@scripts/codec";
-
-const bufferByteLength = 65_536;
-// A string fragment needs its header, one complete UTF-8 character, and an end byte.
-const minimumRemainingByteLength = 8;
-const bufferFlushOffset = bufferByteLength - minimumRemainingByteLength;
+import { bufferByteLength, bufferFlushOffset } from "@scripts/constants";
 
 class _CurrentEncodeBuffer implements CurrentEncodeBuffer {
 	public value = new Uint8Array(bufferByteLength);

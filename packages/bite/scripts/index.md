@@ -1,7 +1,7 @@
 Phases d'encodage:
 - les préfixes de chunk occupent toujours deux octets, en big-endian.
 - le préfixe de chunk détermine le nombre d'octets appartenant à une seule chunk.
-- une chunk contient au maximum 65 535 octets de données ; cette capacité est fixe.
+- une chunk de string contient au maximum 65 535 octets de données ; sa taille effective dépend de la place disponible dans le buffer.
 - on appelle un fragment la combinaison d'un chunk et de son préfixe
 - pour qu'un fragment commence, il faut envoyer un octet désignant exactement le début d'un fragment.
 - pour envoyer les fragments d'une valeur, il faut d'abord envoyer un octet représentant ce type.
