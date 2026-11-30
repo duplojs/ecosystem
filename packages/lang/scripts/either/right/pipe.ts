@@ -1,4 +1,3 @@
-/* oxlint-disable @typescript-eslint/max-params */
 import type { Right } from "./create";
 import { isLeft, type Left } from "../left";
 import { success, type Success } from "./success";

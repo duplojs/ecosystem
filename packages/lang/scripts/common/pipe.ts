@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/max-params */
 import type { BreakGenericLink, AnyFunction, AnyValue } from "./types";
 
 export function pipe<

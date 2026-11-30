@@ -1,4 +1,3 @@
-/* oxlint-disable @typescript-eslint/max-params */
 import type * as DCommon from "@scripts/common";
 import type { Right } from "./create";
 import { isLeft, type Left } from "../left";

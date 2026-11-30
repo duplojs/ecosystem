@@ -1,4 +1,3 @@
-/* oxlint-disable @typescript-eslint/max-params */
 import type { MaybePromise, BreakGenericLink, AnyFunction } from "./types";
 
 export function asyncInnerPipe<

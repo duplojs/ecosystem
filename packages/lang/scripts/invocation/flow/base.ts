@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/max-params */
 import * as DCommon from "@scripts/common";
 import * as DArray from "@scripts/array";
 import type * as DKind from "@scripts/kind";

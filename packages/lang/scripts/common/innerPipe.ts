@@ -1,4 +1,3 @@
-/* oxlint-disable @typescript-eslint/max-params */
 import type { BreakGenericLink, AnyFunction } from "./types";
 
 export function innerPipe<
