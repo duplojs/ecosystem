@@ -77,6 +77,11 @@
 }
 
 @media (60rem <= width < 80rem) {
+	/* The toolbar separates the local nav surface from the main navbar. */
+	.duplo-doc .VPNavBar.has-local-nav::before {
+		background-color: var(--vp-nav-bg-color);
+	}
+
 	.duplo-doc .VPLocalNav {
 		top: calc(var(--vp-nav-height) + var(--duplo-toolbar-height));
 	}
