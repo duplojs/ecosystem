@@ -1,7 +1,7 @@
 ---
 title: "String — référence API Lang"
 description: "Référence de DString pour transformer, rechercher, extraire et vérifier des chaînes de caractères."
-outline: 2
+outline: [2, 3]
 lastUpdated: false
 pageClass: docs-layout-api-index
 prev:

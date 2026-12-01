@@ -123,44 +123,196 @@ export const frV1ThemeConfig = {
 						link: `${apiRoot}lang/either/`,
 					},
 					{
+						text: "right",
+						link: `${apiRoot}lang/either/right`,
+					},
+					{
 						text: "left",
 						link: `${apiRoot}lang/either/left`,
 					},
 					{
-						text: "right",
-						link: `${apiRoot}lang/either/right`,
+						text: "result",
+						link: `${apiRoot}lang/either/result`,
 					},
 					{
 						text: "success",
 						link: `${apiRoot}lang/either/success`,
 					},
 					{
+						text: "ok",
+						link: `${apiRoot}lang/either/ok`,
+					},
+					{
 						text: "fail",
 						link: `${apiRoot}lang/either/fail`,
+					},
+					{
+						text: "error",
+						link: `${apiRoot}lang/either/error`,
+					},
+					{
+						text: "some",
+						link: `${apiRoot}lang/either/some`,
+					},
+					{
+						text: "none",
+						link: `${apiRoot}lang/either/none`,
+					},
+					{
+						text: "toMaybe",
+						link: `${apiRoot}lang/either/toMaybe`,
 					},
 					{
 						text: "safeCallback",
 						link: `${apiRoot}lang/either/safeCallback`,
 					},
 					{
-						text: "hasInformation",
-						link: `${apiRoot}lang/either/hasInformation`,
+						text: "asyncSafeCallback",
+						link: `${apiRoot}lang/either/asyncSafeCallback`,
+					},
+					{
+						text: "isRight",
+						link: `${apiRoot}lang/either/isRight`,
 					},
 					{
 						text: "isLeft",
 						link: `${apiRoot}lang/either/isLeft`,
 					},
 					{
+						text: "hasInformation",
+						link: `${apiRoot}lang/either/hasInformation`,
+					},
+					{
+						text: "isSelected",
+						link: `${apiRoot}lang/either/isSelected`,
+					},
+					{
+						text: "forwardAssertsSelection",
+						link: `${apiRoot}lang/either/forwardAssertsSelection`,
+					},
+					{
+						text: "whenIsRight",
+						link: `${apiRoot}lang/either/whenIsRight`,
+					},
+					{
+						text: "whenIsRightOtherwise",
+						link: `${apiRoot}lang/either/whenIsRightOtherwise`,
+					},
+					{
+						text: "whenIsLeft",
+						link: `${apiRoot}lang/either/whenIsLeft`,
+					},
+					{
+						text: "whenIsLeftOtherwise",
+						link: `${apiRoot}lang/either/whenIsLeftOtherwise`,
+					},
+					{
+						text: "whenHasInformation",
+						link: `${apiRoot}lang/either/whenHasInformation`,
+					},
+					{
+						text: "whenHasInformationOtherwise",
+						link: `${apiRoot}lang/either/whenHasInformationOtherwise`,
+					},
+					{
+						text: "whenIsSelected",
+						link: `${apiRoot}lang/either/whenIsSelected`,
+					},
+					{
+						text: "whenIsSelectedOtherwise",
+						link: `${apiRoot}lang/either/whenIsSelectedOtherwise`,
+					},
+					{
 						text: "matchInformation",
 						link: `${apiRoot}lang/either/matchInformation`,
+					},
+					{
+						text: "matchInformationOtherwise",
+						link: `${apiRoot}lang/either/matchInformationOtherwise`,
+					},
+					{
+						text: "matchInformationCombination",
+						link: `${apiRoot}lang/either/matchInformationCombination`,
+					},
+					{
+						text: "matchInformationCombinationOtherwise",
+						link: `${apiRoot}lang/either/matchInformationCombinationOtherwise`,
+					},
+					{
+						text: "unwrapRight",
+						link: `${apiRoot}lang/either/unwrapRight`,
+					},
+					{
+						text: "unwrapLeft",
+						link: `${apiRoot}lang/either/unwrapLeft`,
+					},
+					{
+						text: "unwrapByInformation",
+						link: `${apiRoot}lang/either/unwrapByInformation`,
+					},
+					{
+						text: "unwrapSelection",
+						link: `${apiRoot}lang/either/unwrapSelection`,
+					},
+					{
+						text: "unwrapOr",
+						link: `${apiRoot}lang/either/unwrapOr`,
+					},
+					{
+						text: "unwrapOtherwise",
+						link: `${apiRoot}lang/either/unwrapOtherwise`,
+					},
+					{
+						text: "unwrapRightOrThrow",
+						link: `${apiRoot}lang/either/unwrapRightOrThrow`,
+					},
+					{
+						text: "unwrapLeftOrThrow",
+						link: `${apiRoot}lang/either/unwrapLeftOrThrow`,
+					},
+					{
+						text: "unwrapByInformationOrThrow",
+						link: `${apiRoot}lang/either/unwrapByInformationOrThrow`,
+					},
+					{
+						text: "unwrapSelectionOrThrow",
+						link: `${apiRoot}lang/either/unwrapSelectionOrThrow`,
 					},
 					{
 						text: "rightPipe",
 						link: `${apiRoot}lang/either/rightPipe`,
 					},
 					{
-						text: "unwrapOr",
-						link: `${apiRoot}lang/either/unwrapOr`,
+						text: "rightAsyncPipe",
+						link: `${apiRoot}lang/either/rightAsyncPipe`,
+					},
+					{
+						text: "group",
+						link: `${apiRoot}lang/either/group`,
+					},
+					{
+						text: "asyncGroup",
+						link: `${apiRoot}lang/either/asyncGroup`,
+					},
+					{
+						text: "keepAsRightByInformation",
+						link: `${apiRoot}lang/either/keepAsRightByInformation`,
+					},
+					{
+						text: "keepAsRightSelection",
+						link: `${apiRoot}lang/either/keepAsRightSelection`,
+					},
+					{
+						text: "rewriteInformation",
+						link: `${apiRoot}lang/either/rewriteInformation`,
+					},
+					{
+						text: "extractErrorInLeft",
+						link: `${apiRoot}lang/either/extractErrorInLeft`,
+					},
+					{
+						text: "expect",
+						link: `${apiRoot}lang/either/expect`,
 					},
 				],
 			},

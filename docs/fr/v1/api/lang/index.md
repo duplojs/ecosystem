@@ -1,7 +1,7 @@
 ---
 title: "Lang — référence API DuploJS"
 description: "Référence des primitives fonctionnelles de @duplojs/lang pour composer des transformations et manipuler les données."
-outline: 2
+outline: 3
 lastUpdated: false
 pageClass: docs-layout-api-index
 prev:

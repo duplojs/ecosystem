@@ -1,9 +1,9 @@
 ---
 title: "Array — référence API Lang"
 description: "Fonctions DArray pour manipuler les éléments des tableaux."
-outline: false
 aside: false
 lastUpdated: false
+outline: [2, 3]
 pageClass: docs-layout-api-index
 prev:
   text: "Lang"
