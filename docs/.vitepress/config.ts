@@ -6,7 +6,7 @@ import { groupIconMdPlugin, groupIconVitePlugin } from "vitepress-plugin-group-i
 import llmsTxtPlugin from "vitepress-plugin-llms";
 import Typescript from "typescript";
 import { locales } from "./locales";
-import { createTwoslashCache, duplojsLlmsPlugin, duplojsMarkdownIncludePlugin, duplojsPublicPackageNames } from "./plugins";
+import { createTwoslashCache, createTwoslashLineRenderer, duplojsLlmsPlugin, duplojsMarkdownIncludePlugin, duplojsPublicPackageNames } from "./plugins";
 
 const docsRoot = resolve(fileURLToPath(new URL("..", import.meta.url)));
 const version = "v1";
@@ -48,6 +48,8 @@ export default defineConfig({
 		codeTransformers: [
 			transformerTwoslash({
 				explicitTrigger: true,
+				queryRendering: "line",
+				renderer: createTwoslashLineRenderer(),
 				typesCache: createTwoslashCache({
 					root: docsRoot,
 					cacheDir: ".vitepress/cache/twoslash",

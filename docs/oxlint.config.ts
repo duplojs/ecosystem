@@ -56,6 +56,7 @@ export default oxlint.defineConfig({
 			files: ["examples/**/*.ts"],
 			rules: {
 				"@stylistic/no-multiple-empty-lines": "off",
+				"@stylistic/padded-blocks": "off",
 			},
 		},
 	],

@@ -78,3 +78,32 @@
 .duplo-doc .VPDocFooter .pager-link:hover {
 	background: var(--duplo-surface-muted);
 }
+
+/* Keep line queries within the visible code area while source lines can scroll. */
+.duplo-doc .vp-doc .twoslash > code:has(.twoslash-query-line) {
+	width: 100%;
+}
+
+.duplo-doc .vp-doc .twoslash-query-line {
+	display: flex;
+}
+
+.duplo-doc .vp-doc .twoslash-query-line .twoslash-query-offset {
+	flex: none;
+	min-width: 0;
+	max-width: max(0px, 100% - 6em);
+	overflow: hidden;
+}
+
+.duplo-doc .vp-doc .twoslash-query-line .twoslash-popup-container {
+	flex: 0 1 auto;
+	min-width: min(6em, 100%);
+	max-width: 600px;
+}
+
+.duplo-doc .vp-doc .twoslash-query-line .twoslash-popup-code {
+	min-width: 0;
+	width: auto;
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+}
