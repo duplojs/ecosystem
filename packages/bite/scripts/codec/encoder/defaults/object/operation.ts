@@ -50,16 +50,13 @@ export class ObjectEncodeOperation implements EncodeOperation {
 			return;
 		}
 
-		const currentKey = this.keys.pop();
-		if (currentKey !== undefined) {
-			this.currentKey = currentKey;
-			operationsStack.push(this);
-			encoderSets.findAndStart(
-				currentKey,
-				currentBuffer,
-				encoderOperationsStore,
-				operationsStack,
-			);
-		}
+		this.currentKey = this.keys.pop()!;
+		operationsStack.push(this);
+		encoderSets.findAndStart(
+			this.currentKey,
+			currentBuffer,
+			encoderOperationsStore,
+			operationsStack,
+		);
 	}
 }

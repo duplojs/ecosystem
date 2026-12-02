@@ -1,4 +1,4 @@
-import { createDecoderSets, createEncoderSets, decode, encode, objectDecoder, objectEncoder, stringDecoder, stringEncoder } from "@scripts";
+import { createDecoderSets, createEncoderSets, decode, encode, numberDecoder, numberEncoder, objectDecoder, objectEncoder, stringDecoder, stringEncoder } from "@scripts";
 
 const encoders = createEncoderSets([stringEncoder, objectEncoder]);
 const decoders = createDecoderSets([stringDecoder, objectDecoder]);
@@ -31,6 +31,49 @@ describe("encode", () => {
 		Object.fromEntries(Array.from({ length: 10_000 }, (__, index) => [`key_${index}`, `value_${index}`])),
 	])("preserves values across shared buffer boundaries: %#", async(value) => {
 		const result = await decode(encode(value, encoders), decoders);
+
+		expect(result).toStrictEqual(value);
+	});
+
+	it.each([
+		65_497,
+		65_498,
+		65_499,
+		65_500,
+		65_501,
+		65_502,
+		65_503,
+		65_504,
+		65_505,
+		65_506,
+		65_507,
+		65_508,
+		65_509,
+		65_510,
+		65_511,
+		65_512,
+		65_513,
+		65_514,
+		65_515,
+		65_516,
+		65_517,
+		65_518,
+		65_519,
+		65_520,
+	])("preserves numbers after %i string bytes across shared buffers", async(length) => {
+		const value = {
+			last: 0.1,
+			integer: Number.MIN_SAFE_INTEGER,
+			nested: {
+				positive: 42,
+				negative: -0.5,
+				zero: -0,
+			},
+			prefix: "A".repeat(length),
+		};
+		const numberEncoders = createEncoderSets([stringEncoder, objectEncoder, numberEncoder]);
+		const numberDecoders = createDecoderSets([stringDecoder, objectDecoder, numberDecoder]);
+		const result = await decode(encode(value, numberEncoders), numberDecoders);
 
 		expect(result).toStrictEqual(value);
 	});

@@ -1,0 +1,50 @@
+import { type DecodeOperationsStack, type LastProcessedValue, type DecodeOperation, type CurrentDecodeBuffer } from "@scripts/codec/decoder/base";
+import { type DecoderSets } from "@scripts/codec/decoder/decoderSets";
+import { type DecoderOperationsStore } from "../../decoderOperationsStore";
+
+export class NumberDecodeOperation implements DecodeOperation {
+	public isBeingUsed = false;
+
+	public content = new Uint8Array(8);
+
+	public dataView = new DataView(this.content.buffer);
+
+	public offset = 0;
+
+	public init(): void {
+		this.isBeingUsed = true;
+	}
+
+	public exec(
+		currentBuffer: CurrentDecodeBuffer,
+		lastProcessedValue: LastProcessedValue,
+		operationsStack: DecodeOperationsStack,
+		decoderSets: DecoderSets,
+		operationsStore: DecoderOperationsStore,
+	): void {
+		const byteLength = Math.min(
+			currentBuffer.value.length - currentBuffer.offset,
+			8 - this.offset,
+		);
+
+		this.content.set(
+			currentBuffer.value.subarray(
+				currentBuffer.offset,
+				currentBuffer.offset + byteLength,
+			),
+			this.offset,
+		);
+
+		this.offset += byteLength;
+		currentBuffer.offset += byteLength;
+
+		if (this.offset === 8) {
+			lastProcessedValue.value = this.dataView.getFloat64(0, true);
+
+			this.offset = 0;
+			this.isBeingUsed = false;
+		} else {
+			operationsStack.push(this);
+		}
+	}
+}

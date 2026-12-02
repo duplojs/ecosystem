@@ -1,19 +1,16 @@
-import { type CurrentEncodeBuffer, type EncodeOperationsStack, type EncoderSets } from "@scripts/codec";
+import { createEncoderOperationsStore, type CurrentEncodeBuffer, type EncodeOperationsStack, type EncoderSets } from "@scripts/codec";
 import { bufferByteLength, bufferFlushOffset } from "@scripts/constants";
 
-class _CurrentEncodeBuffer implements CurrentEncodeBuffer {
-	public value = new Uint8Array(bufferByteLength);
-
-	public offset = 0;
-}
-
-export function encode(
+export function encodeToReadableStream(
 	value: unknown,
 	encoderSets: EncoderSets,
 ) {
 	const operationsStack: EncodeOperationsStack = [];
-	const operationsStore = encoderSets.createOperationStore();
-	const currentBuffer: CurrentEncodeBuffer = new _CurrentEncodeBuffer();
+	const operationsStore = createEncoderOperationsStore();
+	const currentBuffer: CurrentEncodeBuffer = {
+		value: new Uint8Array(bufferByteLength),
+		offset: 0,
+	};
 
 	return new ReadableStream(
 		{

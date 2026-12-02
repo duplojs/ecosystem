@@ -1,5 +1,5 @@
 import { type CurrentEncodeBuffer, type Encoder, type EncoderValueConstructor, type EncodeOperationsStack } from "./base";
-import { createEncoderOperationsStore, type EncoderOperationsStore } from "./encoderOperationsStore";
+import { type EncoderOperationsStore } from "./encoderOperationsStore";
 
 export interface EncoderSets {
 	findAndStart(
@@ -8,7 +8,6 @@ export interface EncoderSets {
 		operationsStore: EncoderOperationsStore,
 		operationsStack: EncodeOperationsStack,
 	): void;
-	createOperationStore(): EncoderOperationsStore;
 }
 
 export function createEncoderSets(
@@ -46,7 +45,6 @@ export function createEncoderSets(
 				operationsStore,
 			);
 		},
-		createOperationStore: createEncoderOperationsStore,
 	};
 
 	return encoderSets;

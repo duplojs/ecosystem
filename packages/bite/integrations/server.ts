@@ -1,10 +1,11 @@
-import { createServer, type IncomingMessage } from "node:http";
+import { createServer, type ServerResponse, type IncomingMessage } from "node:http";
 import { Readable } from "node:stream";
 import { pipeline } from "node:stream/promises";
 import * as BITE from "@duplojs/BITE";
+import { once } from "node:events";
 
-const encoders = BITE.createEncoderSets([BITE.stringEncoder, BITE.objectEncoder]);
-const decoders = BITE.createDecoderSets([BITE.stringDecoder, BITE.objectDecoder]);
+const encoders = BITE.createEncoderSets([BITE.stringEncoder, BITE.objectEncoder, BITE.numberEncoder]);
+const decoders = BITE.createDecoderSets([BITE.stringDecoder, BITE.objectDecoder, BITE.numberDecoder]);
 
 function receiveJson(request: IncomingMessage): Promise<unknown> {
 	return new Promise((resolve, reject) => {
@@ -22,9 +23,78 @@ function receiveJson(request: IncomingMessage): Promise<unknown> {
 			try {
 				resolve(JSON.parse(body));
 			} catch (error) {
-				reject(error);
+				reject(error as Error);
 			}
 		});
+	});
+}
+
+export function receiveBite(
+	request: IncomingMessage,
+): Promise<unknown> {
+	const decoder = BITE.createDecodeSyncStream(decoders);
+
+	return new Promise((resolve, reject) => {
+		request.on("data", (chunk: Uint8Array) => {
+			try {
+				decoder.push(chunk);
+			} catch (error) {
+				reject(error as Error);
+				request.destroy();
+			}
+		});
+
+		request.once("end", () => {
+			try {
+				resolve(decoder.finish());
+			} catch (error) {
+				reject(error as Error);
+			}
+		});
+
+		request.once("error", reject);
+		request.once("close", () => {
+			if (!request.readableEnded) {
+				reject(new Error("Request closed"));
+			}
+		});
+	});
+}
+
+export function sendBite(
+	response: ServerResponse,
+	value: unknown,
+): Promise<void> {
+	const encoder = BITE.createEncodeSyncStream(value, encoders);
+
+	return new Promise((resolve, reject) => {
+		response.once("error", reject);
+		response.once("finish", resolve);
+		response.once("close", () => {
+			if (!response.writableFinished) {
+				reject(new Error("Response closed"));
+			}
+		});
+
+		function flush() {
+			try {
+				let chunk: Uint8Array | undefined = undefined;
+
+				while ((chunk = encoder.pull()) !== undefined) {
+					if (!response.write(chunk)) {
+						response.once("drain", flush);
+						return;
+					}
+				}
+
+				response.end();
+			} catch (error) {
+				reject(error as Error);
+				response.destroy();
+			}
+		}
+
+		flush();
 	});
 }
 
@@ -37,9 +107,9 @@ export async function startTransferServer() {
 			}
 
 			if (request.url === "/bite") {
-				const value = await BITE.decode(Readable.toWeb(request), decoders);
+				const value = await receiveBite(request);
 				response.writeHead(200, { "content-type": "application/octet-stream" });
-				await pipeline(Readable.fromWeb(BITE.encode(value, encoders)), response);
+				await sendBite(response, value);
 			} else if (request.url === "/json") {
 				const value: unknown = await receiveJson(request);
 				response.writeHead(200, { "content-type": "application/json" });
@@ -101,7 +171,7 @@ export async function transferBite(url: string, value: unknown): Promise<unknown
 	const options: RequestInit & { duplex: "half" } = {
 		method: "POST",
 		headers: { "content-type": "application/octet-stream" },
-		body: BITE.encode(value, encoders),
+		body: BITE.encodeToReadableStream(value, encoders),
 		duplex: "half",
 		signal: AbortSignal.timeout(10_000),
 	};
@@ -110,7 +180,7 @@ export async function transferBite(url: string, value: unknown): Promise<unknown
 		throw new Error(`BITE request failed: ${response.status}`);
 	}
 
-	return BITE.decode(response.body, decoders);
+	return BITE.decodeFromReadableStream(response.body, decoders);
 }
 
 export async function transferJson(url: string, value: unknown): Promise<unknown> {

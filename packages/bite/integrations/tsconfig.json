@@ -4,7 +4,8 @@
     "types": [
       "node",
       "vitest/globals"
-    ]
+    ],
+	"allowImportingTsExtensions": true
   },
   "include": [
     "./**/*.ts"

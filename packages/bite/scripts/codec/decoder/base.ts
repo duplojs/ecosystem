@@ -4,7 +4,7 @@ import { type DecoderSets } from "./decoderSets";
 export interface LastProcessedValue {
 	value: unknown;
 }
-export interface CurrentBuffer {
+export interface CurrentDecodeBuffer {
 	value: Uint8Array;
 	offset: number;
 }
@@ -14,7 +14,7 @@ export interface DecodeOperation {
 		...args: unknown[]
 	): void;
 	exec(
-		currentBuffer: CurrentBuffer,
+		currentBuffer: CurrentDecodeBuffer,
 		lastProcessedValue: LastProcessedValue,
 		operationsStack: DecodeOperationsStack,
 		decoderSets: DecoderSets,
@@ -29,7 +29,7 @@ export interface Decoder<
 	readonly byteIdentifier: number;
 	readonly operationConstructor: GenericOperationConstructor;
 	start(
-		currentBuffer: CurrentBuffer,
+		currentBuffer: CurrentDecodeBuffer,
 		lastProcessedValue: LastProcessedValue,
 		operation: InstanceType<GenericOperationConstructor>,
 		operationsStack: DecodeOperationsStack,

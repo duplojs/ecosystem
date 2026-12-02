@@ -1,14 +1,13 @@
-import { type LastProcessedValue, type DecodeOperationsStack, type Decoder, type CurrentBuffer } from "./base";
-import { createDecoderOperationsStore, type DecoderOperationsStore } from "./decoderOperationsStore";
+import { type LastProcessedValue, type DecodeOperationsStack, type Decoder, type CurrentDecodeBuffer } from "./base";
+import { type DecoderOperationsStore } from "./decoderOperationsStore";
 
 export interface DecoderSets {
 	findAndStart(
-		currentBuffer: CurrentBuffer,
+		currentBuffer: CurrentDecodeBuffer,
 		lastProcessedValue: LastProcessedValue,
 		operationsStore: DecoderOperationsStore,
 		operationsStack: DecodeOperationsStack,
 	): void;
-	createOperationStore(): DecoderOperationsStore;
 }
 
 export function createDecoderSets(
@@ -48,7 +47,6 @@ export function createDecoderSets(
 				operationsStore,
 			);
 		},
-		createOperationStore: createDecoderOperationsStore,
 	};
 
 	return decoderSets;

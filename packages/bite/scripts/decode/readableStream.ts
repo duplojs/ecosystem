@@ -1,23 +1,11 @@
-import { type LastProcessedValue, type DecodeOperationsStack, type DecoderSets, type CurrentBuffer } from "@scripts/codec";
+import { type LastProcessedValue, type DecodeOperationsStack, type DecoderSets, type CurrentDecodeBuffer, createDecoderOperationsStore } from "@scripts/codec";
 
-class _LastProcessedValue implements LastProcessedValue {
-	public value: unknown = undefined;
-}
-
-class _CurrentBuffer implements CurrentBuffer {
-	public offset = 0;
-
-	public constructor(
-		public value: Uint8Array,
-	) {}
-}
-
-export async function decode(
+export async function decodeFromReadableStream(
 	readableStream: ReadableStream,
 	decoderSets: DecoderSets,
 ): Promise<unknown> {
 	const operationsStack: DecodeOperationsStack = [];
-	const operationsStore = decoderSets.createOperationStore();
+	const operationsStore = createDecoderOperationsStore();
 	const reader = readableStream.getReader();
 
 	let result = await reader.read();
@@ -26,8 +14,11 @@ export async function decode(
 		return;
 	}
 
-	const lastProcessedValue = new _LastProcessedValue();
-	const currentBuffer: CurrentBuffer = new _CurrentBuffer(result.value);
+	const lastProcessedValue: LastProcessedValue = { value: undefined };
+	const currentBuffer: CurrentDecodeBuffer = {
+		value: result.value,
+		offset: 0,
+	};
 
 	decoderSets.findAndStart(
 		currentBuffer,

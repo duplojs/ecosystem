@@ -1,5 +1,5 @@
 import { endByte } from "@scripts/constants";
-import { type DecodeOperationsStack, type LastProcessedValue, type DecodeOperation, type CurrentBuffer } from "@scripts/codec/decoder/base";
+import { type DecodeOperationsStack, type LastProcessedValue, type DecodeOperation, type CurrentDecodeBuffer } from "@scripts/codec/decoder/base";
 import { type DecoderSets } from "@scripts/codec/decoder/decoderSets";
 
 const defaultTextDecoderParams = {
@@ -17,9 +17,7 @@ export class StringDecodeOperation implements DecodeOperation {
 
 	public chunkLength: undefined | Uint8Array | number = undefined;
 
-	public constructor(
-		public decoder = new TextDecoder("utf-8", defaultTextDecoderParams),
-	) {}
+	public decoder = new TextDecoder("utf-8", defaultTextDecoderParams);
 
 	public init(): void {
 		this.isBeingUsed = true;
@@ -28,7 +26,7 @@ export class StringDecodeOperation implements DecodeOperation {
 	}
 
 	public exec(
-		currentBuffer: CurrentBuffer,
+		currentBuffer: CurrentDecodeBuffer,
 		lastProcessedValue: LastProcessedValue,
 		operationsStack: DecodeOperationsStack,
 		decoderSets: DecoderSets,

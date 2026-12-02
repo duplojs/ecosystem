@@ -4,10 +4,10 @@ import { type EncoderSets } from "../../encoderSets";
 import { stringFragmentStartByte } from "@scripts/codec/stringConstants";
 
 const textEncoder = new TextEncoder();
-const chunkPrefixByteLength = 2;
 const fragmentStartByteLength = 1;
+const chunkPrefixByteLength = 2;
+const maxChunkByteLength = 65_536;
 const fragmentHeaderByteLength = fragmentStartByteLength + chunkPrefixByteLength;
-const chunkEndByteOffset = -endByteLength;
 
 export class StringEncodeOperation implements EncodeOperation {
 	public isBeingUsed = false;
@@ -25,21 +25,28 @@ export class StringEncodeOperation implements EncodeOperation {
 	public exec(
 		currentBuffer: CurrentEncodeBuffer,
 		operationsStack: EncodeOperationsStack,
-		encoderSets: EncoderSets,
 	): void {
-		const fragmentOffset = currentBuffer.offset;
-		const chunkBuffer = currentBuffer.value.subarray(
-			fragmentOffset + fragmentHeaderByteLength,
-			chunkEndByteOffset,
+		const bufferOffset = currentBuffer.offset;
+
+		const currentMaxChunkByteLength = Math.min(
+			currentBuffer.value.length - bufferOffset,
+			maxChunkByteLength,
 		);
+
+		const startChunkBufferOffset = bufferOffset + fragmentHeaderByteLength;
+		const chunkBuffer = currentBuffer.value.subarray(
+			startChunkBufferOffset,
+			startChunkBufferOffset + currentMaxChunkByteLength - endByteLength,
+		);
+
 		const { read, written } = textEncoder.encodeInto(
 			this.value.slice(this.offset),
 			chunkBuffer,
 		);
 
-		currentBuffer.value[fragmentOffset] = stringFragmentStartByte;
-		currentBuffer.value[fragmentOffset + 1] = written >>> 8;
-		currentBuffer.value[fragmentOffset + 2] = written & 0xFF;
+		currentBuffer.value[bufferOffset] = stringFragmentStartByte;
+		currentBuffer.value[bufferOffset + 1] = written >>> 8;
+		currentBuffer.value[bufferOffset + 2] = written & 0xFF;
 		currentBuffer.offset += fragmentHeaderByteLength + written;
 		this.offset += read;
 
