@@ -1,6 +1,7 @@
+import { writeByte, writeUint16 } from "../../buffer";
+import { pushOperation } from "../../../operationsStack";
 import { endByte, endByteLength } from "@scripts/constants";
-import { type CurrentEncodeBuffer, type EncodeOperation, type EncodeOperationsStack } from "@scripts/codec/encoder/base";
-import { type EncoderSets } from "../../encoderSets";
+import { type EncodeStringCache, type CurrentEncodeBuffer, type EncodeOperation, type EncodeOperationsStack } from "@scripts/codec/encoder/base";
 import { stringFragmentStartByte } from "@scripts/codec/stringConstants";
 
 const textEncoder = new TextEncoder();
@@ -28,12 +29,13 @@ export class StringEncodeOperation implements EncodeOperation {
 	): void {
 		const bufferOffset = currentBuffer.offset;
 
+		const startChunkBufferOffset = bufferOffset + fragmentHeaderByteLength;
+
 		const currentMaxChunkByteLength = Math.min(
-			currentBuffer.value.length - bufferOffset,
+			currentBuffer.value.length - startChunkBufferOffset,
 			maxChunkByteLength,
 		);
 
-		const startChunkBufferOffset = bufferOffset + fragmentHeaderByteLength;
 		const chunkBuffer = currentBuffer.value.subarray(
 			startChunkBufferOffset,
 			startChunkBufferOffset + currentMaxChunkByteLength - endByteLength,
@@ -44,18 +46,17 @@ export class StringEncodeOperation implements EncodeOperation {
 			chunkBuffer,
 		);
 
-		currentBuffer.value[bufferOffset] = stringFragmentStartByte;
-		currentBuffer.value[bufferOffset + 1] = written >>> 8;
-		currentBuffer.value[bufferOffset + 2] = written & 0xFF;
-		currentBuffer.offset += fragmentHeaderByteLength + written;
+		writeByte(currentBuffer, stringFragmentStartByte);
+		writeUint16(currentBuffer, written);
+		currentBuffer.offset += written;
 		this.offset += read;
 
 		if (this.offset === this.value.length) {
 			this.isBeingUsed = false;
 			this.value = "";
-			currentBuffer.value[currentBuffer.offset++] = endByte;
+			writeByte(currentBuffer, endByte);
 		} else {
-			operationsStack.push(this);
+			pushOperation(operationsStack, this);
 		}
 	}
 }

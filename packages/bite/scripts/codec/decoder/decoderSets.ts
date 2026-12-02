@@ -1,4 +1,4 @@
-import { type LastProcessedValue, type DecodeOperationsStack, type Decoder, type CurrentDecodeBuffer } from "./base";
+import { type LastProcessedValue, type DecodeOperationsStack, type Decoder, type CurrentDecodeBuffer, type DecodeStringCache } from "./base";
 import { type DecoderOperationsStore } from "./decoderOperationsStore";
 
 export interface DecoderSets {
@@ -7,6 +7,7 @@ export interface DecoderSets {
 		lastProcessedValue: LastProcessedValue,
 		operationsStore: DecoderOperationsStore,
 		operationsStack: DecodeOperationsStack,
+		stringCache: DecodeStringCache,
 	): void;
 }
 
@@ -25,6 +26,7 @@ export function createDecoderSets(
 			lastProcessedValue,
 			operationsStore,
 			operationsStack,
+			stringCache,
 		) {
 			const byteIdentifier = currentBuffer.value[currentBuffer.offset];
 			if (!byteIdentifier) {
@@ -43,6 +45,7 @@ export function createDecoderSets(
 				lastProcessedValue,
 				operationsStore.get(decoder),
 				operationsStack,
+				stringCache,
 				decoderSets,
 				operationsStore,
 			);

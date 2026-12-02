@@ -1,3 +1,5 @@
+import { writeByte } from "../../buffer";
+import { pushOperation } from "../../../operationsStack";
 import { createEncoder } from "@scripts/codec/encoder/base";
 import { NumberEncodeOperation } from "./operation";
 
@@ -12,9 +14,9 @@ export const numberEncoder = createEncoder({
 		operation,
 		operationsStack,
 	) {
-		currentBuffer.value[currentBuffer.offset++] = byteIdentifier;
+		writeByte(currentBuffer, byteIdentifier);
 
 		operation.init(value);
-		operationsStack.push(operation);
+		pushOperation(operationsStack, operation);
 	},
 });

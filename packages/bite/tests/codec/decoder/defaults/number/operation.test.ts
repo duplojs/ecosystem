@@ -38,7 +38,10 @@ describe("NumberDecodeOperation", () => {
 
 	it("requeues an incomplete number and resets its offset before reuse", () => {
 		const operation = new NumberDecodeOperation();
-		const stack: DecodeOperationsStack = [];
+		const stack: DecodeOperationsStack = {
+			value: new Array(10),
+			cursor: 0,
+		};
 		const decoders = createDecoderSets([]);
 		const store = decoders.createOperationStore();
 		const currentBuffer = {
@@ -60,7 +63,7 @@ describe("NumberDecodeOperation", () => {
 		expect(operation.isBeingUsed).toBe(true);
 		expect(operation.offset).toBe(4);
 		expect(currentBuffer.offset).toBe(4);
-		expect(stack.pop()).toBe(operation);
+		expect(stack.value[--stack.cursor]).toBe(operation);
 
 		currentBuffer.value = new Uint8Array([0, 0, 240, 63]);
 		currentBuffer.offset = 0;
@@ -75,7 +78,7 @@ describe("NumberDecodeOperation", () => {
 		expect(lastProcessedValue.value).toBe(1);
 		expect(operation.isBeingUsed).toBe(false);
 		expect(operation.offset).toBe(0);
-		expect(stack).toStrictEqual([]);
+		expect(stack.cursor).toBe(0);
 
 		operation.init();
 		currentBuffer.value = new Uint8Array([

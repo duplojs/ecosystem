@@ -1,5 +1,11 @@
 export const endByte = 0;
 export const endByteLength = 1;
+export const stringCacheByte = 1;
+export const stringCacheByteLength = 1;
+export const stringCacheChunkByteLength = 2;
+export const maximumStringCacheIndex = 0xFFFF;
+
+export const maxCachedStringLength = 256;
 
 export const bufferByteLength = 65_536;
 

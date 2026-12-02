@@ -1,7 +1,11 @@
-import { endByte } from "@scripts/constants";
+import { getEncodeStringCacheIndex, addEncodeStringCache } from "../../stringCache";
+import { writeByte } from "../../buffer";
+import { pushOperation } from "../../../operationsStack";
+import { endByte, maxCachedStringLength, maximumStringCacheIndex } from "@scripts/constants";
 import { createEncoder } from "@scripts/codec/encoder/base";
 import { StringEncodeOperation } from "./operation";
 import { stringByteIdentifier } from "@scripts/codec/stringConstants";
+import { encodeStringCache } from "../../encodeStringCache";
 
 export const stringEncoder = createEncoder({
 	byteIdentifier: stringByteIdentifier,
@@ -13,14 +17,29 @@ export const stringEncoder = createEncoder({
 		byteIdentifier,
 		operation,
 		operationsStack,
+		stringCache,
 	) {
-		currentBuffer.value[currentBuffer.offset++] = byteIdentifier;
-
 		if (value === "") {
-			currentBuffer.value[currentBuffer.offset++] = endByte;
-		} else {
-			operation.init(value);
-			operationsStack.push(operation);
+			writeByte(currentBuffer, byteIdentifier);
+			writeByte(currentBuffer, endByte);
+			return;
 		}
+
+		if (value.length < maxCachedStringLength) {
+			const cacheIndex = getEncodeStringCacheIndex(stringCache, value);
+			if (cacheIndex !== undefined) {
+				encodeStringCache(cacheIndex, currentBuffer);
+			} else {
+				writeByte(currentBuffer, byteIdentifier);
+				addEncodeStringCache(stringCache, value);
+				operation.init(value);
+				pushOperation(operationsStack, operation);
+			}
+			return;
+		}
+
+		writeByte(currentBuffer, byteIdentifier);
+		operation.init(value);
+		pushOperation(operationsStack, operation);
 	},
 });

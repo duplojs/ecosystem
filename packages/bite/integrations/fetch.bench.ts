@@ -4,8 +4,8 @@ import { stringTransferCases } from "./stringCases.ts";
 import { objectTransferCases } from "./objectCases.ts";
 
 const cases = [
-	// ...numberTransferCases,
-	// ...stringTransferCases,
+	...numberTransferCases,
+	...stringTransferCases,
 	...objectTransferCases,
 ];
 
@@ -34,10 +34,11 @@ describe.each(cases)("fetch round trip: $name", ({ value }) => {
 				await transferJson(server!.url, value);
 			}),
 			{
-				time: 1_000,
-				iterations: 100,
-				warmupTime: 300,
+				time: 10_000,
+				iterations: 1_000,
+				warmupTime: 2_000,
+				warmupIterations: 100,
 			},
 		);
-	}, 900_000);
+	}, 100_000);
 });

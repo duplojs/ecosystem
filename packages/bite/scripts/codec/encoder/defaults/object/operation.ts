@@ -1,4 +1,6 @@
-import { type CurrentEncodeBuffer, type EncodeOperation, type EncodeOperationsStack } from "@scripts/codec/encoder/base";
+import { writeByte } from "../../buffer";
+import { pushOperation } from "../../../operationsStack";
+import { type EncodeStringCache, type CurrentEncodeBuffer, type EncodeOperation, type EncodeOperationsStack } from "@scripts/codec/encoder/base";
 import { type EncoderSets } from "../../encoderSets";
 import { endByte } from "@scripts/constants";
 import { type EncoderOperationsStore } from "../../encoderOperationsStore";
@@ -27,6 +29,7 @@ export class ObjectEncodeOperation implements EncodeOperation {
 	public exec(
 		currentBuffer: CurrentEncodeBuffer,
 		operationsStack: EncodeOperationsStack,
+		stringCache: EncodeStringCache,
 		encoderSets: EncoderSets,
 		encoderOperationsStore: EncoderOperationsStore,
 	): void {
@@ -34,29 +37,31 @@ export class ObjectEncodeOperation implements EncodeOperation {
 			this.isBeingUsed = false;
 			this.value = defaultValue;
 			this.keys = defaultKeys;
-			currentBuffer.value[currentBuffer.offset++] = endByte;
+			writeByte(currentBuffer, endByte);
 			return;
 		}
 
 		if (this.currentKey !== undefined) {
-			operationsStack.push(this);
+			pushOperation(operationsStack, this);
 			encoderSets.findAndStart(
 				this.value[this.currentKey as never],
 				currentBuffer,
 				encoderOperationsStore,
 				operationsStack,
+				stringCache,
 			);
 			this.currentKey = undefined;
 			return;
 		}
 
 		this.currentKey = this.keys.pop()!;
-		operationsStack.push(this);
+		pushOperation(operationsStack, this);
 		encoderSets.findAndStart(
 			this.currentKey,
 			currentBuffer,
 			encoderOperationsStore,
 			operationsStack,
+			stringCache,
 		);
 	}
 }

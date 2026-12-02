@@ -1,11 +1,13 @@
 import { createServer, type ServerResponse, type IncomingMessage } from "node:http";
-import { Readable } from "node:stream";
-import { pipeline } from "node:stream/promises";
 import * as BITE from "@duplojs/BITE";
-import { once } from "node:events";
 
 const encoders = BITE.createEncoderSets([BITE.stringEncoder, BITE.objectEncoder, BITE.numberEncoder]);
-const decoders = BITE.createDecoderSets([BITE.stringDecoder, BITE.objectDecoder, BITE.numberDecoder]);
+const decoders = BITE.createDecoderSets([
+	BITE.stringDecoder,
+	BITE.objectDecoder,
+	BITE.numberDecoder,
+	BITE.stringCacheDecoder,
+]);
 
 function receiveJson(request: IncomingMessage): Promise<unknown> {
 	return new Promise((resolve, reject) => {
@@ -108,11 +110,11 @@ export async function startTransferServer() {
 
 			if (request.url === "/bite") {
 				const value = await receiveBite(request);
-				response.writeHead(200, { "content-type": "application/octet-stream" });
+				response.setHeader("content-type", "application/octet-stream");
 				await sendBite(response, value);
 			} else if (request.url === "/json") {
 				const value: unknown = await receiveJson(request);
-				response.writeHead(200, { "content-type": "application/json" });
+				response.setHeader("content-type", "application/json");
 				response.end(JSON.stringify(value));
 			} else {
 				response.writeHead(404).end();

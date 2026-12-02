@@ -1,6 +1,9 @@
-import { type DecodeOperationsStack, type LastProcessedValue, type DecodeOperation, type CurrentDecodeBuffer } from "@scripts/codec/decoder/base";
+import { pushOperation } from "../../../operationsStack";
+import { type DecodeOperationsStack, type LastProcessedValue, type DecodeOperation, type CurrentDecodeBuffer, type DecodeStringCache } from "@scripts/codec/decoder/base";
 import { type DecoderSets } from "@scripts/codec/decoder/decoderSets";
 import { type DecoderOperationsStore } from "../../decoderOperationsStore";
+
+const maxByteNumberLength = 8;
 
 export class NumberDecodeOperation implements DecodeOperation {
 	public isBeingUsed = false;
@@ -19,12 +22,13 @@ export class NumberDecodeOperation implements DecodeOperation {
 		currentBuffer: CurrentDecodeBuffer,
 		lastProcessedValue: LastProcessedValue,
 		operationsStack: DecodeOperationsStack,
+		stringCache: DecodeStringCache,
 		decoderSets: DecoderSets,
 		operationsStore: DecoderOperationsStore,
 	): void {
 		const byteLength = Math.min(
 			currentBuffer.value.length - currentBuffer.offset,
-			8 - this.offset,
+			maxByteNumberLength - this.offset,
 		);
 
 		this.content.set(
@@ -38,13 +42,13 @@ export class NumberDecodeOperation implements DecodeOperation {
 		this.offset += byteLength;
 		currentBuffer.offset += byteLength;
 
-		if (this.offset === 8) {
+		if (this.offset === maxByteNumberLength) {
 			lastProcessedValue.value = this.dataView.getFloat64(0, true);
 
 			this.offset = 0;
 			this.isBeingUsed = false;
 		} else {
-			operationsStack.push(this);
+			pushOperation(operationsStack, this);
 		}
 	}
 }

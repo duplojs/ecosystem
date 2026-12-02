@@ -1,11 +1,15 @@
-import { createDecoderOperationsStore, type CurrentDecodeBuffer, type LastProcessedValue, type DecodeOperationsStack, type DecoderSets } from "@scripts/codec";
+import { popOperation, type DecodeStringCache, createDecoderOperationsStore, type CurrentDecodeBuffer, type LastProcessedValue, type DecodeOperationsStack, type DecoderSets } from "@scripts/codec";
 
 export function decodeFromIterable(
 	iterable: Iterable<Uint8Array>,
 	decoderSets: DecoderSets,
 ): unknown {
-	const operationsStack: DecodeOperationsStack = [];
+	const operationsStack: DecodeOperationsStack = {
+		value: new Array(10),
+		cursor: 0,
+	};
 	const operationsStore = createDecoderOperationsStore();
+	const stringCache: DecodeStringCache = [];
 	const iterator = iterable[Symbol.iterator]();
 
 	let result = iterator.next();
@@ -29,9 +33,10 @@ export function decodeFromIterable(
 		lastProcessedValue,
 		operationsStore,
 		operationsStack,
+		stringCache,
 	);
 
-	while (operationsStack.length > 0) {
+	while (operationsStack.cursor > 0) {
 		if (currentBuffer.offset === currentBuffer.value.length) {
 			result = iterator.next();
 
@@ -44,10 +49,11 @@ export function decodeFromIterable(
 			continue;
 		}
 
-		operationsStack.pop()!.exec(
+		popOperation(operationsStack)!.exec(
 			currentBuffer,
 			lastProcessedValue,
 			operationsStack,
+			stringCache,
 			decoderSets,
 			operationsStore,
 		);

@@ -1,11 +1,15 @@
-import { type LastProcessedValue, type DecodeOperationsStack, type DecoderSets, type CurrentDecodeBuffer, createDecoderOperationsStore } from "@scripts/codec";
+import { popOperation, type DecodeStringCache, type LastProcessedValue, type DecodeOperationsStack, type DecoderSets, type CurrentDecodeBuffer, createDecoderOperationsStore } from "@scripts/codec";
 
 export async function decodeFromReadableStream(
 	readableStream: ReadableStream,
 	decoderSets: DecoderSets,
 ): Promise<unknown> {
-	const operationsStack: DecodeOperationsStack = [];
+	const operationsStack: DecodeOperationsStack = {
+		value: new Array(10),
+		cursor: 0,
+	};
 	const operationsStore = createDecoderOperationsStore();
+	const stringCache: DecodeStringCache = [];
 	const reader = readableStream.getReader();
 
 	let result = await reader.read();
@@ -25,6 +29,7 @@ export async function decodeFromReadableStream(
 		lastProcessedValue,
 		operationsStore,
 		operationsStack,
+		stringCache,
 	);
 
 	while (result.value !== undefined) {
@@ -35,15 +40,14 @@ export async function decodeFromReadableStream(
 				currentBuffer.offset = 0;
 			}
 		} else {
-			const operation = operationsStack.pop();
-
-			if (!operation) {
+			if (operationsStack.cursor === 0) {
 				break;
 			}
-			operation.exec(
+			popOperation(operationsStack)!.exec(
 				currentBuffer,
 				lastProcessedValue,
 				operationsStack,
+				stringCache,
 				decoderSets,
 				operationsStore,
 			);

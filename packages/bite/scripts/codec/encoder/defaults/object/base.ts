@@ -1,3 +1,5 @@
+import { writeByte } from "../../buffer";
+import { pushOperation } from "../../../operationsStack";
 import { endByte } from "@scripts/constants";
 import { createEncoder } from "@scripts/codec/encoder/base";
 import { ObjectEncodeOperation } from "./operation";
@@ -13,18 +15,18 @@ export const objectEncoder = createEncoder({
 		operation,
 		operationsStack,
 	) {
-		currentBuffer.value[currentBuffer.offset++] = byteIdentifier;
+		writeByte(currentBuffer, byteIdentifier);
 
 		const keys = Object.keys(value);
 
 		if (keys.length === 0) {
-			currentBuffer.value[currentBuffer.offset++] = endByte;
+			writeByte(currentBuffer, endByte);
 		} else {
 			operation.init(
 				value,
 				keys,
 			);
-			operationsStack.push(operation);
+			pushOperation(operationsStack, operation);
 		}
 	},
 });

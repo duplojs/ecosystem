@@ -1,5 +1,6 @@
 import { type DecoderOperationsStore } from "./decoderOperationsStore";
 import { type DecoderSets } from "./decoderSets";
+import { type OperationsStack } from "../operationsStack";
 
 export interface LastProcessedValue {
 	value: unknown;
@@ -8,6 +9,7 @@ export interface CurrentDecodeBuffer {
 	value: Uint8Array;
 	offset: number;
 }
+export type DecodeStringCache = string[];
 export interface DecodeOperation {
 	isBeingUsed: boolean;
 	init(
@@ -17,11 +19,12 @@ export interface DecodeOperation {
 		currentBuffer: CurrentDecodeBuffer,
 		lastProcessedValue: LastProcessedValue,
 		operationsStack: DecodeOperationsStack,
+		stringCache: DecodeStringCache,
 		decoderSets: DecoderSets,
 		operationsStore: DecoderOperationsStore,
 	): void;
 }
-export type DecodeOperationsStack = DecodeOperation[];
+export type DecodeOperationsStack = OperationsStack<DecodeOperation>;
 
 export interface Decoder<
 	GenericOperationConstructor extends (new() => DecodeOperation) = (new() => DecodeOperation),
@@ -33,6 +36,7 @@ export interface Decoder<
 		lastProcessedValue: LastProcessedValue,
 		operation: InstanceType<GenericOperationConstructor>,
 		operationsStack: DecodeOperationsStack,
+		stringCache: DecodeStringCache,
 		decoderSets: DecoderSets,
 		operationsStore: DecoderOperationsStore,
 	): void;

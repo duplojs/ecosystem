@@ -1,6 +1,23 @@
-import { createDecoderSets, decode, stringDecoder } from "@scripts";
+import { createDecoderSets, decodeFromReadableStream, stringDecoder } from "@scripts";
 
 describe("StringDecodeOperation", () => {
+	it("combines a nonzero saved length byte with the next chunk", async() => {
+		const content = new Uint8Array(258);
+		content.fill(65, 1, 257);
+		const stream = new ReadableStream({
+			type: "bytes",
+			start(controller) {
+				controller.enqueue(new Uint8Array([10, 10, 1]));
+				controller.enqueue(content);
+				controller.close();
+			},
+		});
+
+		const result = await decodeFromReadableStream(stream, createDecoderSets([stringDecoder]));
+
+		expect(result).toBe("A".repeat(256));
+	});
+
 	it.each([
 		{
 			name: "empty string",
@@ -96,7 +113,7 @@ describe("StringDecodeOperation", () => {
 			},
 		});
 
-		const result = await decode(stream, createDecoderSets([stringDecoder]));
+		const result = await decodeFromReadableStream(stream, createDecoderSets([stringDecoder]));
 
 		expect(result).toBe(expected);
 	});

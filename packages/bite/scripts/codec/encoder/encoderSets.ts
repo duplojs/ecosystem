@@ -1,4 +1,4 @@
-import { type CurrentEncodeBuffer, type Encoder, type EncoderValueConstructor, type EncodeOperationsStack } from "./base";
+import { type CurrentEncodeBuffer, type Encoder, type EncoderValueConstructor, type EncodeOperationsStack, type EncodeStringCache } from "./base";
 import { type EncoderOperationsStore } from "./encoderOperationsStore";
 
 export interface EncoderSets {
@@ -7,6 +7,7 @@ export interface EncoderSets {
 		currentBuffer: CurrentEncodeBuffer,
 		operationsStore: EncoderOperationsStore,
 		operationsStack: EncodeOperationsStack,
+		stringCache: EncodeStringCache,
 	): void;
 }
 
@@ -25,6 +26,7 @@ export function createEncoderSets(
 			currentBuffer,
 			operationsStore,
 			operationsStack,
+			stringCache,
 		) {
 			const constructor = value === null || value === undefined
 				? value
@@ -41,6 +43,7 @@ export function createEncoderSets(
 				encoder.byteIdentifier,
 				operationsStore.get(encoder),
 				operationsStack,
+				stringCache,
 				encoderSets,
 				operationsStore,
 			);

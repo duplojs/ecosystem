@@ -1,4 +1,5 @@
-import { type DecodeOperationsStack, type LastProcessedValue, type DecodeOperation, type CurrentDecodeBuffer } from "@scripts/codec/decoder/base";
+import { pushOperation } from "../../../operationsStack";
+import { type DecodeOperationsStack, type LastProcessedValue, type DecodeOperation, type CurrentDecodeBuffer, type DecodeStringCache } from "@scripts/codec/decoder/base";
 import { type DecoderSets } from "@scripts/codec/decoder/decoderSets";
 import { type DecoderOperationsStore } from "../../decoderOperationsStore";
 import { endByte } from "@scripts/constants";
@@ -27,6 +28,7 @@ export class ObjectDecodeOperation implements DecodeOperation {
 		currentBuffer: CurrentDecodeBuffer,
 		lastProcessedValue: LastProcessedValue,
 		operationsStack: DecodeOperationsStack,
+		stringCache: DecodeStringCache,
 		decoderSets: DecoderSets,
 		operationsStore: DecoderOperationsStore,
 	): void {
@@ -40,7 +42,7 @@ export class ObjectDecodeOperation implements DecodeOperation {
 			}
 
 			if (currentBuffer.offset === currentBuffer.value.length) {
-				operationsStack.push(this);
+				pushOperation(operationsStack, this);
 				return;
 			}
 
@@ -55,12 +57,13 @@ export class ObjectDecodeOperation implements DecodeOperation {
 			this.awaitKey = true;
 		}
 
-		operationsStack.push(this);
+		pushOperation(operationsStack, this);
 		decoderSets.findAndStart(
 			currentBuffer,
 			lastProcessedValue,
 			operationsStore,
 			operationsStack,
+			stringCache,
 		);
 	}
 }

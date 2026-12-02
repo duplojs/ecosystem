@@ -1,5 +1,7 @@
-import { endByte } from "@scripts/constants";
-import { type DecodeOperationsStack, type LastProcessedValue, type DecodeOperation, type CurrentDecodeBuffer } from "@scripts/codec/decoder/base";
+import { addDecodeStringCache } from "../../stringCache";
+import { pushOperation } from "../../../operationsStack";
+import { endByte, maxCachedStringLength } from "@scripts/constants";
+import { type DecodeOperationsStack, type LastProcessedValue, type DecodeOperation, type CurrentDecodeBuffer, type DecodeStringCache } from "@scripts/codec/decoder/base";
 import { type DecoderSets } from "@scripts/codec/decoder/decoderSets";
 
 const defaultTextDecoderParams = {
@@ -29,6 +31,7 @@ export class StringDecodeOperation implements DecodeOperation {
 		currentBuffer: CurrentDecodeBuffer,
 		lastProcessedValue: LastProcessedValue,
 		operationsStack: DecodeOperationsStack,
+		stringCache: DecodeStringCache,
 		decoderSets: DecoderSets,
 	): void {
 		if (this.fragmentIsStart === false) {
@@ -37,6 +40,9 @@ export class StringDecodeOperation implements DecodeOperation {
 				this.isBeingUsed = false;
 				this.value += this.decoder.decode();
 				lastProcessedValue.value = this.value;
+				if (this.value && this.value.length < maxCachedStringLength) {
+					addDecodeStringCache(stringCache, this.value);
+				}
 				this.value = "";
 				return;
 			} else {
@@ -46,7 +52,7 @@ export class StringDecodeOperation implements DecodeOperation {
 		}
 
 		if (currentBuffer.offset === currentBuffer.value.length) {
-			operationsStack.push(this);
+			pushOperation(operationsStack, this);
 			return;
 		}
 
@@ -54,7 +60,7 @@ export class StringDecodeOperation implements DecodeOperation {
 			if (currentBuffer.value.length - currentBuffer.offset === 1) {
 				this.chunkLength = currentBuffer.value.subarray(currentBuffer.offset);
 				currentBuffer.offset += 1;
-				operationsStack.push(this);
+				pushOperation(operationsStack, this);
 				return;
 			} else {
 				this.chunkLength = (
@@ -89,6 +95,6 @@ export class StringDecodeOperation implements DecodeOperation {
 			this.chunkLength = undefined;
 		}
 
-		operationsStack.push(this);
+		pushOperation(operationsStack, this);
 	}
 }

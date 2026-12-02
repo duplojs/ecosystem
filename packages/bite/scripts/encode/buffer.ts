@@ -1,14 +1,21 @@
-import { createEncoderOperationsStore, type EncoderSets, type CurrentEncodeBuffer, type EncodeOperationsStack } from "@scripts/codec";
+import { popOperation, createEncoderOperationsStore, type EncodeStringCache, type EncoderSets, type CurrentEncodeBuffer, type EncodeOperationsStack } from "@scripts/codec";
 import { bufferByteLength, minimumRemainingByteLength } from "@scripts/constants";
 
 export function encodeToBuffer(
 	value: unknown,
 	encoderSets: EncoderSets,
 ): Uint8Array {
-	const operationsStack: EncodeOperationsStack = [];
+	const operationsStack: EncodeOperationsStack = {
+		value: new Array(10),
+		cursor: 0,
+	};
 	const operationsStore = createEncoderOperationsStore();
 	const currentBuffer: CurrentEncodeBuffer = {
 		value: new Uint8Array(bufferByteLength),
+		offset: 0,
+	};
+	const stringCache: EncodeStringCache = {
+		store: Object.create(null),
 		offset: 0,
 	};
 
@@ -17,9 +24,10 @@ export function encodeToBuffer(
 		currentBuffer,
 		operationsStore,
 		operationsStack,
+		stringCache,
 	);
 
-	while (operationsStack.length > 0) {
+	while (operationsStack.cursor > 0) {
 		if (
 			currentBuffer.value.length - currentBuffer.offset
             < minimumRemainingByteLength
@@ -32,9 +40,10 @@ export function encodeToBuffer(
 			currentBuffer.value = buffer;
 		}
 
-		operationsStack.pop()!.exec(
+		popOperation(operationsStack)!.exec(
 			currentBuffer,
 			operationsStack,
+			stringCache,
 			encoderSets,
 			operationsStore,
 		);

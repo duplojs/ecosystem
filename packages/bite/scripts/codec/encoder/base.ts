@@ -1,5 +1,6 @@
 import { type EncoderOperationsStore } from "./encoderOperationsStore";
 import { type EncoderSets } from "./encoderSets";
+import { type OperationsStack } from "../operationsStack";
 
 export type EncoderValueConstructor = object | null | undefined;
 export type GetEncoderInstance<
@@ -12,6 +13,10 @@ export interface CurrentEncodeBuffer {
 	offset: number;
 }
 
+export interface EncodeStringCache {
+	store: Record<string, number>;
+	offset: number;
+}
 export interface EncodeOperation {
 	isBeingUsed: boolean;
 	init(
@@ -20,11 +25,12 @@ export interface EncodeOperation {
 	exec(
 		currentBuffer: CurrentEncodeBuffer,
 		operationsStack: EncodeOperationsStack,
+		stringCache: EncodeStringCache,
 		encoderSets: EncoderSets,
 		encoderOperationsStore: EncoderOperationsStore
 	): void;
 }
-export type EncodeOperationsStack = EncodeOperation[];
+export type EncodeOperationsStack = OperationsStack<EncodeOperation>;
 
 export interface Encoder<
 	GenericValueConstructor extends EncoderValueConstructor = EncoderValueConstructor,
@@ -39,6 +45,7 @@ export interface Encoder<
 		byteIdentifier: number,
 		operation: InstanceType<GenericOperationConstructor>,
 		operationsStack: EncodeOperationsStack,
+		stringCache: EncodeStringCache,
 		encoderSets: EncoderSets,
 		encoderOperationsStore: EncoderOperationsStore
 	): void;

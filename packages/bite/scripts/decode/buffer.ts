@@ -1,4 +1,4 @@
-import { createDecoderOperationsStore, type DecoderSets, type CurrentDecodeBuffer, type DecodeOperationsStack, type LastProcessedValue } from "@scripts/codec";
+import { popOperation, type DecodeStringCache, createDecoderOperationsStore, type DecoderSets, type CurrentDecodeBuffer, type DecodeOperationsStack, type LastProcessedValue } from "@scripts/codec";
 
 export function decodeFromBuffer(
 	buffer: Uint8Array,
@@ -8,8 +8,12 @@ export function decodeFromBuffer(
 		return;
 	}
 
-	const operationsStack: DecodeOperationsStack = [];
+	const operationsStack: DecodeOperationsStack = {
+		value: new Array(10),
+		cursor: 0,
+	};
 	const operationsStore = createDecoderOperationsStore();
+	const stringCache: DecodeStringCache = [];
 	const lastProcessedValue: LastProcessedValue = { value: undefined };
 	const currentBuffer: CurrentDecodeBuffer = {
 		value: buffer,
@@ -21,16 +25,18 @@ export function decodeFromBuffer(
 		lastProcessedValue,
 		operationsStore,
 		operationsStack,
+		stringCache,
 	);
 
 	while (
-		operationsStack.length > 0
+		operationsStack.cursor > 0
         && currentBuffer.offset < buffer.length
 	) {
-		operationsStack.pop()!.exec(
+		popOperation(operationsStack)!.exec(
 			currentBuffer,
 			lastProcessedValue,
 			operationsStack,
+			stringCache,
 			decoderSets,
 			operationsStore,
 		);

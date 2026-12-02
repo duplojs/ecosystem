@@ -1,3 +1,4 @@
+import { pushOperation } from "../../../operationsStack";
 import { createDecoder } from "@scripts/codec/decoder/base";
 import { NumberDecodeOperation } from "./operation";
 
@@ -9,9 +10,10 @@ export const numberDecoder = createDecoder({
 		lastProcessedValue,
 		operation,
 		operationsStack,
+		stringCache,
 		decoderSets,
 	) {
 		operation.init();
-		operationsStack.push(operation);
+		pushOperation(operationsStack, operation);
 	},
 });

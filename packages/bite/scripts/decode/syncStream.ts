@@ -1,4 +1,4 @@
-import { createDecoderOperationsStore, type CurrentDecodeBuffer, type DecodeOperationsStack, type DecoderSets, type LastProcessedValue } from "@scripts/codec";
+import { popOperation, type DecodeStringCache, createDecoderOperationsStore, type CurrentDecodeBuffer, type DecodeOperationsStack, type DecoderSets, type LastProcessedValue } from "@scripts/codec";
 
 export interface DecodeStream {
 	push(chunk: Uint8Array): boolean;
@@ -8,8 +8,12 @@ export interface DecodeStream {
 export function createDecodeSyncStream(
 	decoderSets: DecoderSets,
 ): DecodeStream {
-	const operationsStack: DecodeOperationsStack = [];
+	const operationsStack: DecodeOperationsStack = {
+		value: new Array(10),
+		cursor: 0,
+	};
 	const operationsStore = createDecoderOperationsStore();
+	const stringCache: DecodeStringCache = [];
 	const lastProcessedValue: LastProcessedValue = { value: undefined };
 	const currentBuffer: CurrentDecodeBuffer = {
 		value: new Uint8Array(0),
@@ -21,10 +25,10 @@ export function createDecodeSyncStream(
 	return {
 		push(chunk) {
 			if (chunk.length === 0) {
-				return started && operationsStack.length === 0;
+				return started && operationsStack.cursor === 0;
 			}
 
-			if (started && operationsStack.length === 0) {
+			if (started && operationsStack.cursor === 0) {
 				return false;
 			}
 
@@ -39,26 +43,26 @@ export function createDecodeSyncStream(
 					lastProcessedValue,
 					operationsStore,
 					operationsStack,
+					stringCache,
 				);
 			}
 
 			while (currentBuffer.offset < chunk.length) {
-				const operation = operationsStack.pop();
-
-				if (!operation) {
+				if (operationsStack.cursor === 0) {
 					throw new Error("Unexpected trailing bytes");
 				}
 
-				operation.exec(
+				popOperation(operationsStack)!.exec(
 					currentBuffer,
 					lastProcessedValue,
 					operationsStack,
+					stringCache,
 					decoderSets,
 					operationsStore,
 				);
 			}
 
-			return operationsStack.length === 0;
+			return operationsStack.cursor === 0;
 		},
 		finish() {
 			return lastProcessedValue.value;

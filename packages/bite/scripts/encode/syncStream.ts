@@ -1,4 +1,4 @@
-import { createEncoderOperationsStore, type CurrentEncodeBuffer, type EncodeOperationsStack, type EncoderSets } from "@scripts/codec";
+import { popOperation, createEncoderOperationsStore, type EncodeStringCache, type CurrentEncodeBuffer, type EncodeOperationsStack, type EncoderSets } from "@scripts/codec";
 import { bufferByteLength, bufferFlushOffset } from "@scripts/constants";
 
 export interface EncodeStream {
@@ -9,10 +9,17 @@ export function createEncodeSyncStream(
 	value: unknown,
 	encoderSets: EncoderSets,
 ): EncodeStream {
-	const operationsStack: EncodeOperationsStack = [];
+	const operationsStack: EncodeOperationsStack = {
+		value: new Array(10),
+		cursor: 0,
+	};
 	const operationsStore = createEncoderOperationsStore();
 	const currentBuffer: CurrentEncodeBuffer = {
 		value: new Uint8Array(bufferByteLength),
+		offset: 0,
+	};
+	const stringCache: EncodeStringCache = {
+		store: Object.create(null),
 		offset: 0,
 	};
 
@@ -21,20 +28,18 @@ export function createEncodeSyncStream(
 		currentBuffer,
 		operationsStore,
 		operationsStack,
+		stringCache,
 	);
 
 	return {
 		pull() {
-			while (currentBuffer.offset <= bufferFlushOffset) {
-				const operation = operationsStack.pop();
-
-				if (!operation) {
-					break;
-				}
+			while (currentBuffer.offset <= bufferFlushOffset && operationsStack.cursor > 0) {
+				const operation = popOperation(operationsStack)!;
 
 				operation.exec(
 					currentBuffer,
 					operationsStack,
+					stringCache,
 					encoderSets,
 					operationsStore,
 				);
@@ -49,7 +54,7 @@ export function createEncodeSyncStream(
 				currentBuffer.offset,
 			);
 
-			if (operationsStack.length > 0) {
+			if (operationsStack.cursor > 0) {
 				currentBuffer.value = new Uint8Array(bufferByteLength);
 			}
 

@@ -1,3 +1,4 @@
+import { pushOperation } from "../../../operationsStack";
 import { endByte } from "@scripts/constants";
 import { createDecoder } from "@scripts/codec/decoder/base";
 import { ObjectDecodeOperation } from "./operation";
@@ -10,6 +11,7 @@ export const objectDecoder = createDecoder({
 		lastProcessedValue,
 		operation,
 		operationsStack,
+		stringCache,
 		decoderSets,
 	) {
 		const currentValue = {};
@@ -18,7 +20,7 @@ export const objectDecoder = createDecoder({
 			currentBuffer.offset += 1;
 		} else {
 			operation.init(currentValue);
-			operationsStack.push(operation);
+			pushOperation(operationsStack, operation);
 		}
 	},
 });

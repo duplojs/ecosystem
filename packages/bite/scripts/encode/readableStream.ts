@@ -1,14 +1,21 @@
-import { createEncoderOperationsStore, type CurrentEncodeBuffer, type EncodeOperationsStack, type EncoderSets } from "@scripts/codec";
+import { popOperation, createEncoderOperationsStore, type EncodeStringCache, type CurrentEncodeBuffer, type EncodeOperationsStack, type EncoderSets } from "@scripts/codec";
 import { bufferByteLength, bufferFlushOffset } from "@scripts/constants";
 
 export function encodeToReadableStream(
 	value: unknown,
 	encoderSets: EncoderSets,
 ) {
-	const operationsStack: EncodeOperationsStack = [];
+	const operationsStack: EncodeOperationsStack = {
+		value: new Array(10),
+		cursor: 0,
+	};
 	const operationsStore = createEncoderOperationsStore();
 	const currentBuffer: CurrentEncodeBuffer = {
 		value: new Uint8Array(bufferByteLength),
+		offset: 0,
+	};
+	const stringCache: EncodeStringCache = {
+		store: Object.create(null),
 		offset: 0,
 	};
 
@@ -21,19 +28,17 @@ export function encodeToReadableStream(
 					currentBuffer,
 					operationsStore,
 					operationsStack,
+					stringCache,
 				);
 			},
 			pull(controller) {
-				while (currentBuffer.offset <= bufferFlushOffset) {
-					const operation = operationsStack.pop();
-
-					if (!operation) {
-						break;
-					}
+				while (currentBuffer.offset <= bufferFlushOffset && operationsStack.cursor > 0) {
+					const operation = popOperation(operationsStack)!;
 
 					operation.exec(
 						currentBuffer,
 						operationsStack,
+						stringCache,
 						encoderSets,
 						operationsStore,
 					);
@@ -43,7 +48,7 @@ export function encodeToReadableStream(
 					controller.enqueue(currentBuffer.value.subarray(0, currentBuffer.offset));
 				}
 
-				if (operationsStack.length === 0) {
+				if (operationsStack.cursor === 0) {
 					controller.close();
 				} else {
 					currentBuffer.value = new Uint8Array(bufferByteLength);
@@ -51,7 +56,7 @@ export function encodeToReadableStream(
 				}
 			},
 			cancel() {
-				operationsStack.length = 0;
+				operationsStack.cursor = 0;
 			},
 		},
 		{ highWaterMark: bufferByteLength },

@@ -7,7 +7,10 @@ describe("NumberEncodeOperation", () => {
 			value: new Uint8Array(bufferByteLength),
 			offset: 3,
 		};
-		const stack: EncodeOperationsStack = [];
+		const stack: EncodeOperationsStack = {
+			value: new Array(10),
+			cursor: 0,
+		};
 		const encoders = createEncoderSets([]);
 		const store = encoders.createOperationStore();
 
@@ -56,6 +59,6 @@ describe("NumberEncodeOperation", () => {
 			63,
 		]));
 		expect(operation.isBeingUsed).toBe(false);
-		expect(stack).toStrictEqual([]);
+		expect(stack.cursor).toBe(0);
 	});
 });
