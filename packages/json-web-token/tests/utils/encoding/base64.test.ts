@@ -81,12 +81,51 @@ describe("encodeBase64 / decodeBase64", () => {
 		}
 	});
 
-	it("round trips a big buffer", () => {
-		const value = Uint8Array.from(
-			{ length: 0x8000 + 5 },
-			(__, index) => index % 256,
-		);
+	describe("without native Uint8Array base64 methods", () => {
+		const encodingDescriptor = Object.getOwnPropertyDescriptor(Uint8Array.prototype, "toBase64");
+		const decodingDescriptor = Object.getOwnPropertyDescriptor(Uint8Array, "fromBase64");
 
-		expect(decodeBase64(encodeBase64(value))).toEqual(value);
+		beforeEach(() => {
+			Reflect.deleteProperty(Uint8Array.prototype, "toBase64");
+			Reflect.deleteProperty(Uint8Array, "fromBase64");
+		});
+
+		afterEach(() => {
+			if (encodingDescriptor) {
+				Object.defineProperty(Uint8Array.prototype, "toBase64", encodingDescriptor);
+			}
+			if (decodingDescriptor) {
+				Object.defineProperty(Uint8Array, "fromBase64", decodingDescriptor);
+			}
+		});
+
+		it.each([
+			{
+				value: new Uint8Array(0),
+				encoded: "",
+			},
+			{
+				value: new Uint8Array([
+					0,
+					128,
+					255,
+					1,
+					2,
+				]),
+				encoded: "AID/AQI=",
+			},
+		])("encodes and decodes $encoded", ({ value, encoded }) => {
+			expect(encodeBase64(value)).toBe(encoded);
+			expect(decodeBase64(encoded)).toEqual(value);
+		});
+
+		it("round trips a buffer spanning multiple encoding chunks", () => {
+			const value = Uint8Array.from(
+				{ length: 0x8000 + 5 },
+				(__, index) => index % 256,
+			);
+
+			expect(decodeBase64(encodeBase64(value))).toEqual(value);
+		});
 	});
 });

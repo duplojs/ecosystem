@@ -21,8 +21,17 @@ describe("sort", () => {
 		>;
 	});
 
-	it("should sort strings in descending order", () => {
-		expect(DString.sort(["a", "b", "a"], "DSC")).toEqual(["b", "a", "a"]);
+	it.each([
+		{
+			input: ["a", "b", "a"],
+			expected: ["b", "a", "a"],
+		},
+		{
+			input: ["b", "a", "a"],
+			expected: ["b", "a", "a"],
+		},
+	])("should sort strings in descending order: $input", ({ input, expected }) => {
+		expect(DString.sort(input, "DSC")).toEqual(expected);
 	});
 
 	it("should sort strings in pipe", () => {
