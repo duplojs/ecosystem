@@ -99,6 +99,8 @@
 	flex: 0 1 auto;
 	min-width: min(6em, 100%);
 	max-width: 600px;
+	/* Compensate for the arrow position and half its width inside the popup. */
+	margin-left: calc(-1em - 4px);
 }
 
 .duplo-doc .vp-doc .twoslash-query-line .twoslash-popup-code {
