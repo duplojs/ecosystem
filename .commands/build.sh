@@ -17,9 +17,6 @@ pnpm --fail-if-no-match --filter @duplojs/eslint build
 printf "\n${GREEN}@duplojs/lang${RESET}\n"
 pnpm --fail-if-no-match --filter @duplojs/lang build
 
-printf "\n${GREEN}@duplojs/BITE${RESET}\n"
-pnpm --fail-if-no-match --filter @duplojs/BITE build
-
 printf "\n${GREEN}@duplojs/server${RESET}\n"
 pnpm --fail-if-no-match --filter @duplojs/server build
 

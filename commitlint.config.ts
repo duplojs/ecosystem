@@ -10,7 +10,6 @@ const scopes = [
 	"playwright",
 	"server",
 	"tools",
-	"bite",
 	"ecosystem",
 	"agents-kit",
 	"jsdoc-include",

@@ -49,7 +49,3 @@ agents-kit:
 jsdoc-include:
   - changed-files:
       - any-glob-to-any-file: "packages-private/jsdoc-include/**/*"
-
-bite:
-  - changed-files:
-      - any-glob-to-any-file: "packages/bite/**/*"

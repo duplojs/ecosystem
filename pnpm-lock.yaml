@@ -344,22 +344,6 @@ importers:
         specifier: workspace:*
         version: link:../../server
 
-  packages/bite:
-    devDependencies:
-      '@duplojs/code-config':
-        specifier: workspace:*
-        version: link:../code-config
-
-  packages/bite/integrations:
-    dependencies:
-      '@duplojs/BITE':
-        specifier: workspace:*
-        version: link:..
-    devDependencies:
-      '@types/node':
-        specifier: 24.13.3
-        version: 24.13.3
-
   packages/code-config:
     dependencies:
       '@commitlint/cli':
