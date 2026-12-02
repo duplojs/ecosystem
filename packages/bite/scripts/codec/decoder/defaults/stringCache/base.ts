@@ -12,8 +12,21 @@ export const stringCacheDecoder = createDecoder({
 		operation,
 		operationsStack,
 		stringCache,
+		decoderSets,
+		operationStore,
 	) {
 		operation.init();
-		pushOperation(operationsStack, operation);
+		if (currentBuffer.offset < currentBuffer.value.length) {
+			operation.exec(
+				currentBuffer,
+				lastProcessedValue,
+				operationsStack,
+				stringCache,
+				decoderSets,
+				operationStore,
+			);
+		} else {
+			pushOperation(operationsStack, operation);
+		}
 	},
 });

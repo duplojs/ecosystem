@@ -1,34 +1,88 @@
 export const objectTransferCases = [
-	{
-		name: "empty object",
-		value: {},
-	},
-	{
-		name: "object with one property",
-		value: { superProp: "value" },
-	},
-	{
-		name: "object with more properties",
-		value: {
-			prop1: "",
-			prop2: "Hello from BITE over HTTP!",
-			prop3: "Bonjour, été 🌍 — こんにちは",
-			prop4: "\"quoted\"\n\t\\path\u0000",
-		},
-	},
-	{
-		name: "deep object",
-		value: {
-			prop1: "",
-			sub: {
-				prop2: "Hello from BITE over HTTP!",
-				prop3: "Bonjour, été 🌍 — こんにちは",
-				deep: {
-					prop4: "\"quoted\"\n\t\\path\u0000",
-				},
-			},
-		},
-	},
+	// {
+	// 	name: "empty object",
+	// 	value: {},
+	// },
+	// {
+	// 	name: "object with one property",
+	// 	value: { superProp: "value" },
+	// },
+	// {
+	// 	name: "object with more properties",
+	// 	value: {
+	// 		prop1: "",
+	// 		prop2: "Hello from BITE over HTTP!",
+	// 		prop3: "Bonjour, été 🌍 — こんにちは",
+	// 		prop4: "\"quoted\"\n\t\\path\u0000",
+	// 	},
+	// },
+	// {
+	// 	name: "deep object",
+	// 	value: {
+	// 		prop1: "",
+	// 		sub: {
+	// 			prop2: "Hello from BITE over HTTP!",
+	// 			prop3: "Bonjour, été 🌍 — こんにちは",
+	// 			deep: {
+	// 				prop4: "\"quoted\"\n\t\\path\u0000",
+	// 			},
+	// 		},
+	// 	},
+	// },
+	// {
+	// 	name: "object with 10,000 string",
+	// 	value: Object.fromEntries(
+	// 		Array.from({ length: 10_000 }, (__, index) => [
+	// 			`property_${index}`,
+	// 			`Hello from BITE over HTTP! ${index}`,
+	// 		]),
+	// 	),
+	// },
+	// {
+	// 	name: "object with large strings",
+	// 	value: {
+	// 		prop1: "",
+	// 		prop2: "Hello from BITE over HTTP!",
+	// 		prop3: "Bonjour, été 🌍 — こんにちは",
+	// 		prop4: "\"quoted\"\n\t\\path\u0000",
+	// 		prop5: "été 🌍".repeat(20_000),
+	// 	},
+	// },
+	// {
+	// 	name: "deep object with large strings",
+	// 	value: {
+	// 		prop1: "",
+	// 		sub: {
+	// 			prop2: "Hello from BITE over HTTP!",
+	// 			prop3: "Bonjour, été 🌍 — こんにちは",
+	// 			deep: {
+	// 				prop4: "\"quoted\"\n\t\\path\u0000",
+	// 				prop5: "été 🌍".repeat(20_000),
+	// 			},
+	// 		},
+	// 	},
+	// },
+	// {
+	// 	name: "object with numbers",
+	// 	value: {
+	// 		quantity: 42,
+	// 		price: 12.5,
+	// 		label: "order",
+	// 		details: {
+	// 			balance: -42,
+	// 			taxRate: 0.1,
+	// 		},
+	// 	},
+	// },
+	// {
+	// 	name: "object with 10,000 numbers",
+	// 	value: Object.fromEntries(
+	// 		Array.from({ length: 10_000 }, (__, index) => [
+	// 			`number_${index}`,
+	// 			((-1) ** index) * (index + 0.5),
+	// 		]),
+	// 	),
+	// },
 	{
 		name: "large object",
 		value: {
@@ -120,59 +174,5 @@ export const objectTransferCases = [
 				notes: "Commande validée automatiquement après vérification des informations de paiement et de livraison.",
 			},
 		},
-	},
-	{
-		name: "object with 10,000 string",
-		value: Object.fromEntries(
-			Array.from({ length: 10_000 }, (__, index) => [
-				`property_${index}`,
-				`Hello from BITE over HTTP! ${index}`,
-			]),
-		),
-	},
-	{
-		name: "object with large strings",
-		value: {
-			prop1: "",
-			prop2: "Hello from BITE over HTTP!",
-			prop3: "Bonjour, été 🌍 — こんにちは",
-			prop4: "\"quoted\"\n\t\\path\u0000",
-			prop5: "été 🌍".repeat(20_000),
-		},
-	},
-	{
-		name: "deep object with large strings",
-		value: {
-			prop1: "",
-			sub: {
-				prop2: "Hello from BITE over HTTP!",
-				prop3: "Bonjour, été 🌍 — こんにちは",
-				deep: {
-					prop4: "\"quoted\"\n\t\\path\u0000",
-					prop5: "été 🌍".repeat(20_000),
-				},
-			},
-		},
-	},
-	{
-		name: "object with numbers",
-		value: {
-			quantity: 42,
-			price: 12.5,
-			label: "order",
-			details: {
-				balance: -42,
-				taxRate: 0.1,
-			},
-		},
-	},
-	{
-		name: "object with 10,000 numbers",
-		value: Object.fromEntries(
-			Array.from({ length: 10_000 }, (__, index) => [
-				`number_${index}`,
-				((-1) ** index) * (index + 0.5),
-			]),
-		),
 	},
 ];

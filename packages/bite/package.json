@@ -23,7 +23,8 @@
     "test:types:target": "./.commands/test-types-target.sh",
     "test:lint": "./.commands/test-lint.sh",
     "test:lint:fix": "./.commands/test-lint.sh --fix",
-    "bench:fetch": "vitest bench --run --config vitest.config.ts integrations/fetch.bench.ts --reporter verbose --experimental.viteModuleRunner=false"
+    "bench:fetch": "vitest bench --run --config vitest.config.ts integrations/fetch.bench.ts --reporter verbose --experimental.viteModuleRunner=false",
+    "bench:buffer": "vitest bench --run --config vitest.config.ts integrations/buffer.bench.ts --reporter verbose --experimental.viteModuleRunner=false"
   },
   "sideEffects": false,
   "types": "./dist/index.d.ts",

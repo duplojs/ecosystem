@@ -23,7 +23,7 @@ function receiveJson(request: IncomingMessage): Promise<unknown> {
 
 		request.once("end", () => {
 			try {
-				resolve(JSON.parse(body));
+				resolve(JSON.parse(body, reviver));
 			} catch (error) {
 				reject(error as Error);
 			}
@@ -100,6 +100,25 @@ export function sendBite(
 	});
 }
 
+export function replacer(
+	this: Record<string, unknown>,
+	key: string,
+	value: unknown,
+): unknown {
+	return this[key] instanceof Date
+		? { $date: value }
+		: value;
+}
+
+export function reviver(key: string, value: unknown): unknown {
+	return value !== null
+		&& typeof value === "object"
+		&& "$date" in value
+		&& typeof value.$date === "string"
+		? new Date(value.$date)
+		: value;
+}
+
 export async function startTransferServer() {
 	const server = createServer((request, response) => {
 		const handleRequest = async() => {
@@ -115,7 +134,7 @@ export async function startTransferServer() {
 			} else if (request.url === "/json") {
 				const value: unknown = await receiveJson(request);
 				response.setHeader("content-type", "application/json");
-				response.end(JSON.stringify(value));
+				response.end(JSON.stringify(value, replacer));
 			} else {
 				response.writeHead(404).end();
 			}
@@ -181,12 +200,12 @@ export async function transferJson(url: string, value: unknown): Promise<unknown
 	const response = await fetch(`${url}/json`, {
 		method: "POST",
 		headers: { "content-type": "application/json" },
-		body: JSON.stringify(value),
+		body: JSON.stringify(value, replacer),
 		signal: AbortSignal.timeout(10_000),
 	});
 	if (!response.ok) {
 		throw new Error(`JSON request failed: ${response.status}`);
 	}
 
-	return response.json();
+	return response.text().then((value) => JSON.parse(value, reviver));
 }

@@ -4,8 +4,8 @@ import { stringTransferCases } from "./stringCases.ts";
 import { objectTransferCases } from "./objectCases.ts";
 
 const cases = [
-	...numberTransferCases,
-	...stringTransferCases,
+	// ...numberTransferCases,
+	// ...stringTransferCases,
 	...objectTransferCases,
 ];
 

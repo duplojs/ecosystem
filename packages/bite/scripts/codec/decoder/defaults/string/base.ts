@@ -20,7 +20,17 @@ export const stringDecoder = createDecoder({
 			currentBuffer.offset += 1;
 		} else {
 			operation.init();
-			pushOperation(operationsStack, operation);
+			if (currentBuffer.offset < currentBuffer.value.length) {
+				operation.exec(
+					currentBuffer,
+					lastProcessedValue,
+					operationsStack,
+					stringCache,
+					decoderSets,
+				);
+			} else {
+				pushOperation(operationsStack, operation);
+			}
 		}
 	},
 });
