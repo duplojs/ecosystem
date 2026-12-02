@@ -1,4 +1,4 @@
-import { createDecoderSets, decode, numberDecoder, type NumberDecodeOperation } from "@scripts";
+import { createDecoderSets, decodeFromReadableStream, numberDecoder, type NumberDecodeOperation } from "@scripts";
 
 describe("numberDecoder", () => {
 	it("exposes its identifier and operation", () => {
@@ -142,7 +142,7 @@ describe("numberDecoder", () => {
 			},
 		});
 
-		const result = await decode(stream, createDecoderSets([numberDecoder]));
+		const result = await decodeFromReadableStream(stream, createDecoderSets([numberDecoder]));
 
 		expectTypeOf(result).toEqualTypeOf<unknown>();
 		expect(result).toBe(expected);

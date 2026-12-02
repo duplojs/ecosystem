@@ -1,7 +1,7 @@
-import { createEncoderSets, ObjectEncodeOperation, type EncodeOperationsStack } from "@scripts";
+import { createEncoderOperationsStore, createEncoderSets, endByte, ObjectEncodeOperation, type EncodeOperationsStack, type EncodeStringCache } from "@scripts";
 
 describe("ObjectEncodeOperation", () => {
-	it("skips an absent key in a sparse key list", () => {
+	it("writes the end marker when no keys remain", () => {
 		const operation = new ObjectEncodeOperation();
 		const currentBuffer = {
 			value: new Uint8Array(65_536),
@@ -12,11 +12,23 @@ describe("ObjectEncodeOperation", () => {
 			cursor: 0,
 		};
 		const encoders = createEncoderSets([]);
-		operation.init({}, new Array<string>(1));
+		const stringCache: EncodeStringCache = {
+			store: Object.create(null),
+			offset: 0,
+		};
+		operation.init({}, []);
 
-		operation.exec(currentBuffer, stack, encoders, encoders.createOperationStore());
+		operation.exec(
+			currentBuffer,
+			stack,
+			stringCache,
+			encoders,
+			createEncoderOperationsStore(),
+		);
 
-		expect(currentBuffer.offset).toBe(0);
+		expect(currentBuffer.offset).toBe(1);
+		expect(currentBuffer.value[0]).toBe(endByte);
+		expect(operation.isBeingUsed).toBe(false);
 		expect(stack.cursor).toBe(0);
 	});
 });

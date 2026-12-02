@@ -162,14 +162,6 @@ export async function startTransferServer() {
 }
 
 export async function transferBite(url: string, value: unknown): Promise<unknown> {
-	// const reader = BITE.encode(value, encoders).getReader();
-	// let result = await reader.read();
-	// while (result.value !== undefined) {
-	// 	console.log(result);
-	// 	result = await reader.read();
-	// }
-	// throw new Error("finish");
-
 	const options: RequestInit & { duplex: "half" } = {
 		method: "POST",
 		headers: { "content-type": "application/octet-stream" },

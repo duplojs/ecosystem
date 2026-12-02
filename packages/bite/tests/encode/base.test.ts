@@ -1,9 +1,9 @@
-import { createDecoderSets, createEncoderSets, decode, encode, numberDecoder, numberEncoder, objectDecoder, objectEncoder, stringDecoder, stringEncoder } from "@scripts";
+import { createDecoderSets, createEncoderSets, decodeFromReadableStream, encodeToReadableStream, numberDecoder, numberEncoder, objectDecoder, objectEncoder, stringCacheDecoder, stringDecoder, stringEncoder } from "@scripts";
 
 const encoders = createEncoderSets([stringEncoder, objectEncoder]);
-const decoders = createDecoderSets([stringDecoder, objectDecoder]);
+const decoders = createDecoderSets([stringDecoder, objectDecoder, stringCacheDecoder]);
 
-describe("encode", () => {
+describe("encodeToReadableStream", () => {
 	it.each([
 		"",
 		{},
@@ -30,7 +30,7 @@ describe("encode", () => {
 		"🌍".repeat(65_536),
 		Object.fromEntries(Array.from({ length: 10_000 }, (__, index) => [`key_${index}`, `value_${index}`])),
 	])("preserves values across shared buffer boundaries: %#", async(value) => {
-		const result = await decode(encode(value, encoders), decoders);
+		const result = await decodeFromReadableStream(encodeToReadableStream(value, encoders), decoders);
 
 		expect(result).toStrictEqual(value);
 	});
@@ -72,8 +72,8 @@ describe("encode", () => {
 			prefix: "A".repeat(length),
 		};
 		const numberEncoders = createEncoderSets([stringEncoder, objectEncoder, numberEncoder]);
-		const numberDecoders = createDecoderSets([stringDecoder, objectDecoder, numberDecoder]);
-		const result = await decode(encode(value, numberEncoders), numberDecoders);
+		const numberDecoders = createDecoderSets([stringDecoder, objectDecoder, stringCacheDecoder, numberDecoder]);
+		const result = await decodeFromReadableStream(encodeToReadableStream(value, numberEncoders), numberDecoders);
 
 		expect(result).toStrictEqual(value);
 	});
@@ -84,7 +84,7 @@ describe("encode", () => {
 			second: "é",
 			third: { empty: "" },
 		};
-		const reader = encode(value, encoders).getReader();
+		const reader = encodeToReadableStream(value, encoders).getReader();
 		const first = await reader.read();
 
 		expect(first.value!.buffer.byteLength).toBe(65_536);
@@ -93,7 +93,7 @@ describe("encode", () => {
 	});
 
 	it("emits at most 64 KiB per buffer without empty buffers", async() => {
-		const reader = encode("🌍".repeat(65_536), encoders).getReader();
+		const reader = encodeToReadableStream("🌍".repeat(65_536), encoders).getReader();
 		let count = 0;
 		for (;;) {
 			const result = await reader.read();
@@ -108,13 +108,13 @@ describe("encode", () => {
 	});
 
 	it("closes without output for an unsupported value", async() => {
-		const reader = encode(42, encoders).getReader();
+		const reader = encodeToReadableStream(42, encoders).getReader();
 
 		expect((await reader.read()).done).toBe(true);
 	});
 
 	it("cancels a partially encoded value", async() => {
-		const reader = encode("A".repeat(1_048_576), encoders).getReader();
+		const reader = encodeToReadableStream("A".repeat(1_048_576), encoders).getReader();
 		await reader.read();
 		await reader.cancel();
 

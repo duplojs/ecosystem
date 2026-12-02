@@ -1,6 +1,6 @@
-import { createDecoderSets, decode, objectDecoder, stringDecoder } from "@scripts";
+import { createDecoderSets, decodeFromReadableStream, objectDecoder, stringDecoder } from "@scripts";
 
-describe("decode", () => {
+describe("decodeFromReadableStream", () => {
 	it.each([
 		1,
 		2,
@@ -58,7 +58,7 @@ describe("decode", () => {
 			},
 		});
 
-		const result = await decode(stream, createDecoderSets([stringDecoder, objectDecoder]));
+		const result = await decodeFromReadableStream(stream, createDecoderSets([stringDecoder, objectDecoder]));
 
 		expect(result).toStrictEqual({
 			aa: "A",

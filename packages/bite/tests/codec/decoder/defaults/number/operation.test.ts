@@ -1,4 +1,4 @@
-import { createDecoderSets, decode, NumberDecodeOperation, numberDecoder, type DecodeOperationsStack } from "@scripts";
+import { createDecoderOperationsStore, createDecoderSets, popOperation, decodeFromReadableStream, NumberDecodeOperation, numberDecoder, type DecodeOperationsStack } from "@scripts";
 
 describe("NumberDecodeOperation", () => {
 	it.each([
@@ -31,7 +31,7 @@ describe("NumberDecodeOperation", () => {
 			},
 		});
 
-		const result = await decode(stream, createDecoderSets([numberDecoder]));
+		const result = await decodeFromReadableStream(stream, createDecoderSets([numberDecoder]));
 
 		expect(result).toBe(0.1);
 	});
@@ -43,7 +43,8 @@ describe("NumberDecodeOperation", () => {
 			cursor: 0,
 		};
 		const decoders = createDecoderSets([]);
-		const store = decoders.createOperationStore();
+		const store = createDecoderOperationsStore();
+		const stringCache: string[] = [];
 		const currentBuffer = {
 			value: new Uint8Array(4),
 			offset: 0,
@@ -55,6 +56,7 @@ describe("NumberDecodeOperation", () => {
 			currentBuffer,
 			lastProcessedValue,
 			stack,
+			stringCache,
 			decoders,
 			store,
 		);
@@ -63,7 +65,7 @@ describe("NumberDecodeOperation", () => {
 		expect(operation.isBeingUsed).toBe(true);
 		expect(operation.offset).toBe(4);
 		expect(currentBuffer.offset).toBe(4);
-		expect(stack.value[--stack.cursor]).toBe(operation);
+		expect(popOperation(stack)).toBe(operation);
 
 		currentBuffer.value = new Uint8Array([0, 0, 240, 63]);
 		currentBuffer.offset = 0;
@@ -71,6 +73,7 @@ describe("NumberDecodeOperation", () => {
 			currentBuffer,
 			lastProcessedValue,
 			stack,
+			stringCache,
 			decoders,
 			store,
 		);
@@ -96,6 +99,7 @@ describe("NumberDecodeOperation", () => {
 			currentBuffer,
 			lastProcessedValue,
 			stack,
+			stringCache,
 			decoders,
 			store,
 		);

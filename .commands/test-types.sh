@@ -8,43 +8,43 @@ set -euo pipefail
 tsc -p tsconfig.config.json
 
 printf "\n${GREEN}@duplojs/code-config${RESET}\n"
-pnpm --filter @duplojs/code-config test:types
+pnpm --fail-if-no-match --filter @duplojs/code-config test:types
 
 printf "\n${GREEN}@duplojs/eslint${RESET}\n"
-pnpm --filter @duplojs/eslint test:types
+pnpm --fail-if-no-match --filter @duplojs/eslint test:types
 
 printf "\n${GREEN}@duplojs/lang${RESET}\n"
-pnpm --filter @duplojs/lang test:types
+pnpm --fail-if-no-match --filter @duplojs/lang test:types
 
 printf "\n${GREEN}@duplojs/BITE${RESET}\n"
-pnpm --filter @duplojs/BITE test:types
+pnpm --fail-if-no-match --filter @duplojs/BITE test:types
 
 printf "\n${GREEN}@duplojs/server${RESET}\n"
-pnpm --filter @duplojs/server test:types
+pnpm --fail-if-no-match --filter @duplojs/server test:types
 
 printf "\n${GREEN}@duplojs/tools${RESET}\n"
-pnpm --filter @duplojs/tools test:types
+pnpm --fail-if-no-match --filter @duplojs/tools test:types
 
 printf "\n${GREEN}@duplojs/agents-kit${RESET}\n"
-pnpm --filter @duplojs/agents-kit test:types
+pnpm --fail-if-no-match --filter @duplojs/agents-kit test:types
 
 printf "\n${GREEN}@duplojs/json-web-token${RESET}\n"
-pnpm --filter @duplojs/json-web-token test:types
+pnpm --fail-if-no-match --filter @duplojs/json-web-token test:types
 
 printf "\n${GREEN}@duplojs/playwright${RESET}\n"
-pnpm --filter @duplojs/playwright test:types
+pnpm --fail-if-no-match --filter @duplojs/playwright test:types
 
 printf "\n${GREEN}@duplojs/form${RESET}\n"
-pnpm --filter @duplojs/form test:types
+pnpm --fail-if-no-match --filter @duplojs/form test:types
 
 printf "\n${GREEN}@duplojs/http${RESET}\n"
-pnpm --filter @duplojs/http test:types
+pnpm --fail-if-no-match --filter @duplojs/http test:types
 
 printf "\n${GREEN}@duplojs/jsdoc-include${RESET}\n"
-pnpm --filter @duplojs/jsdoc-include test:types
+pnpm --fail-if-no-match --filter @duplojs/jsdoc-include test:types
 
 printf "\n${GREEN}docs${RESET}\n"
-pnpm --filter docs test:types
+pnpm --fail-if-no-match --filter docs test:types
 
 printf "\n${GREEN}@duplojs/agents-exercises-todo${RESET}\n"
-pnpm --filter @duplojs/agents-exercises-todo test:types
+pnpm --fail-if-no-match --filter @duplojs/agents-exercises-todo test:types

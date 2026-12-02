@@ -8,43 +8,43 @@ set -euo pipefail
 duplojs-oxlint --quiet --config oxlint.config.ts
 
 printf "\n${GREEN}@duplojs/code-config${RESET}\n"
-pnpm --filter @duplojs/code-config test:lint
+pnpm --fail-if-no-match --filter @duplojs/code-config test:lint
 
 printf "\n${GREEN}@duplojs/eslint${RESET}\n"
-pnpm --filter @duplojs/eslint test:lint
+pnpm --fail-if-no-match --filter @duplojs/eslint test:lint
 
 printf "\n${GREEN}@duplojs/lang${RESET}\n"
-pnpm --filter @duplojs/lang test:lint
+pnpm --fail-if-no-match --filter @duplojs/lang test:lint
 
 printf "\n${GREEN}@duplojs/BITE${RESET}\n"
-pnpm --filter @duplojs/BITE test:lint
+pnpm --fail-if-no-match --filter @duplojs/BITE test:lint
 
 printf "\n${GREEN}@duplojs/server${RESET}\n"
-pnpm --filter @duplojs/server test:lint
+pnpm --fail-if-no-match --filter @duplojs/server test:lint
 
 printf "\n${GREEN}@duplojs/tools${RESET}\n"
-pnpm --filter @duplojs/tools test:lint
+pnpm --fail-if-no-match --filter @duplojs/tools test:lint
 
 printf "\n${GREEN}@duplojs/agents-kit${RESET}\n"
-pnpm --filter @duplojs/agents-kit test:lint
+pnpm --fail-if-no-match --filter @duplojs/agents-kit test:lint
 
 printf "\n${GREEN}@duplojs/json-web-token${RESET}\n"
-pnpm --filter @duplojs/json-web-token test:lint
+pnpm --fail-if-no-match --filter @duplojs/json-web-token test:lint
 
 printf "\n${GREEN}@duplojs/playwright${RESET}\n"
-pnpm --filter @duplojs/playwright test:lint
+pnpm --fail-if-no-match --filter @duplojs/playwright test:lint
 
 printf "\n${GREEN}@duplojs/form${RESET}\n"
-pnpm --filter @duplojs/form test:lint
+pnpm --fail-if-no-match --filter @duplojs/form test:lint
 
 printf "\n${GREEN}@duplojs/http${RESET}\n"
-pnpm --filter @duplojs/http test:lint
+pnpm --fail-if-no-match --filter @duplojs/http test:lint
 
 printf "\n${GREEN}@duplojs/jsdoc-include${RESET}\n"
-pnpm --filter @duplojs/jsdoc-include test:lint
+pnpm --fail-if-no-match --filter @duplojs/jsdoc-include test:lint
 
 printf "\n${GREEN}docs${RESET}\n"
-pnpm --filter docs test:lint
+pnpm --fail-if-no-match --filter docs test:lint
 
 printf "\n${GREEN}@duplojs/agents-exercises-todo${RESET}\n"
-pnpm --filter @duplojs/agents-exercises-todo test:lint
+pnpm --fail-if-no-match --filter @duplojs/agents-exercises-todo test:lint

@@ -27,7 +27,7 @@ export const stringEncoder = createEncoder({
 
 		if (value.length < maxCachedStringLength) {
 			const cacheIndex = getEncodeStringCacheIndex(stringCache, value);
-			if (cacheIndex !== undefined) {
+			if (cacheIndex !== undefined && cacheIndex <= maximumStringCacheIndex) {
 				encodeStringCache(cacheIndex, currentBuffer);
 			} else {
 				writeByte(currentBuffer, byteIdentifier);

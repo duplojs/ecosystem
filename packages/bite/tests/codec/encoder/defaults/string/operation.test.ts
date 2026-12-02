@@ -1,4 +1,4 @@
-import { createEncoderSets, encode, stringEncoder } from "@scripts";
+import { createEncoderSets, encodeToReadableStream, stringEncoder } from "@scripts";
 
 describe("StringEncodeOperation", () => {
 	it.each([
@@ -23,7 +23,7 @@ describe("StringEncodeOperation", () => {
 			expectedBufferByteLength: 65_536,
 		},
 	])("uses the shared buffer for $value without truncating UTF-8", async({ value, expectedBufferByteLength }) => {
-		const reader = encode(value, createEncoderSets([stringEncoder])).getReader();
+		const reader = encodeToReadableStream(value, createEncoderSets([stringEncoder])).getReader();
 		const fragment = (await reader.read()).value!;
 		const expectedPayload = new TextEncoder().encode(value);
 
@@ -34,7 +34,7 @@ describe("StringEncodeOperation", () => {
 	});
 
 	it("prefixes a string fragment with the string identifier", async() => {
-		const reader = encode("Hello", createEncoderSets([stringEncoder])).getReader();
+		const reader = encodeToReadableStream("Hello", createEncoderSets([stringEncoder])).getReader();
 
 		expect((await reader.read()).value).toStrictEqual(new Uint8Array([
 			10,
@@ -52,7 +52,7 @@ describe("StringEncodeOperation", () => {
 	});
 
 	it("marks every fragment and resumes in a new shared buffer", async() => {
-		const reader = encode("A".repeat(65_536), createEncoderSets([stringEncoder])).getReader();
+		const reader = encodeToReadableStream("A".repeat(65_536), createEncoderSets([stringEncoder])).getReader();
 
 		const firstFragment = (await reader.read()).value!;
 		expect(firstFragment.length).toBe(65_535);

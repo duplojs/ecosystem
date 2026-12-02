@@ -1,4 +1,4 @@
-import { bufferByteLength, createEncoderSets, encode, numberEncoder, type NumberEncodeOperation } from "@scripts";
+import { bufferByteLength, createEncoderSets, encodeToReadableStream, numberEncoder, type NumberEncodeOperation } from "@scripts";
 
 describe("numberEncoder", () => {
 	it("exposes the number constructor and operation", () => {
@@ -135,7 +135,7 @@ describe("numberEncoder", () => {
 			],
 		},
 	])("writes identifier 12 and a little-endian float64 for $value", async({ value, expected }) => {
-		const reader = encode(value, createEncoderSets([numberEncoder])).getReader();
+		const reader = encodeToReadableStream(value, createEncoderSets([numberEncoder])).getReader();
 		const result = (await reader.read()).value!;
 
 		expect(result).toStrictEqual(new Uint8Array(expected));

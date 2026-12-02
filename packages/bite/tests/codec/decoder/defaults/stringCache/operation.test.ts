@@ -1,76 +1,31 @@
-import { createDecoderOperationsStore, createDecoderSets, createEncoderOperationsStore, createEncoderSets, StringCacheDecodeOperation, stringCacheByte, stringCacheChunkByteLength, maximumStringCacheIndex, stringEncoder, type DecodeOperationsStack, type DecodeStringCache, type EncodeOperationsStack, type EncodeStringCache } from "@scripts";
+import { createDecodeSyncStream, objectDecoder, stringDecoder, stringCacheDecoder, createDecoderOperationsStore, createDecoderSets, createEncoderOperationsStore, createEncoderSets, StringCacheDecodeOperation, stringCacheByte, stringCacheChunkByteLength, maximumStringCacheIndex, stringEncoder, type DecodeOperationsStack, type DecodeStringCache, type EncodeOperationsStack, type EncodeStringCache } from "@scripts";
 
 describe("two-byte string cache indices", () => {
-	it("preserves a zero first byte while waiting through empty chunks", () => {
-		const operation = new StringCacheDecodeOperation();
-		const stringCache: DecodeStringCache = ["cached"];
-		const stack: DecodeOperationsStack = {
-			value: new Array(10),
-			cursor: 0,
-		};
-		const lastProcessedValue: { value: unknown } = { value: "previous" };
-		const decoders = createDecoderSets([]);
-		const operationsStore = createDecoderOperationsStore();
-		const buffer = {
-			value: new Uint8Array(0),
-			offset: 0,
-		};
+	it("preserves a zero first byte while the stream waits through empty chunks", () => {
+		const decoders = createDecoderSets([objectDecoder, stringDecoder, stringCacheDecoder]);
+		const stream = createDecodeSyncStream(decoders);
 
-		operation.init();
-		operation.exec(
-			buffer,
-			lastProcessedValue,
-			stack,
-			stringCache,
-			decoders,
-			operationsStore,
-		);
-
-		expect(buffer.offset).toBe(0);
-		expect(lastProcessedValue.value).toBe("previous");
-		expect(stack.value[--stack.cursor]).toBe(operation);
-
-		buffer.value = new Uint8Array([0]);
-		operation.exec(
-			buffer,
-			lastProcessedValue,
-			stack,
-			stringCache,
-			decoders,
-			operationsStore,
-		);
-
-		expect(operation.firstByte).toBe(0);
-		expect(stack.value[--stack.cursor]).toBe(operation);
-
-		operation.exec(
-			buffer,
-			lastProcessedValue,
-			stack,
-			stringCache,
-			decoders,
-			operationsStore,
-		);
-
-		expect(operation.firstByte).toBe(0);
-		expect(buffer.offset).toBe(1);
-		expect(stack.value[--stack.cursor]).toBe(operation);
-
-		buffer.value = new Uint8Array([0]);
-		buffer.offset = 0;
-		operation.exec(
-			buffer,
-			lastProcessedValue,
-			stack,
-			stringCache,
-			decoders,
-			operationsStore,
-		);
-
-		expect(lastProcessedValue.value).toBe("cached");
-		expect(operation.firstByte).toBeUndefined();
-		expect(operation.isBeingUsed).toBe(false);
-		expect(stack.cursor).toBe(0);
+		expect(stream.push(new Uint8Array(0))).toBe(false);
+		expect(stream.push(new Uint8Array([
+			11,
+			10,
+			10,
+			0,
+			6,
+			99,
+			97,
+			99,
+			104,
+			101,
+			100,
+			0,
+			stringCacheByte,
+		]))).toBe(false);
+		expect(stream.push(new Uint8Array(0))).toBe(false);
+		expect(stream.push(new Uint8Array([0]))).toBe(false);
+		expect(stream.push(new Uint8Array(0))).toBe(false);
+		expect(stream.push(new Uint8Array([0, 0]))).toBe(true);
+		expect(stream.finish()).toStrictEqual({ cached: "cached" });
 	});
 
 	it.each([
