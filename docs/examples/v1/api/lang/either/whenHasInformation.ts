@@ -10,7 +10,6 @@ const direct = DEither.whenHasInformation(
 void direct;
 //    ^?
 
-
 // The curried form fits into a pipe.
 const piped = DCommon.pipe(
 	input,
@@ -19,7 +18,3 @@ const piped = DCommon.pipe(
 		(value) => `reason:${value}`,
 	),
 );
-
-
-
-

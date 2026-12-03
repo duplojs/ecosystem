@@ -9,11 +9,7 @@ declare const result: (
 if (DEither.hasInformation(result, ["missing", "fail"])) {
 	void result;
 	//    ^?
-
-
 } else {
 	const saved = DEither.unwrapRight(result);
 	//    ^?
-
-
 }

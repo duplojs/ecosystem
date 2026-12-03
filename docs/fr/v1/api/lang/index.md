@@ -16,13 +16,13 @@ next:
 
 `@duplojs/lang` rassemble les primitives fonctionnelles communes de l’écosystème. Ses domaines aident à transformer les données, composer des traitements et exprimer leurs garanties dans les types.
 
-Les fonctions sont disponibles par sous-export : par exemple, `@duplojs/lang/string` donne accès aux outils du domaine String. Chaque domaine reste utilisable indépendamment de la plateforme.
+Les fonctions sont disponibles par sous-export : par exemple, `@duplojs/lang/string` donne accès aux outils du domaine String.
 
 ## Explorer les domaines
 
 ### [Array](/fr/v1/api/lang/array/)
 
-Lire, sélectionner et transformer les éléments d’un tableau en conservant les informations de typage utiles.
+Lire, sélectionner et transformer les éléments d’un tableau.
 
 ### [String](/fr/v1/api/lang/string/)
 

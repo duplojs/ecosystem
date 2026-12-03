@@ -5,7 +5,6 @@ declare const input: DEither.Success<"saved"> | DEither.Left<"invalid", string>;
 const direct = DEither.whenIsLeft(input, (value) => `reason:${value}`);
 //    ^?
 
-
 // The curried form fits into a pipe.
 const piped = DCommon.pipe(
 	input,

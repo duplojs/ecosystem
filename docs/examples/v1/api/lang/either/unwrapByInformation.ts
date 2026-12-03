@@ -5,7 +5,6 @@ declare const result: DEither.Success<"saved"> | DEither.Left<"missing", Error>;
 const selected = DEither.unwrapByInformation(result, "success");
 //    ^?
 
-
 const values = DCommon.pipe(
 	result,
 	DEither.unwrapByInformation(["success", "missing"]),

@@ -14,17 +14,12 @@ const direct = DEither.matchInformationCombinationOtherwise(
 			const extracted = values;
 			//    ^?
 
-
 			return extracted;
 		},
 	},
 	(values) => {
 		const remaining = values;
 		//    ^?
-
-
-
-
 
 		return remaining;
 	},

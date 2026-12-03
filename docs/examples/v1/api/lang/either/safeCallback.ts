@@ -7,7 +7,5 @@ const parsed = DEither.safeCallback(
 const existing = DEither.safeCallback(() => DEither.left("missing"));
 //     ^?
 
-
-
 // parsed is a SafeCallbackSuccess, invalid is a SafeCallbackError.
 // existing keeps its original Left.

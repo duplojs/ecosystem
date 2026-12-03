@@ -10,8 +10,6 @@ const saved = DEither.unwrapSelectionOrThrow(result, {
 const selectedValue = saved;
 //    ^?
 
-
-
 const piped = DCommon.pipe(
 	result,
 	DEither.unwrapSelectionOrThrow({

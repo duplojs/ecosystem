@@ -5,7 +5,6 @@ declare const input: DEither.Success<"saved"> | DEither.Left<"missing", string>;
 const direct = DEither.whenIsRight(input, (value) => `status:${value}`);
 //    ^?
 
-
 // The curried form fits into a pipe.
 const piped = DCommon.pipe(
 	input,

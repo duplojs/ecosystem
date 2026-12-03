@@ -12,7 +12,6 @@ const direct = DEither.matchInformationCombination(combination, {
 		const extracted = values;
 		//    ^?
 
-
 		return extracted;
 	},
 	"success/missing": (values) => values,

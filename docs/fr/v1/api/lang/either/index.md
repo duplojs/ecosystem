@@ -20,11 +20,17 @@ Un `Right` représente généralement une issue acceptée et un `Left` un refus 
 
 Les fonctions du domaine permettent de sélectionner et traiter les issues ou de composer des opérations en propageant les `Left`. Les fonctions d’extraction terminées par `OrThrow` lèvent une exception si l’issue attendue est absente.
 
-## Importer le domaine
+## Comment faire les imports ?
+
+Le sous-export donne accès aux fonctions du domaine et facilite le tree shaking. Le package principal expose aussi les namespaces `DEither` et `E`.
 
 ```ts
 import * as DEither from "@duplojs/lang/either";
+import { DEither } from "@duplojs/lang";
+import { E } from "@duplojs/lang";
 ```
+
+Ces imports sont des alternatives. Le nom du namespace importé peut être adapté dans chaque cas.
 
 ## Créer un résultat
 

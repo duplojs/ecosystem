@@ -10,15 +10,11 @@ declare const result: (
 const saved = DEither.unwrapByInformationOrThrow(result, "success");
 //    ^?
 
-
-
 const value = DCommon.pipe(
 	result,
 	DEither.unwrapByInformationOrThrow(["success", "missing"]),
 );
 const extracted = value;
 //    ^?
-
-
 
 // A Fail throws HasNotInformationError in both calls.

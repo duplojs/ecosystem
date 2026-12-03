@@ -13,9 +13,3 @@ const result = DCommon.pipe(
 );
 void result;
 //    ^?
-
-
-
-
-
-

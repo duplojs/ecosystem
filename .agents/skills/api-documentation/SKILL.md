@@ -18,7 +18,7 @@ Les chemins partent de la racine du monorepo. Ce skill concerne la documentation
 ## Procédure
 
 1. Définir les fonctions et leurs routes depuis AgentKit. Pour un domaine, comparer explicitement l'inventaire AgentKit au sommaire et à la sidebar, sans ajouter les exports non documentés. Préserver les catégories satisfaisantes.
-2. Pour chaque fonction, comprendre ses usages AgentKit, vérifier les signatures et le comportement de la version ciblée, puis choisir un exemple court centré sur elle. Rechercher activement les API et concepts associés pour les liens.
+2. Pour chaque fonction, comprendre ses usages AgentKit, vérifier les signatures et le comportement de la version ciblée, puis concevoir un exemple représentatif centré sur elle selon les critères ci-dessous. Rechercher activement les API et concepts associés pour les liens.
 3. Écrire les exemples, les pages et les sommaires selon les modèles ci-dessous. Mettre à jour uniquement les données de navigation et voisins concernés. Préserver les contenus valides et le périmètre demandé.
 4. Effectuer une relecture éditoriale distincte, puis les vérifications techniques décrites en fin de skill. Corriger les défauts avant livraison et signaler les limites ou incohérences restantes.
 
@@ -28,7 +28,7 @@ Les chemins partent de la racine du monorepo. Ce skill concerne la documentation
 
 Dans toute la prose, y compris les métadonnées et sommaires, ne pas utiliser de point-virgule, de tiret cadratin ou demi-cadratin comme ponctuation, de tilde stylistique ou de guillemets pour mettre en évidence une expression. Un deux-points convient pour introduire une liste ou séparer un identifiant de sa description, pas pour assembler artificiellement deux propositions. Ces restrictions ne concernent pas le code, les valeurs littérales ni la syntaxe des métadonnées.
 
-Les paramètres sont une liste `- \`nomExact\` : rôle et contraintes.` Préciser les options, défauts et conséquences utiles sans répéter les paramètres communs. Pour le retour, dire d'abord ce que la fonction retourne, puis séparer les variantes et garanties de typage utiles. Distinguer vérifications statiques et runtime.
+Les paramètres sont une liste `- \`nomExact\` : rôle et contraintes.` Préciser les options, défauts et conséquences utiles sans répéter les paramètres communs. Pour une fonction passée en paramètre, expliquer si nécessaire ce qu'elle reçoit, retourne et comment son résultat est utilisé. Pour le retour, dire d'abord ce que la fonction retourne, puis séparer les variantes et garanties de typage utiles. Distinguer vérifications statiques et runtime.
 
 ## Modèles Markdown
 
@@ -202,9 +202,12 @@ Une représentation synthétique peut regrouper des déclarations équivalentes 
 
 ## Exemples et liens
 
+- Adapter la richesse de l'exemple principal à la fonction : un scénario simple peut suffire, mais plusieurs scénarios courts dans le même fichier et bloc peuvent montrer des entrées, comportements, garanties de typage ou formes d'utilisation complémentaires. Réserver un exemple complémentaire à un usage demandant davantage de contexte. Rester concis sans omettre les usages représentatifs.
+- Choisir des entrées et observations qui permettent de constater les comportements et garanties importants lorsqu'ils gagnent à être illustrés : un commentaire qui les affirme ne suffit pas. Les commentaires de résultats concrets peuvent faciliter la lecture. Considérer les usages courants, notamment la composition dans un `pipe` pour une forme curifiée, sans imposer cette forme ni toutes les formes d'appel.
+- Présenter le code pour un lecteur : séparer les scénarios ou déclarations quand cela aide et adapter la disposition des appels et callbacks à leur complexité.
 - Placer un exemple unique dans `docs/examples/<version>/api/<package>/<domaine>/<fonction>.ts`. Pour plusieurs fichiers, utiliser `<fonction>/index.ts` pour le principal et `<fonction>/<usage>.ts` pour les compléments. Inclure chaque fichier entier avec `ts twoslash` et `<!--@include: @/examples/... -->` sans espace avant `-->`, ni région ou plage inventée.
 - Utiliser les alias réellement configurés `@duplojs-vN/...`, le sous-export public et le namespace long. Le plugin affiche le nom public sans version. Imports sur une ligne. Tous les commentaires, textes créés pour l'exemple et noms locaux sont en anglais, car les fichiers sont partagés entre traductions.
-- Utiliser des requêtes Twoslash `//    ^?` ciblées pour les garanties, discriminations ou inférences utiles, pas pour chaque variable. Réserver après chaque requête l'espace proportionné à la fenêtre affichée, y compris avant le Markdown suivant. Vérifier visuellement le rendu lorsque possible. Les erreurs intentionnelles utilisent `@ts-expect-error` et le code correspondant dans `@errors`, à vérifier dans le pipeline réel.
+- Utiliser des requêtes Twoslash `//    ^?` ciblées pour les garanties, discriminations ou inférences utiles, pas pour chaque variable. Les placer directement sous la déclaration lorsqu'elles peuvent cibler la variable ; une expression `void` reste utile si la disposition, notamment multiligne, le demande. Les lignes vides servent à la lisibilité. Vérifier visuellement le rendu lorsque possible. Les erreurs intentionnelles utilisent `@ts-expect-error` et le code correspondant dans `@errors`, à vérifier dans le pipeline réel.
 - Rechercher les fonctions complémentaires, alternatives, moyens d'exploiter le résultat et concepts associés dans AgentKit. Les lier dans le texte ou `Voir aussi`, chaque lien accompagné d'une courte relation. Une à trois références pertinentes suffisent généralement, sans quota.
 - Les routes définitives d'API présentes dans AgentKit peuvent être liées avant la création de leurs pages, y compris dans les sommaires et `Voir aussi`. Ne pas créer de pages vides. Vérifier les liens externes officiels et les ancres réellement utilisées.
 
@@ -220,6 +223,6 @@ Le portail garde ses réglages particuliers. Pour les autres sommaires, `prev` p
 
 Après rédaction, relire chaque page dans l'ordre d'un développeur puis en lecture rapide : description immédiate, exemple central, signatures lisibles, paramètres et retour clairs, formulations naturelles, gras pertinent, compléments et liens utiles. Réécrire toute phrase simplifiable et supprimer l'inutile.
 
-Vérifier ensuite AgentKit et la version cible, les modèles, métadonnées, liens, ordre de navigation, langue anglaise des exemples et affichage Twoslash. Comparer explicitement chaque entrée du sommaire et de la sidebar à l'inventaire AgentKit. Un build réussi ne valide pas les liens (`ignoreDeadLinks`) ni l'absence de recouvrement des fenêtres Twoslash.
+Vérifier ensuite AgentKit et la version cible, les modèles, métadonnées, liens, ordre de navigation, langue anglaise des exemples et affichage Twoslash. Comparer explicitement chaque entrée du sommaire et de la sidebar à l'inventaire AgentKit. Un build réussi ne valide pas les liens (`ignoreDeadLinks`).
 
 Depuis la racine, vérifier les scripts du workspace puis lancer les contrôles adaptés au lot, notamment `pnpm --filter docs test:types`, `pnpm --filter docs exec vue-tsc -p tsconfig.app.json --noEmit`, `pnpm --filter docs exec vue-tsc -p tsconfig.config.json --noEmit`, `pnpm --filter docs test:lint` et un build documentaire. Le premier typecheck seul ne vérifie pas nécessairement les projets référencés. Vérifier les exemples inclus et diagnostics intentionnels. Le build peut supprimer et régénérer le cache Twoslash suivi par Git : préserver les changements préexistants, éviter les builds répétés et signaler toute limite. Ne pas régénérer les instantanés. Contrôler `git diff --check` et les fichiers modifiés, puis rapporter les validations réellement exécutées et leurs éventuels échecs.

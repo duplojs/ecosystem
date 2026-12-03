@@ -13,8 +13,6 @@ const selected = DEither.unwrapSelection(
 void selected;
 //    ^?
 
-
-
 const piped = DCommon.pipe(
 	result,
 	DEither.unwrapSelection({

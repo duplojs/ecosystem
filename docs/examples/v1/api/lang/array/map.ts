@@ -1,17 +1,11 @@
 import * as DArray from "@duplojs-v1/lang/array";
 import * as DCommon from "@duplojs-v1/lang/common";
-import * as DString from "@duplojs-v1/lang/string";
 
-const labels = ["alpha", "beta"] as const;
+declare const values: readonly number[] & DArray.MinElements<2> & DArray.MaxElements<4>;
 
-const directResult = DArray.map(labels, (label, { index }) => `${index + 1}-${label}`);
-//    ^?
-
-
-const composedResult = DCommon.pipe(
-	labels,
-	DArray.map((label) => DString.toUpperCase(label)),
+const labels = DCommon.pipe(
+	values,
+	DArray.map((value) => `item-${value}`),
 );
-
-// @ts-expect-error map preserves the type of the elements received by the function.
-DArray.map(labels, (label: number) => label + 1);
+void labels;
+//    ^?

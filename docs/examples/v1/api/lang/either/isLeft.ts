@@ -5,11 +5,7 @@ declare const result: DEither.Success<"saved"> | DEither.Left<"missing", Error>;
 if (DEither.isLeft(result)) {
 	const reason = DEither.unwrapLeft(result);
 	//    ^?
-
-
 } else {
 	void result;
 	//    ^?
-
-
 }

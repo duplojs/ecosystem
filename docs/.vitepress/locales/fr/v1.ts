@@ -67,8 +67,212 @@ export const frV1ThemeConfig = {
 						link: `${apiRoot}lang/array/`,
 					},
 					{
+						text: "filter",
+						link: `${apiRoot}lang/array/filter`,
+					},
+					{
+						text: "select",
+						link: `${apiRoot}lang/array/select`,
+					},
+					{
 						text: "map",
 						link: `${apiRoot}lang/array/map`,
+					},
+					{
+						text: "flatMap",
+						link: `${apiRoot}lang/array/flatMap`,
+					},
+					{
+						text: "flat",
+						link: `${apiRoot}lang/array/flat`,
+					},
+					{
+						text: "slice",
+						link: `${apiRoot}lang/array/slice`,
+					},
+					{
+						text: "chunk",
+						link: `${apiRoot}lang/array/chunk`,
+					},
+					{
+						text: "find",
+						link: `${apiRoot}lang/array/find`,
+					},
+					{
+						text: "findLast",
+						link: `${apiRoot}lang/array/findLast`,
+					},
+					{
+						text: "findIndex",
+						link: `${apiRoot}lang/array/findIndex`,
+					},
+					{
+						text: "findLastIndex",
+						link: `${apiRoot}lang/array/findLastIndex`,
+					},
+					{
+						text: "indexOf",
+						link: `${apiRoot}lang/array/indexOf`,
+					},
+					{
+						text: "lastIndexOf",
+						link: `${apiRoot}lang/array/lastIndexOf`,
+					},
+					{
+						text: "findDuplicates",
+						link: `${apiRoot}lang/array/findDuplicates`,
+					},
+					{
+						text: "at",
+						link: `${apiRoot}lang/array/at`,
+					},
+					{
+						text: "first",
+						link: `${apiRoot}lang/array/first`,
+					},
+					{
+						text: "last",
+						link: `${apiRoot}lang/array/last`,
+					},
+					{
+						text: "length",
+						link: `${apiRoot}lang/array/length`,
+					},
+					{
+						text: "is",
+						link: `${apiRoot}lang/array/is`,
+					},
+					{
+						text: "isLastIndex",
+						link: `${apiRoot}lang/array/isLastIndex`,
+					},
+					{
+						text: "includes",
+						link: `${apiRoot}lang/array/includes`,
+					},
+					{
+						text: "notIncludes",
+						link: `${apiRoot}lang/array/notIncludes`,
+					},
+					{
+						text: "every",
+						link: `${apiRoot}lang/array/every`,
+					},
+					{
+						text: "some",
+						link: `${apiRoot}lang/array/some`,
+					},
+					{
+						text: "minElements",
+						link: `${apiRoot}lang/array/minElements`,
+					},
+					{
+						text: "maxElements",
+						link: `${apiRoot}lang/array/maxElements`,
+					},
+					{
+						text: "lengthEqual",
+						link: `${apiRoot}lang/array/lengthEqual`,
+					},
+					{
+						text: "concat",
+						link: `${apiRoot}lang/array/concat`,
+					},
+					{
+						text: "prepend",
+						link: `${apiRoot}lang/array/prepend`,
+					},
+					{
+						text: "push",
+						link: `${apiRoot}lang/array/push`,
+					},
+					{
+						text: "insert",
+						link: `${apiRoot}lang/array/insert`,
+					},
+					{
+						text: "unshift",
+						link: `${apiRoot}lang/array/unshift`,
+					},
+					{
+						text: "pop",
+						link: `${apiRoot}lang/array/pop`,
+					},
+					{
+						text: "shift",
+						link: `${apiRoot}lang/array/shift`,
+					},
+					{
+						text: "set",
+						link: `${apiRoot}lang/array/set`,
+					},
+					{
+						text: "fill",
+						link: `${apiRoot}lang/array/fill`,
+					},
+					{
+						text: "fillAll",
+						link: `${apiRoot}lang/array/fillAll`,
+					},
+					{
+						text: "copyWithin",
+						link: `${apiRoot}lang/array/copyWithin`,
+					},
+					{
+						text: "spliceInsert",
+						link: `${apiRoot}lang/array/spliceInsert`,
+					},
+					{
+						text: "spliceDelete",
+						link: `${apiRoot}lang/array/spliceDelete`,
+					},
+					{
+						text: "spliceReplace",
+						link: `${apiRoot}lang/array/spliceReplace`,
+					},
+					{
+						text: "findAndReplace",
+						link: `${apiRoot}lang/array/findAndReplace`,
+					},
+					{
+						text: "findAndSpliceInsert",
+						link: `${apiRoot}lang/array/findAndSpliceInsert`,
+					},
+					{
+						text: "findAndSpliceDelete",
+						link: `${apiRoot}lang/array/findAndSpliceDelete`,
+					},
+					{
+						text: "findAndSpliceReplace",
+						link: `${apiRoot}lang/array/findAndSpliceReplace`,
+					},
+					{
+						text: "group",
+						link: `${apiRoot}lang/array/group`,
+					},
+					{
+						text: "reduce",
+						link: `${apiRoot}lang/array/reduce`,
+					},
+					{
+						text: "reduceRight",
+						link: `${apiRoot}lang/array/reduceRight`,
+					},
+					{
+						text: "reverse",
+						link: `${apiRoot}lang/array/reverse`,
+					},
+					{
+						text: "sort",
+						link: `${apiRoot}lang/array/sort`,
+					},
+					{
+						text: "from",
+						link: `${apiRoot}lang/array/from`,
+					},
+					{
+						text: "coalescing",
+						link: `${apiRoot}lang/array/coalescing`,
 					},
 				],
 			},

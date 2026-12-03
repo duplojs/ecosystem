@@ -9,6 +9,4 @@ const selected = DEither.forwardAssertsSelection(result, {
 void selected;
 //    ^?
 
-
-
 // A missing result throws ForwardAssertsSelectionError.

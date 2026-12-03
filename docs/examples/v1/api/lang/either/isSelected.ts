@@ -13,12 +13,7 @@ if (DEither.isSelected(result, {
 })) {
 	void result;
 	//    ^?
-
-
-
 } else {
 	void result;
 	//    ^?
-
-
 }
