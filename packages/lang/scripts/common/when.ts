@@ -8,7 +8,7 @@ export function when<
 	ifFunction: (input: BreakGenericLink<GenericInput>) => input is GenericPredicatedInput,
 	theFunction: (predicatedInput: GenericPredicatedInput) => GenericOutput,
 ): (
-	input: GenericInput,
+	input: GenericInput | GenericPredicatedInput,
 ) => (
 	| GenericOutput
 	| Exclude<BreakGenericLink<GenericInput>, GenericPredicatedInput>
