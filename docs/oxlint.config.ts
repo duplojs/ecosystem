@@ -57,6 +57,7 @@ export default oxlint.defineConfig({
 			rules: {
 				"@stylistic/no-multiple-empty-lines": "off",
 				"@stylistic/padded-blocks": "off",
+				"typescript/no-confusing-void-expression": "off",
 			},
 		},
 	],

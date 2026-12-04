@@ -15,6 +15,7 @@ export declare const defaultPreferNamespaceImportPaths: {
     "@duplojs/lang/invocation": string;
     "@duplojs/lang/path": string;
     "@duplojs/lang/printer": string;
+    "@duplojs/lang/container": string;
     "@duplojs/server/file": string;
     "@duplojs/server/common": string;
     "@duplojs/server/path": string;
@@ -52,6 +53,8 @@ export declare const defaultPreferNamespaceFromBarrelOptions: {
         I: string;
         DPath: string;
         DPrinter: string;
+        DContainer: string;
+        CT: string;
         DSFile: string;
         SF: string;
         DSCommon: string;
@@ -254,9 +257,7 @@ export declare const baseRules: {
     readonly yoda: "error";
     readonly "default-param-last": "error";
     readonly "init-declarations": ["error", "always"];
-    readonly "max-params": ["error", {
-        readonly max: 4;
-    }];
+    readonly "max-params": "off";
     readonly "no-array-constructor": "error";
     readonly "no-dupe-class-members": "error";
     readonly "no-empty-function": "warn";
@@ -566,6 +567,7 @@ export declare const baseRules: {
             "@duplojs/lang/invocation": string;
             "@duplojs/lang/path": string;
             "@duplojs/lang/printer": string;
+            "@duplojs/lang/container": string;
             "@duplojs/server/file": string;
             "@duplojs/server/common": string;
             "@duplojs/server/path": string;
@@ -604,6 +606,8 @@ export declare const baseRules: {
             I: string;
             DPath: string;
             DPrinter: string;
+            DContainer: string;
+            CT: string;
             DSFile: string;
             SF: string;
             DSCommon: string;

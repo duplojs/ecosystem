@@ -54,6 +54,9 @@
     },
     "./printer": {
       "types": "./dist/printer/index.d.ts"
+    },
+    "./container": {
+      "types": "./dist/container/index.d.ts"
     }
   },
   "dependencies": {}
