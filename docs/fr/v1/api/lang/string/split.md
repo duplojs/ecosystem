@@ -1,19 +1,19 @@
 ---
-title: "DString.split — découper une chaîne"
-description: "DString.split découpe une chaîne avec un séparateur texte ou une expression régulière et peut limiter le nombre de morceaux retournés."
+title: "DString.split | référence API String"
+description: "DString.split découpe une chaîne à partir d’un séparateur et retourne les portions obtenues."
 outline: [2, 3]
 pageClass: docs-layout-api
 prev:
-  text: "String"
-  link: "/fr/v1/api/lang/string/"
+  text: "substring"
+  link: "/fr/v1/api/lang/string/substring"
 next:
-  text: "String"
-  link: "/fr/v1/api/lang/string/"
+  text: "shift"
+  link: "/fr/v1/api/lang/string/shift"
 ---
 
 # split
 
-`DString.split` découpe une chaîne selon un séparateur texte ou une expression régulière. Une limite facultative permet de restreindre le nombre de morceaux retournés.
+`DString.split` découpe une chaîne à partir d’un séparateur et retourne les portions obtenues.
 
 ## Exemple
 
@@ -23,16 +23,14 @@ next:
 
 ## Syntaxe
 
-Les signatures utilisent `SplitOutput`, un type interne qui calcule les garanties de taille du tableau à partir des types de la chaîne et du séparateur. Ce nom n'est pas un type à importer.
-
 ### Signature curifiée
 
 ```ts
 export function split<
 	GenericString extends string,
-	GenericSeparator extends string,
+	GenericSeparator extends string | RegExp,
 >(
-	separator: GenericSeparator | RegExp,
+	separator: GenericSeparator,
 ): (
 	string: GenericString,
 ) => SplitOutput<GenericString, GenericSeparator>;
@@ -43,11 +41,11 @@ export function split<
 ```ts
 export function split<
 	GenericString extends string,
-	GenericSeparator extends string,
-	GenericLimit extends number,
+	GenericSeparator extends string | RegExp,
+	GenericLimit extends number = never,
 >(
 	string: GenericString,
-	separator: GenericSeparator | RegExp,
+	separator: GenericSeparator,
 	params?: SplitParams<GenericLimit>,
 ): SplitOutput<GenericString, GenericSeparator, GenericLimit>;
 ```
@@ -58,22 +56,29 @@ export function split<
 export interface SplitParams<
 	GenericLimit extends number,
 > {
-	limit: GenericLimit & DNumber.RequirePositiveInteger<GenericLimit>;
+	limit: GenericLimit;
 }
 ```
+
+`SplitOutput` est un type de retour interne. Ses garanties sont décrites ci-dessous.
 
 ## Paramètres
 
 - `string` : chaîne à découper.
-- `separator` : texte recherché ou expression régulière utilisée comme séparateur.
-- `params` : paramètres facultatifs. `limit` fixe le nombre maximal de morceaux ; son type doit satisfaire la vérification statique d'entier positif, et `0` est accepté.
+- `separator` : chaîne littérale ou expression régulière qui sépare les portions. Une chaîne vide découpe en unités de code UTF-16.
+- `params` : options de la forme directe. `limit` est le nombre maximal d’éléments produits avant filtrage des captures absentes. Une limite entière positive ou nulle est transmise au découpage JavaScript. Une limite négative ou non entière est ignorée. JavaScript convertit les limites transmises en entier non signé sur 32 bits. Ainsi, `4294967296` devient `0`. La forme curifiée ne prend pas cette option.
 
 ## Valeur de retour
 
-La fonction retourne un tableau typé en lecture seule dont les éléments sont des chaînes. Quand la chaîne et le séparateur sont connus comme littéraux, TypeScript peut calculer le nombre de morceaux et en garantir la longueur. Pour une chaîne générale ou lorsque le séparateur ne permet pas ce calcul, le type conserve une garantie minimale plutôt qu'une longueur exacte.
+Retourne un tableau en lecture seule contenant au moins une chaîne. Sans correspondance du séparateur, il contient la chaîne d’origine. Si le découpage produit un tableau vide, notamment avec une limite de `0`, la fonction retourne `[""]`.
 
-À l'exécution, le séparateur et la limite suivent le comportement de `String.prototype.split`. Une limite de `0` retourne donc un tableau vide.
+Pour une chaîne et un séparateur littéraux, le type peut calculer le nombre exact de portions et tenir compte d’une limite littérale. Les éléments restent typés `string`, pas comme leurs valeurs littérales. Avec une expression régulière, un séparateur vide, une chaîne générale ou une limite dont la valeur ne peut pas être exploitée, le type garantit au moins un élément. Les contraintes de la chaîne d’origine ne sont pas conservées sur les éléments.
+
+## Points d’attention
+
+Avec une expression régulière, les groupes capturants sont inclus dans le résultat. Les captures non participantes, qui valent `undefined`, sont retirées après application de la limite. Les captures vides sont conservées. La limite peut donc produire moins d’éléments que prévu après ce filtrage.
 
 ## Voir aussi
 
-- [DArray.map](/fr/v1/api/lang/array/map) — transformer les morceaux obtenus.
+- [DString.slice](/fr/v1/api/lang/string/slice) : extraire une portion par ses index.
+- [DString.join](/fr/v1/api/lang/string/join) : assembler des chaînes avec un séparateur.

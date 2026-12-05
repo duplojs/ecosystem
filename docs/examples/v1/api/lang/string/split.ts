@@ -1,24 +1,22 @@
-import * as DArray from "@duplojs-v1/lang/array";
 import * as DCommon from "@duplojs-v1/lang/common";
 import * as DString from "@duplojs-v1/lang/string";
 
 const fields = DString.split("red,green,blue", ",");
 //    ^?
+// ["red", "green", "blue"]
 
-
-
-const firstTwoFields = DString.split("red,green,blue", ",", { limit: 2 });
+const firstTwo = DString.split("red,green,blue", ",", { limit: 2 });
 //    ^?
+// ["red", "green"]
 
-
-
-const colors = DCommon.pipe(
-	" red, green, blue ",
+const pipedFields = DCommon.pipe(
+	"red,green",
 	DString.split(","),
-	DArray.map(DString.trim),
 );
+// ["red", "green"]
 
-const mixedSeparators = DString.split("red,green;blue", /[,;]/);
-//    ^?
+const captures = DString.split("a,b;c", /(,)|(;)/, { limit: 4 });
+// ["a", ",", "b"]
 
-
+const empty = DString.split("red,green", ",", { limit: 0 });
+// [""]

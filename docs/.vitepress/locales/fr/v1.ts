@@ -285,20 +285,24 @@ export const frV1ThemeConfig = {
 						link: `${apiRoot}lang/string/`,
 					},
 					{
-						text: "split",
-						link: `${apiRoot}lang/string/split`,
+						text: "at",
+						link: `${apiRoot}lang/string/at`,
 					},
 					{
-						text: "capitalize",
-						link: `${apiRoot}lang/string/capitalize`,
+						text: "charAt",
+						link: `${apiRoot}lang/string/charAt`,
 					},
 					{
-						text: "replace",
-						link: `${apiRoot}lang/string/replace`,
+						text: "first",
+						link: `${apiRoot}lang/string/first`,
 					},
 					{
-						text: "trim",
-						link: `${apiRoot}lang/string/trim`,
+						text: "last",
+						link: `${apiRoot}lang/string/last`,
+					},
+					{
+						text: "length",
+						link: `${apiRoot}lang/string/length`,
 					},
 					{
 						text: "includes",
@@ -309,12 +313,180 @@ export const frV1ThemeConfig = {
 						link: `${apiRoot}lang/string/startsWith`,
 					},
 					{
-						text: "slice",
-						link: `${apiRoot}lang/string/slice`,
+						text: "endsWith",
+						link: `${apiRoot}lang/string/endsWith`,
+					},
+					{
+						text: "indexOf",
+						link: `${apiRoot}lang/string/indexOf`,
+					},
+					{
+						text: "lastIndexOf",
+						link: `${apiRoot}lang/string/lastIndexOf`,
+					},
+					{
+						text: "search",
+						link: `${apiRoot}lang/string/search`,
+					},
+					{
+						text: "test",
+						link: `${apiRoot}lang/string/test`,
 					},
 					{
 						text: "extract",
 						link: `${apiRoot}lang/string/extract`,
+					},
+					{
+						text: "extractAll",
+						link: `${apiRoot}lang/string/extractAll`,
+					},
+					{
+						text: "isNotEmpty",
+						link: `${apiRoot}lang/string/isNotEmpty`,
+					},
+					{
+						text: "lengthEqual",
+						link: `${apiRoot}lang/string/lengthEqual`,
+					},
+					{
+						text: "minCharacters",
+						link: `${apiRoot}lang/string/minCharacters`,
+					},
+					{
+						text: "maxCharacters",
+						link: `${apiRoot}lang/string/maxCharacters`,
+					},
+					{
+						text: "isComposedOf",
+						link: `${apiRoot}lang/string/isComposedOf`,
+					},
+					{
+						text: "isTrimmed",
+						link: `${apiRoot}lang/string/isTrimmed`,
+					},
+					{
+						text: "isIn",
+						link: `${apiRoot}lang/string/isIn`,
+					},
+					{
+						text: "isKeyof",
+						link: `${apiRoot}lang/string/isKeyof`,
+					},
+					{
+						text: "isNumber",
+						link: `${apiRoot}lang/string/isNumber`,
+					},
+					{
+						text: "isEmail",
+						link: `${apiRoot}lang/string/isEmail`,
+					},
+					{
+						text: "isUrl",
+						link: `${apiRoot}lang/string/isUrl`,
+					},
+					{
+						text: "isUuid",
+						link: `${apiRoot}lang/string/isUuid`,
+					},
+					{
+						text: "slice",
+						link: `${apiRoot}lang/string/slice`,
+					},
+					{
+						text: "substring",
+						link: `${apiRoot}lang/string/substring`,
+					},
+					{
+						text: "split",
+						link: `${apiRoot}lang/string/split`,
+					},
+					{
+						text: "shift",
+						link: `${apiRoot}lang/string/shift`,
+					},
+					{
+						text: "pop",
+						link: `${apiRoot}lang/string/pop`,
+					},
+					{
+						text: "concat",
+						link: `${apiRoot}lang/string/concat`,
+					},
+					{
+						text: "prepend",
+						link: `${apiRoot}lang/string/prepend`,
+					},
+					{
+						text: "join",
+						link: `${apiRoot}lang/string/join`,
+					},
+					{
+						text: "repeat",
+						link: `${apiRoot}lang/string/repeat`,
+					},
+					{
+						text: "padStart",
+						link: `${apiRoot}lang/string/padStart`,
+					},
+					{
+						text: "padEnd",
+						link: `${apiRoot}lang/string/padEnd`,
+					},
+					{
+						text: "replace",
+						link: `${apiRoot}lang/string/replace`,
+					},
+					{
+						text: "replaceAll",
+						link: `${apiRoot}lang/string/replaceAll`,
+					},
+					{
+						text: "trim",
+						link: `${apiRoot}lang/string/trim`,
+					},
+					{
+						text: "trimStart",
+						link: `${apiRoot}lang/string/trimStart`,
+					},
+					{
+						text: "trimEnd",
+						link: `${apiRoot}lang/string/trimEnd`,
+					},
+					{
+						text: "normalize",
+						link: `${apiRoot}lang/string/normalize`,
+					},
+					{
+						text: "toLowerCase",
+						link: `${apiRoot}lang/string/toLowerCase`,
+					},
+					{
+						text: "toUpperCase",
+						link: `${apiRoot}lang/string/toUpperCase`,
+					},
+					{
+						text: "capitalize",
+						link: `${apiRoot}lang/string/capitalize`,
+					},
+					{
+						text: "uncapitalize",
+						link: `${apiRoot}lang/string/uncapitalize`,
+					},
+					{
+						text: "to",
+						link: `${apiRoot}lang/string/to`,
+					},
+					{
+						text: "stringify",
+						link: `${apiRoot}lang/string/stringify`,
+					},
+					{
+						text: "sort",
+						link: `${apiRoot}lang/string/sort`,
+					},
+					{
+						text: "sortCompare",
+						link: `${apiRoot}lang/string/sortCompare`,
 					},
 				],
 			},
