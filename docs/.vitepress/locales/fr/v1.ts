@@ -589,6 +589,100 @@ export const frV1ThemeConfig = {
 				],
 			},
 			{
+				text: "Object",
+				collapsed: true,
+				items: [
+					{
+						text: "Vue d’ensemble",
+						link: `${apiRoot}lang/object/`,
+					},
+					{
+						text: "getProperty",
+						link: `${apiRoot}lang/object/getProperty`,
+					},
+					{
+						text: "getDeepProperty",
+						link: `${apiRoot}lang/object/getDeepProperty`,
+					},
+					{
+						text: "keys",
+						link: `${apiRoot}lang/object/keys`,
+					},
+					{
+						text: "values",
+						link: `${apiRoot}lang/object/values`,
+					},
+					{
+						text: "countKeys",
+						link: `${apiRoot}lang/object/countKeys`,
+					},
+					{
+						text: "hasKeys",
+						link: `${apiRoot}lang/object/hasKeys`,
+					},
+					{
+						text: "discriminate",
+						link: `${apiRoot}lang/object/discriminate`,
+					},
+					{
+						text: "isSimple",
+						link: `${apiRoot}lang/object/isSimple`,
+					},
+					{
+						text: "pick",
+						link: `${apiRoot}lang/object/pick`,
+					},
+					{
+						text: "omit",
+						link: `${apiRoot}lang/object/omit`,
+					},
+					{
+						text: "transformProperty",
+						link: `${apiRoot}lang/object/transformProperty`,
+					},
+					{
+						text: "transformProperties",
+						link: `${apiRoot}lang/object/transformProperties`,
+					},
+					{
+						text: "assign",
+						link: `${apiRoot}lang/object/assign`,
+					},
+					{
+						text: "override",
+						link: `${apiRoot}lang/object/override`,
+					},
+					{
+						text: "deepOverride",
+						link: `${apiRoot}lang/object/deepOverride`,
+					},
+					{
+						text: "to",
+						link: `${apiRoot}lang/object/to`,
+					},
+					{
+						text: "entries",
+						link: `${apiRoot}lang/object/entries`,
+					},
+					{
+						text: "entry",
+						link: `${apiRoot}lang/object/entry`,
+					},
+					{
+						text: "fromEntries",
+						link: `${apiRoot}lang/object/fromEntries`,
+					},
+					{
+						text: "discriminateEntryKey",
+						link: `${apiRoot}lang/object/discriminateEntryKey`,
+					},
+					{
+						text: "discriminateEntryValue",
+						link: `${apiRoot}lang/object/discriminateEntryValue`,
+					},
+				],
+			},
+			{
 				text: "Either",
 				collapsed: true,
 				items: [

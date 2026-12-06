@@ -32,6 +32,10 @@ Manipuler, rechercher et vérifier des chaînes de caractères.
 
 Comparer et vérifier des nombres, puis calculer et trier leurs collections.
 
+### [Object](/fr/v1/api/lang/object/)
+
+Lire, vérifier et transformer les propriétés des objets.
+
 ### [Either](/fr/v1/api/lang/either/)
 
 Représenter les résultats d’une opération et traiter explicitement leurs différentes issues.
