@@ -701,6 +701,96 @@ export const frV1ThemeConfig = {
 				],
 			},
 			{
+				text: "Generator",
+				collapsed: true,
+				items: [
+					{
+						text: "Vue d’ensemble",
+						link: `${apiRoot}lang/generator/`,
+					},
+					{
+						text: "loop",
+						link: `${apiRoot}lang/generator/loop`,
+					},
+					{
+						text: "asyncLoop",
+						link: `${apiRoot}lang/generator/asyncLoop`,
+					},
+					{
+						text: "loopAccumulator",
+						link: `${apiRoot}lang/generator/loopAccumulator`,
+					},
+					{
+						text: "asyncLoopAccumulator",
+						link: `${apiRoot}lang/generator/asyncLoopAccumulator`,
+					},
+					{
+						text: "createExternalAsyncGenerator",
+						link: `${apiRoot}lang/generator/createExternalAsyncGenerator`,
+					},
+					{
+						text: "map",
+						link: `${apiRoot}lang/generator/map`,
+					},
+					{
+						text: "asyncMap",
+						link: `${apiRoot}lang/generator/asyncMap`,
+					},
+					{
+						text: "filter",
+						link: `${apiRoot}lang/generator/filter`,
+					},
+					{
+						text: "asyncFilter",
+						link: `${apiRoot}lang/generator/asyncFilter`,
+					},
+					{
+						text: "concat",
+						link: `${apiRoot}lang/generator/concat`,
+					},
+					{
+						text: "asyncConcat",
+						link: `${apiRoot}lang/generator/asyncConcat`,
+					},
+					{
+						text: "flat",
+						link: `${apiRoot}lang/generator/flat`,
+					},
+					{
+						text: "asyncFlat",
+						link: `${apiRoot}lang/generator/asyncFlat`,
+					},
+					{
+						text: "chunk",
+						link: `${apiRoot}lang/generator/chunk`,
+					},
+					{
+						text: "asyncChunk",
+						link: `${apiRoot}lang/generator/asyncChunk`,
+					},
+					{
+						text: "group",
+						link: `${apiRoot}lang/generator/group`,
+					},
+					{
+						text: "asyncGroup",
+						link: `${apiRoot}lang/generator/asyncGroup`,
+					},
+					{
+						text: "reduce",
+						link: `${apiRoot}lang/generator/reduce`,
+					},
+					{
+						text: "asyncReduce",
+						link: `${apiRoot}lang/generator/asyncReduce`,
+					},
+					{
+						text: "execute",
+						link: `${apiRoot}lang/generator/execute`,
+					},
+				],
+			},
+			{
 				text: "Kind",
 				collapsed: true,
 				items: [
