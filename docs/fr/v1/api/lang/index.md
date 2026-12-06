@@ -43,3 +43,7 @@ Exploiter la structure connue des tuples et transformer leurs éléments.
 ### [Either](/fr/v1/api/lang/either/)
 
 Représenter les résultats d’une opération et traiter explicitement leurs différentes issues.
+
+### [Path](/fr/v1/api/lang/path/)
+
+Créer, résoudre et sélectionner des chemins Unix typés.

@@ -1,7 +1,7 @@
 ---
 title: "Tuple | référence API Lang"
 description: "Construire et transformer des tuples avec DTuple."
-outline: 2
+outline: [2, 3]
 lastUpdated: false
 pageClass: docs-layout-api-index
 prev:

@@ -701,6 +701,100 @@ export const frV1ThemeConfig = {
 				],
 			},
 			{
+				text: "Path",
+				collapsed: true,
+				items: [
+					{
+						text: "Vue d’ensemble",
+						link: `${apiRoot}lang/path/`,
+					},
+					{
+						text: "declarePath",
+						link: `${apiRoot}lang/path/declarePath`,
+					},
+					{
+						text: "declareAbsolutePath",
+						link: `${apiRoot}lang/path/declareAbsolutePath`,
+					},
+					{
+						text: "declareSegment",
+						link: `${apiRoot}lang/path/declareSegment`,
+					},
+					{
+						text: "normalize",
+						link: `${apiRoot}lang/path/normalize`,
+					},
+					{
+						text: "create",
+						link: `${apiRoot}lang/path/create`,
+					},
+					{
+						text: "createOrThrow",
+						link: `${apiRoot}lang/path/createOrThrow`,
+					},
+					{
+						text: "createAbsolute",
+						link: `${apiRoot}lang/path/createAbsolute`,
+					},
+					{
+						text: "createAbsoluteOrThrow",
+						link: `${apiRoot}lang/path/createAbsoluteOrThrow`,
+					},
+					{
+						text: "createSegment",
+						link: `${apiRoot}lang/path/createSegment`,
+					},
+					{
+						text: "createSegmentOrThrow",
+						link: `${apiRoot}lang/path/createSegmentOrThrow`,
+					},
+					{
+						text: "is",
+						link: `${apiRoot}lang/path/is`,
+					},
+					{
+						text: "isAbsolute",
+						link: `${apiRoot}lang/path/isAbsolute`,
+					},
+					{
+						text: "isSegment",
+						link: `${apiRoot}lang/path/isSegment`,
+					},
+					{
+						text: "getBaseName",
+						link: `${apiRoot}lang/path/getBaseName`,
+					},
+					{
+						text: "getExtensionName",
+						link: `${apiRoot}lang/path/getExtensionName`,
+					},
+					{
+						text: "getParentFolderPath",
+						link: `${apiRoot}lang/path/getParentFolderPath`,
+					},
+					{
+						text: "concatSegment",
+						link: `${apiRoot}lang/path/concatSegment`,
+					},
+					{
+						text: "resolveRelative",
+						link: `${apiRoot}lang/path/resolveRelative`,
+					},
+					{
+						text: "resolveFrom",
+						link: `${apiRoot}lang/path/resolveFrom`,
+					},
+					{
+						text: "computeRelative",
+						link: `${apiRoot}lang/path/computeRelative`,
+					},
+					{
+						text: "createMatcher",
+						link: `${apiRoot}lang/path/createMatcher`,
+					},
+				],
+			},
+			{
 				text: "Either",
 				collapsed: true,
 				items: [
