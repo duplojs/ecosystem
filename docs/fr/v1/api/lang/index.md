@@ -28,6 +28,10 @@ Lire, sélectionner et transformer les éléments d’un tableau.
 
 Manipuler, rechercher et vérifier des chaînes de caractères.
 
+### [Number](/fr/v1/api/lang/number/)
+
+Comparer et vérifier des nombres, puis calculer et trier leurs collections.
+
 ### [Either](/fr/v1/api/lang/either/)
 
 Représenter les résultats d’une opération et traiter explicitement leurs différentes issues.

@@ -491,6 +491,104 @@ export const frV1ThemeConfig = {
 				],
 			},
 			{
+				text: "Number",
+				collapsed: true,
+				items: [
+					{
+						text: "Vue d’ensemble",
+						link: `${apiRoot}lang/number/`,
+					},
+					{
+						text: "greaterThan",
+						link: `${apiRoot}lang/number/greaterThan`,
+					},
+					{
+						text: "greaterThanOrEqual",
+						link: `${apiRoot}lang/number/greaterThanOrEqual`,
+					},
+					{
+						text: "lessThan",
+						link: `${apiRoot}lang/number/lessThan`,
+					},
+					{
+						text: "lessThanOrEqual",
+						link: `${apiRoot}lang/number/lessThanOrEqual`,
+					},
+					{
+						text: "betweenThan",
+						link: `${apiRoot}lang/number/betweenThan`,
+					},
+					{
+						text: "betweenThanOrEqual",
+						link: `${apiRoot}lang/number/betweenThanOrEqual`,
+					},
+					{
+						text: "isPositive",
+						link: `${apiRoot}lang/number/isPositive`,
+					},
+					{
+						text: "isStrictPositive",
+						link: `${apiRoot}lang/number/isStrictPositive`,
+					},
+					{
+						text: "isNegative",
+						link: `${apiRoot}lang/number/isNegative`,
+					},
+					{
+						text: "isStrictNegative",
+						link: `${apiRoot}lang/number/isStrictNegative`,
+					},
+					{
+						text: "isNotZero",
+						link: `${apiRoot}lang/number/isNotZero`,
+					},
+					{
+						text: "isInteger",
+						link: `${apiRoot}lang/number/isInteger`,
+					},
+					{
+						text: "isEven",
+						link: `${apiRoot}lang/number/isEven`,
+					},
+					{
+						text: "isOdd",
+						link: `${apiRoot}lang/number/isOdd`,
+					},
+					{
+						text: "isMultipleOf",
+						link: `${apiRoot}lang/number/isMultipleOf`,
+					},
+					{
+						text: "isSafe",
+						link: `${apiRoot}lang/number/isSafe`,
+					},
+					{
+						text: "sum",
+						link: `${apiRoot}lang/number/sum`,
+					},
+					{
+						text: "min",
+						link: `${apiRoot}lang/number/min`,
+					},
+					{
+						text: "minOf",
+						link: `${apiRoot}lang/number/minOf`,
+					},
+					{
+						text: "max",
+						link: `${apiRoot}lang/number/max`,
+					},
+					{
+						text: "maxOf",
+						link: `${apiRoot}lang/number/maxOf`,
+					},
+					{
+						text: "sort",
+						link: `${apiRoot}lang/number/sort`,
+					},
+				],
+			},
+			{
 				text: "Either",
 				collapsed: true,
 				items: [
