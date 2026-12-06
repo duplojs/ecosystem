@@ -701,6 +701,44 @@ export const frV1ThemeConfig = {
 				],
 			},
 			{
+				text: "Kind",
+				collapsed: true,
+				items: [
+					{
+						text: "Vue d’ensemble",
+						link: `${apiRoot}lang/kind/`,
+					},
+					{
+						text: "create",
+						link: `${apiRoot}lang/kind/create`,
+					},
+					{
+						text: "createNamespace",
+						link: `${apiRoot}lang/kind/createNamespace`,
+					},
+					{
+						text: "isRuntimeKey",
+						link: `${apiRoot}lang/kind/isRuntimeKey`,
+					},
+					{
+						text: "has",
+						link: `${apiRoot}lang/kind/has`,
+					},
+					{
+						text: "hasSome",
+						link: `${apiRoot}lang/kind/hasSome`,
+					},
+					{
+						text: "createKindIdentifier",
+						link: `${apiRoot}lang/kind/createKindIdentifier`,
+					},
+					{
+						text: "parentClass",
+						link: `${apiRoot}lang/kind/parentClass`,
+					},
+				],
+			},
+			{
 				text: "Path",
 				collapsed: true,
 				items: [

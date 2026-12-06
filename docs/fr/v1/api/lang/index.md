@@ -44,6 +44,10 @@ Exploiter la structure connue des tuples et transformer leurs éléments.
 
 Représenter les résultats d’une opération et traiter explicitement leurs différentes issues.
 
+### [Kind](/fr/v1/api/lang/kind/)
+
+Identifier et distinguer des objets à l’aide de marques et d’informations associées.
+
 ### [Path](/fr/v1/api/lang/path/)
 
 Créer, résoudre et sélectionner des chemins Unix typés.
