@@ -795,6 +795,40 @@ export const frV1ThemeConfig = {
 				],
 			},
 			{
+				text: "Printer",
+				collapsed: true,
+				items: [
+					{
+						text: "Vue d’ensemble",
+						link: `${apiRoot}lang/printer/`,
+					},
+					{
+						text: "renderLine",
+						link: `${apiRoot}lang/printer/renderLine`,
+					},
+					{
+						text: "renderParagraph",
+						link: `${apiRoot}lang/printer/renderParagraph`,
+					},
+					{
+						text: "bold",
+						link: `${apiRoot}lang/printer/bold`,
+					},
+					{
+						text: "colorized",
+						link: `${apiRoot}lang/printer/colorized`,
+					},
+					{
+						text: "colorizedBold",
+						link: `${apiRoot}lang/printer/colorizedBold`,
+					},
+					{
+						text: "Constantes Printer",
+						link: `${apiRoot}lang/printer/constants`,
+					},
+				],
+			},
+			{
 				text: "Either",
 				collapsed: true,
 				items: [

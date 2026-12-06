@@ -47,3 +47,7 @@ Représenter les résultats d’une opération et traiter explicitement leurs di
 ### [Path](/fr/v1/api/lang/path/)
 
 Créer, résoudre et sélectionner des chemins Unix typés.
+
+### [Printer](/fr/v1/api/lang/printer/)
+
+Assembler et mettre en forme du texte en lignes ou en paragraphes.
