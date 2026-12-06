@@ -683,6 +683,24 @@ export const frV1ThemeConfig = {
 				],
 			},
 			{
+				text: "Tuple",
+				collapsed: true,
+				items: [
+					{
+						text: "Vue d’ensemble",
+						link: `${apiRoot}lang/tuple/`,
+					},
+					{
+						text: "from",
+						link: `${apiRoot}lang/tuple/from`,
+					},
+					{
+						text: "map",
+						link: `${apiRoot}lang/tuple/map`,
+					},
+				],
+			},
+			{
 				text: "Either",
 				collapsed: true,
 				items: [

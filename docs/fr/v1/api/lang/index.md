@@ -36,6 +36,10 @@ Comparer et vérifier des nombres, puis calculer et trier leurs collections.
 
 Lire, vérifier et transformer les propriétés des objets.
 
+### [Tuple](/fr/v1/api/lang/tuple/)
+
+Exploiter la structure connue des tuples et transformer leurs éléments.
+
 ### [Either](/fr/v1/api/lang/either/)
 
 Représenter les résultats d’une opération et traiter explicitement leurs différentes issues.
