@@ -76,30 +76,116 @@
 	}
 }
 
-@media (60rem <= width < 80rem) {
-	/* The toolbar separates the local nav surface from the main navbar. */
-	.duplo-doc .VPNavBar.has-local-nav::before {
-		background-color: var(--vp-nav-bg-color);
+/* Keep the native mobile sidebar control, while replacing its outline dropdown. */
+.duplo-doc .VPLocalNavOutlineDropdown {
+	display: none;
+}
+
+.duplo-responsive-outline {
+	position: relative;
+}
+
+.outline-chevron {
+	width: 0.5rem;
+	height: 0.5rem;
+	border-right: 1.5px solid currentColor;
+	border-bottom: 1.5px solid currentColor;
+	transform: rotate(45deg) translateY(-2px);
+}
+
+.duplo-outline-menu {
+	position: absolute;
+	z-index: 1;
+	top: calc(100% + 1px);
+	right: 0;
+	width: min(20rem, calc(100vw - 2rem));
+	max-height: calc(100dvh - var(--vp-nav-height) - var(--duplo-toolbar-height) - 1rem);
+	overflow-y: auto;
+	overscroll-behavior: contain;
+	padding: 0.35rem;
+	border: 1px solid var(--duplo-border);
+	border-radius: 4px;
+	background: var(--duplo-surface);
+	box-shadow: var(--vp-shadow-2);
+}
+
+.duplo-outline-menu .outline-link {
+	padding: 0.35rem 0.5rem;
+	line-height: 1.5;
+	font-size: 0.8rem;
+	white-space: normal;
+	overflow-wrap: anywhere;
+}
+
+.duplo-outline-menu .outline-link:hover,
+.duplo-outline-menu .outline-link.active {
+	background: var(--duplo-surface-muted);
+	color: var(--vp-c-brand-1);
+}
+
+.duplo-outline-menu .outline-link.active {
+	font-weight: 700;
+}
+
+@media (width < 60rem) {
+	.duplo-responsive-outline .outline-control {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.55rem;
+		min-height: 44px;
+		padding: 0 1.5rem;
+		color: var(--vp-c-text-2);
+		font-size: 0.75rem;
+		font-weight: 600;
 	}
 
+	.duplo-doc .VPLocalNav .container {
+		position: relative;
+	}
+
+	.duplo-doc .VPLocalNav .duplo-responsive-outline {
+		position: static;
+	}
+}
+
+@media (min-width: 60rem) {
 	.duplo-doc .VPLocalNav {
-		top: calc(var(--vp-nav-height) + var(--duplo-toolbar-height));
+		display: none;
 	}
 
-	.duplo-doc .VPLocalNav::before {
-		top: 0;
-	}
-
-	.duplo-doc .VPLocalNav.has-sidebar {
-		padding-left: calc(var(--duplo-gutter) + var(--duplo-sidebar-width));
-	}
-
-	.duplo-doc.duplo-left-closed .VPLocalNav.has-sidebar {
-		padding-left: var(--duplo-gutter);
-	}
-
-	.duplo-toolbar .outline-control,
+	.duplo-toolbar .desktop-outline,
 	.duplo-toolbar .focus-control {
+		display: none;
+	}
+
+	.duplo-toolbar .toolbar-responsive-outline {
+		display: flex;
+		align-items: center;
+		align-self: stretch;
+	}
+
+	.duplo-outline-menu {
+		left: 0;
+		right: auto;
+	}
+
+	/* Anchor the flyout to the toolbar when the sidebar occupies its usual position. */
+	.duplo-doc:not(.duplo-left-closed):has(.VPContent.has-sidebar) .toolbar-responsive-outline {
+		position: static;
+	}
+
+	.duplo-doc:not(.duplo-left-closed):has(.VPContent.has-sidebar) .toolbar-responsive-outline .duplo-outline-menu {
+		left: calc(var(--duplo-gutter) + var(--duplo-sidebar-width));
+	}
+}
+
+@media (min-width: 80rem) {
+	.duplo-toolbar .desktop-outline,
+	.duplo-toolbar .focus-control {
+		display: inline-flex;
+	}
+
+	.duplo-toolbar .toolbar-responsive-outline {
 		display: none;
 	}
 }

@@ -1,7 +1,9 @@
 <script setup lang="ts">
-import { computed, onMounted, ref, watch } from "vue";
+import { computed, nextTick, onMounted, onUnmounted, ref, watch } from "vue";
+import { useRoute } from "vitepress";
 import DefaultTheme, { useLayout } from "vitepress/theme";
 import DocBreadcrumb from "./components/DocBreadcrumb.vue";
+import ResponsiveOutline from "./components/ResponsiveOutline.vue";
 import PackageSwitcher from "./components/PackageSwitcher.vue";
 import { useDuploNavigation } from "./composables/useDuploNavigation";
 import { defaultPanelPreferences, parsePanelPreferences, toggleFocus, togglePanel, type PanelVisibility } from "./composables/panelPreferences";
@@ -11,9 +13,27 @@ const { hasSidebar, hasAside, hasLocalNav } = useLayout();
 const hasOutline = computed(() => hasAside.value && hasLocalNav.value);
 const panels = ref(defaultPanelPreferences());
 const ready = ref(false);
+const route = useRoute();
+const mobile = ref(false);
+const mobileTarget = ref<Element | null>(null);
+let media: MediaQueryList | undefined = undefined;
+function updateViewport() {
+	mobile.value = media ? !media.matches : false;
+	nextTick(() => {
+		mobileTarget.value = document.querySelector(".duplo-doc .VPLocalNav .container");
+	});
+}
+watch([() => route.path, hasOutline], () => {
+	if (media) {
+		updateViewport();
+	}
+});
 const isFocus = computed(() => !panels.value.left && !panels.value.right);
 
 onMounted(() => {
+	media = window.matchMedia("(min-width: 60rem)");
+	media.addEventListener("change", updateViewport);
+	updateViewport();
 	try {
 		panels.value = parsePanelPreferences(localStorage.getItem("duplo-doc-panels"));
 	} catch {
@@ -21,6 +41,8 @@ onMounted(() => {
 	}
 	ready.value = true;
 });
+
+onUnmounted(() => media?.removeEventListener("change", updateViewport));
 
 watch(panels, (value) => {
 	if (!ready.value) {
@@ -62,7 +84,7 @@ function changePanel(panel: keyof PanelVisibility) {
 					<button
 						v-if="hasOutline"
 						type="button"
-						class="outline-control"
+						class="outline-control desktop-outline"
 						:aria-pressed="panels.right"
 						@click="changePanel('right')"
 					>
@@ -71,6 +93,18 @@ function changePanel(panel: keyof PanelVisibility) {
 							aria-hidden="true"
 						/>{{ labels.outline }}
 					</button>
+
+					<ResponsiveOutline
+						v-if="hasOutline && !mobile"
+						class="toolbar-responsive-outline"
+					/>
+
+					<Teleport
+						v-if="hasOutline && mobile && mobileTarget"
+						:to="mobileTarget"
+					>
+						<ResponsiveOutline />
+					</Teleport>
 
 					<button
 						v-if="hasSidebar && hasOutline"

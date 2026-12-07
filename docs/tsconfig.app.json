@@ -4,6 +4,7 @@
 	"@vue/tsconfig/tsconfig.dom.json"
   ],
   "compilerOptions": {
+	"allowArbitraryExtensions": true,
 	"types": ["vitepress/client", "web", "node"],
   },
   "include": [
