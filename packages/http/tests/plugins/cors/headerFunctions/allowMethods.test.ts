@@ -43,4 +43,22 @@ describe("allowMethodsFunction", () => {
 
 		expect(response.headers!["access-control-allow-methods"]).toStrictEqual("GET,POST,PUT");
 	});
+
+	it("appends array methods while retaining preexisting methods", () => {
+		const response = createTestResponse().setHeader("access-control-allow-methods", ["GET", "POST"]);
+
+		allowMethodsFunction.default(["POST", "PUT"])(createTestRequest(), response);
+
+		expect(response.headers?.["access-control-allow-methods"]).toStrictEqual(["GET, PUT", "POST"]);
+	});
+
+	it("accepts per-path arrays and leaves unmatched headers unchanged", () => {
+		const response = createTestResponse().setHeader("access-control-allow-methods", "GET");
+		const apply = allowMethodsFunction.isBool({ "/test": ["GET", "POST"] });
+
+		apply(createTestRequest({ path: "/missing" }), response);
+		expect(response.headers?.["access-control-allow-methods"]).toBe("GET");
+		apply(createTestRequest(), response);
+		expect(response.headers?.["access-control-allow-methods"]).toBe("GET, POST");
+	});
 });

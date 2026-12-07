@@ -4,6 +4,7 @@ import * as DString from "@duplojs/lang/string";
 import * as DArray from "@duplojs/lang/array";
 import { type ServerEvent, type ClientEventsResponse, type ClientResponse, type CloseServerEventHook, type BeforeRetryServerEventHook, type ErrorServerEventHook, type StartServerEventHook, type ReceiveEventServerEventHook, type AllClientResponse } from "./types";
 import { launchBeforeRetryServerEventHook, launchCloseServerEventHook, launchErrorServerEventHook, launchReceiveEventServerEventHook, launchStartServerEventHook } from "./hooks";
+import { bodyOptionsHeaderKey, jsonCodecsBodyOptionRegExp } from "@core/bodyOptions";
 
 interface RawServerEvent {
 	data?: string;
@@ -25,6 +26,10 @@ export function makeClientEventsResponse(
 ): ClientEventsResponse {
 	let reader = response.raw.body?.getReader();
 	let abortController = response.requestParams.abortController;
+	const jsonCodecs = response.requestParams.jsonCodecs;
+	let jsonParse = DString.test(response.headers.get(bodyOptionsHeaderKey) ?? "", jsonCodecsBodyOptionRegExp)
+		? jsonCodecs.jsonParse
+		: JSON.parse;
 
 	const createEventResponse = (
 		eventsReaderGenerator: (
@@ -184,6 +189,10 @@ export function makeClientEventsResponse(
 									)
 								) {
 									reader = fetchResponse.body.getReader();
+									const bodyOptions = fetchResponse.headers.get(bodyOptionsHeaderKey);
+									jsonParse = DString.test(bodyOptions ?? "", jsonCodecsBodyOptionRegExp)
+										? jsonCodecs.jsonParse
+										: JSON.parse;
 
 									return next();
 								}
@@ -290,7 +299,7 @@ export function makeClientEventsResponse(
 							yield {
 								event: eventContent.event || "message",
 								data: eventContent["content-type"]?.includes("application/json")
-									? JSON.parse(eventContent.data)
+									? jsonParse(eventContent.data)
 									: eventContent.data,
 								id: eventContent.id,
 								retry: eventContent.retry,

@@ -1,3 +1,4 @@
+import { defaultJsonCodecs } from "@core";
 import { type ClientResponse, type Hooks, type PromiseRequestParams, makeClientEventsResponse } from "@client";
 import * as DCommon from "@duplojs/lang/common";
 import * as DArray from "@duplojs/lang/array";
@@ -34,6 +35,8 @@ describe("server sent event", () => {
 		overrides: Partial<PromiseRequestParams> = {},
 	): PromiseRequestParams => ({
 		baseUrl: "http://test.local",
+		jsonCodecs: defaultJsonCodecs,
+		requestJsonCodecs: true,
 		method: "GET",
 		path: "/sse",
 		headers: {},
@@ -90,6 +93,180 @@ describe("server sent event", () => {
 	afterEach(() => {
 		vi.restoreAllMocks();
 		vi.unstubAllGlobals();
+		vi.useRealTimers();
+	});
+
+	it("requires a complete JSON codec option at opening and after every reconnect", async() => {
+		vi.useFakeTimers();
+		const wire = defaultJsonCodecs.jsonStringify({ value: 42n });
+		const standardBody = JSON.parse(wire);
+		const jsonParse = vi.fn(defaultJsonCodecs.jsonParse);
+		const error = vi.fn();
+		const close = vi.fn();
+		const fetchMock = vi.fn()
+			.mockResolvedValueOnce(createRawSseResponse(
+				[`id: second\ncontent-type: application/json\ndata: ${wire}\n\n`],
+				{ headers: {
+					"content-type": "text/event-stream",
+					"x-duplojs-body-options": "custom, \tjson-codecs \t, advanced",
+				} },
+			))
+			.mockResolvedValueOnce(createRawSseResponse(
+				[`id: third\ncontent-type: application/json\ndata: ${wire}\n\n`],
+				{ headers: {
+					"content-type": "text/event-stream",
+					"x-duplojs-body-options": "prefix-json-codecs",
+				} },
+			))
+			.mockResolvedValueOnce(createRawSseResponse([`id: fourth\ncontent-type: application/json\ndata: ${wire}\n\n`]))
+			.mockResolvedValueOnce(new Response(null, { status: 204 }));
+		vi.stubGlobal("fetch", fetchMock);
+		const response = makeClientEventsResponse(createResponse({
+			headers: new Headers({
+				"content-type": "text/event-stream",
+				"x-duplojs-body-options": "json-codecs-v2",
+			}),
+			raw: createRawSseResponse([`id: first\nretry: 0\ncontent-type: application/json\ndata: ${wire}\n\n`]),
+			requestParams: createRequestParams({ jsonCodecs: {
+				...defaultJsonCodecs,
+				jsonParse,
+			} }),
+		}), "http://test.local/sse", {})
+			.onStreamEvent("error", error)
+			.onStreamEvent("close", close);
+
+		const pendingEvents = DArray.from(response);
+		await vi.runAllTimersAsync();
+		const events = await pendingEvents;
+
+		expect(events).toStrictEqual([
+			{
+				event: "message",
+				data: standardBody,
+				id: "first",
+				retry: 0,
+			},
+			{
+				event: "message",
+				data: { value: 42n },
+				id: "second",
+				retry: undefined,
+			},
+			{
+				event: "message",
+				data: standardBody,
+				id: "third",
+				retry: undefined,
+			},
+			{
+				event: "message",
+				data: standardBody,
+				id: "fourth",
+				retry: undefined,
+			},
+		]);
+		expect(jsonParse).toHaveBeenCalledExactlyOnceWith(wire);
+		expect(fetchMock).toHaveBeenCalledTimes(4);
+		expect(error).not.toHaveBeenCalled();
+		expect(close).toHaveBeenCalledTimes(1);
+	});
+
+	it("reevaluates JSON codecs on every reconnect while preserving text, ids and lifecycle hooks", async() => {
+		vi.useFakeTimers();
+		const wire = defaultJsonCodecs.jsonStringify({ value: 42n });
+		const initialHeaders = new Headers({
+			"content-type": "text/event-stream",
+			"x-duplojs-body-options": "json-codecs",
+		});
+		const fetchMock = vi.fn()
+			.mockResolvedValueOnce(createRawSseResponse([`id: second\ncontent-type: application/json\ndata: ${wire}\n\n`]))
+			.mockResolvedValueOnce(createRawSseResponse([`id: third\ncontent-type: application/json\ndata: ${wire}\n\n`], { headers: initialHeaders }))
+			.mockResolvedValueOnce(new Response(null, { status: 204 }));
+		vi.stubGlobal("fetch", fetchMock);
+		const receive = vi.fn();
+		const close = vi.fn();
+		const error = vi.fn();
+		const response = makeClientEventsResponse(createResponse({
+			headers: initialHeaders,
+			raw: createRawSseResponse([`id: first\nretry: 0\ncontent-type: application/json\ndata: ${wire}\n\ndata: ${wire}\n\n`]),
+		}), "http://test.local/sse", { headers: { "x-duplojs-response-json-codecs": "1" } })
+			.onStreamEvent("receiveServerEvents", receive)
+			.onStreamEvent("close", close)
+			.onStreamEvent("error", error);
+
+		const pendingEvents = DArray.from(response);
+		await vi.runAllTimersAsync();
+		const events = await pendingEvents;
+
+		expect(events).toStrictEqual([
+			{
+				event: "message",
+				data: { value: 42n },
+				id: "first",
+				retry: 0,
+			},
+			{
+				event: "message",
+				data: wire,
+				id: undefined,
+				retry: undefined,
+			},
+			{
+				event: "message",
+				data: JSON.parse(wire),
+				id: "second",
+				retry: undefined,
+			},
+			{
+				event: "message",
+				data: { value: 42n },
+				id: "third",
+				retry: undefined,
+			},
+		]);
+		expect(fetchMock).toHaveBeenNthCalledWith(1, "http://test.local/sse", expect.objectContaining({ headers: {
+			"x-duplojs-response-json-codecs": "1",
+			"last-event-id": "first",
+		} }));
+		expect(fetchMock).toHaveBeenNthCalledWith(2, "http://test.local/sse", expect.objectContaining({ headers: {
+			"x-duplojs-response-json-codecs": "1",
+			"last-event-id": "second",
+		} }));
+		expect(receive).toHaveBeenCalledTimes(4);
+		expect(error).not.toHaveBeenCalled();
+		expect(close).toHaveBeenCalledTimes(1);
+	});
+
+	it("reports codec decode failures and still closes the event stream", async() => {
+		vi.useFakeTimers();
+		const error = new Error("decode failed");
+		const jsonParse = vi.fn(() => {
+			throw error;
+		});
+		const errorHook = vi.fn();
+		const closeHook = vi.fn();
+		const receiveHook = vi.fn();
+		vi.stubGlobal("fetch", vi.fn().mockResolvedValue(new Response(null, { status: 204 })));
+		const response = makeClientEventsResponse(createResponse({
+			headers: new Headers({ "x-duplojs-body-options": "json-codecs" }),
+			raw: createRawSseResponse(["content-type: application/json\ndata: {}\n\n"]),
+			requestParams: createRequestParams({ jsonCodecs: {
+				...defaultJsonCodecs,
+				jsonParse,
+			} }),
+		}), "http://test.local/sse", {})
+			.onStreamEvent("error", errorHook)
+			.onStreamEvent("close", closeHook)
+			.onStreamEvent("receiveServerEvents", receiveHook);
+
+		const pendingEvents = DArray.from(response);
+		await vi.runAllTimersAsync();
+
+		await expect(pendingEvents).resolves.toStrictEqual([]);
+		expect(jsonParse).toHaveBeenCalledWith("{}");
+		expect(errorHook).toHaveBeenCalledWith(error, response);
+		expect(receiveHook).not.toHaveBeenCalled();
+		expect(closeHook).toHaveBeenCalledTimes(1);
 	});
 
 	it("returns empty stream when body reader is missing and runs start/close hooks", async() => {

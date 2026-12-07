@@ -41,6 +41,7 @@ export interface ClientRequestParams<
 	initParams?: ClientRequestInitParams;
 	hookParams?: GenericHookParams;
 	clientCache?: "auto" | CreateClientCacheKey<GenericHookParams>;
+	requestJsonCodecs?: boolean;
 	bypassClientCache?: boolean;
 	refreshClientCache?: boolean;
 }
@@ -63,13 +64,14 @@ export type RouteContractToClientRequestParams<
 	GenericRouteContract extends RouteContract = RouteContract,
 	GenericHookParams extends Record<string, unknown> = Record<string, unknown>,
 > = GenericRouteContract extends any
-	? DCommon.SimplifyTopLevel<(
+	? DCommon.SimplifyTopLevel<
 		& {
 			method: GenericRouteContract["method"];
 			path: GenericRouteContract["path"];
 			abortController?: AbortController;
 			initParams?: ClientRequestInitParams;
 			hookParams?: GenericHookParams;
+			requestJsonCodecs?: boolean;
 			bypassClientCache?: boolean;
 			refreshClientCache?: boolean;
 			clientCache?: "auto" | CreateClientCacheKey<GenericHookParams>;
@@ -117,7 +119,7 @@ export type RouteContractToClientRequestParams<
 					}
 			)
 		>
-	)> extends infer InferredResult extends ClientRequestParams<GenericHookParams>
+	> extends infer InferredResult extends ClientRequestParams<GenericHookParams>
 		? InferredResult
 		: never
 	: never;

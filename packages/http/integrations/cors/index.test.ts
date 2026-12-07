@@ -42,11 +42,11 @@ describe("corsPlugin", async() => {
 				],
 				[
 					"access-control-expose-headers",
-					"info",
+					"info, x-duplojs-body-options",
 				],
 				[
 					"vary",
-					"Origin",
+					"Origin, x-duplojs-response-json-codecs",
 				],
 				[
 					"information",
@@ -75,11 +75,11 @@ describe("corsPlugin", async() => {
 			headers: expect.arrayContaining([
 				[
 					"access-control-allow-headers",
-					"content-type,accept",
+					"content-type, accept, x-duplojs-response-json-codecs, x-duplojs-body-options",
 				],
 				[
 					"access-control-allow-methods",
-					"GET,POST,DELETE",
+					"GET, POST, DELETE",
 				],
 			]),
 		});
@@ -99,7 +99,7 @@ describe("corsPlugin", async() => {
 			expect.arrayContaining([
 				[
 					"access-control-allow-headers",
-					"content-type,accept",
+					"content-type, accept, x-duplojs-response-json-codecs, x-duplojs-body-options",
 				],
 			]),
 		);
@@ -129,7 +129,7 @@ describe("corsPlugin", async() => {
 				],
 				[
 					"access-control-expose-headers",
-					"info",
+					"info, x-duplojs-body-options",
 				],
 				[
 					"information",

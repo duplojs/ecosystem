@@ -2,9 +2,9 @@ import type { Request } from "@core/request";
 import type { Response } from "@core/response";
 
 export const allowHeadersFunction = {
-	default(allowHeaders: string) {
+	default(allowHeaders: string | readonly string[]) {
 		return (request: Request, response: Response) => {
-			response.setHeader("access-control-allow-headers", allowHeaders);
+			response.appendHeader("access-control-allow-headers", allowHeaders);
 		};
 	},
 };

@@ -1,6 +1,6 @@
 import { hub } from "@core";
 import { EntityFixture } from "@routes/entityFixture";
-import { type FindRouteContract } from "@duplojs/http";
+import { type FindRouteContract, bodyOptionsHeaderKey, jsonSerializationKey, responseJsonCodecsHeaderKey } from "@duplojs/http";
 import { createHttpClient, type RouteContractToClientRequestParams } from "@duplojs/http/client";
 import { createHttpServer } from "@duplojs/http/node";
 import * as DChrono from "@duplojs/lang/chrono";
@@ -27,6 +27,7 @@ describe("client", async() => {
 	const httpClient = createHttpClient<Routes>({ baseUrl });
 
 	afterAll(() => server.close());
+	afterEach(() => vi.restoreAllMocks());
 
 	describe("entity fixture", () => {
 		type NewRoute = FindRouteContract<Routes, "POST", "/entity-fixture/new">;
@@ -39,26 +40,37 @@ describe("client", async() => {
 			readonly children: readonly PlainNode[];
 		}
 
-		type JsonNode = DModeling.ObjectTag<"EntityFixtureNode"> & {
+		type TaggedNode = DModeling.ObjectTag<"EntityFixtureNode"> & {
 			readonly label: string;
-			readonly children: readonly JsonNode[];
+			readonly children: readonly TaggedNode[];
 		};
 
-		type _NewBody = DCommon.ExpectType<
-			NewBody,
-			{
-				readonly id: string & DModeling.NewType<"EntityFixtureId", DString.Uuid>;
-				readonly name: string & DModeling.NewType<"EntityFixtureName", DString.MinCharacters<3> | DString.MaxCharacters<80>>;
-				readonly priority: number & DModeling.NewType<"EntityFixturePriority", DNumber.GreaterThanOrEqual<1> | DNumber.LessThanOrEqual<10>>;
-				readonly createdAt: DChrono.TheDate & DModeling.NewType<"EntityFixtureCreatedAt">;
-				readonly duration: DChrono.TheTime & DModeling.NewType<"EntityFixtureDuration">;
-				readonly tree: DModeling.ObjectTag<"EntityFixtureNode"> & {
-					readonly label: string;
-					readonly children: readonly JsonNode[];
-				};
-			},
-			"strict"
+		interface EntityInput {
+			readonly id: string & DModeling.NewType<"EntityFixtureId", DString.Uuid>;
+			readonly name: string & DModeling.NewType<"EntityFixtureName", DString.MinCharacters<3> | DString.MaxCharacters<80>>;
+			readonly priority: number & DModeling.NewType<"EntityFixturePriority", DNumber.GreaterThanOrEqual<1> | DNumber.LessThanOrEqual<10>>;
+			readonly createdAt: DChrono.TheDate & DModeling.NewType<"EntityFixtureCreatedAt">;
+			readonly duration: DChrono.TheTime & DModeling.NewType<"EntityFixtureDuration">;
+			readonly tree: TaggedNode;
+		}
+
+		type EntityOutput = DModeling.Entity<"EntityFixture"> & EntityInput;
+		type HighPriorityOutput = EntityOutput & DModeling.Flag<
+			"HighPriority",
+			EntityInput["priority"] & DNumber.GreaterThanOrEqual<6>
 		>;
+		interface CreatedResponse {
+			code: "200";
+			information: "entity-fixture.created";
+			body: EntityOutput;
+		}
+		interface HighPriorityResponse {
+			code: "201";
+			information: "entity-fixture.high-priority";
+			body: HighPriorityOutput;
+		}
+
+		type _NewBody = DCommon.ExpectType<NewBody, EntityInput, "strict">;
 		type _MapBody = DCommon.ExpectType<
 			MapBody,
 			{
@@ -67,10 +79,7 @@ describe("client", async() => {
 				readonly priority: number;
 				readonly createdAt: DChrono.TheDate;
 				readonly duration: DChrono.TheTime;
-				readonly tree: {
-					readonly label: string;
-					readonly children: readonly PlainNode[];
-				};
+				readonly tree: PlainNode;
 			},
 			"strict"
 		>;
@@ -80,21 +89,17 @@ describe("client", async() => {
 		const id = "123e4567-e89b-42d3-a456-426614174000";
 		const rawTree = {
 			label: "root",
-			children: [
-				{
-					label: "child",
-					children: [],
-				},
-			],
+			children: [{
+				label: "child",
+				children: [],
+			}],
 		};
 		const node = EntityFixture.Node.new({
 			label: "root",
-			children: [
-				EntityFixture.Node.new({
-					label: "child",
-					children: [],
-				}),
-			],
+			children: [EntityFixture.Node.new({
+				label: "child",
+				children: [],
+			})],
 		});
 		const newBody = {
 			id: DEither.unwrapByInformationOrThrow(EntityFixture.Id.map(id), "map-success"),
@@ -114,185 +119,120 @@ describe("client", async() => {
 		} satisfies MapBody;
 		const jsonTree = {
 			label: "root",
-			children: [
-				{
-					label: "child",
-					children: [],
-					[DModeling.objectTagKind.runTimeKey]: "EntityFixtureNode",
-				},
-			],
+			children: [{
+				label: "child",
+				children: [],
+				[DModeling.objectTagKind.runTimeKey]: "EntityFixtureNode",
+			}],
 			[DModeling.objectTagKind.runTimeKey]: "EntityFixtureNode",
 		};
+		const expectedEntity = {
+			id,
+			name: "Example",
+			priority: 3,
+			createdAt,
+			duration,
+			tree: jsonTree,
+			[DModeling.entityKind.runTimeKey]: "EntityFixture",
+		};
+		const expectedHighPriority = {
+			...expectedEntity,
+			priority: 8,
+			[DModeling.flagKind.runTimeKey]: { HighPriority: 8 },
+		};
+		const jsonDates = {
+			createdAt: "date1704067200000+",
+			duration: "time3661007+",
+		} as const;
+		const expectedJsonEntity = {
+			...expectedEntity,
+			...jsonDates,
+		};
+		const standardHeaders = { "content-type": "application/json; charset=utf-8" };
+		const codecHeaders = {
+			...standardHeaders,
+			[responseJsonCodecsHeaderKey]: "1",
+		};
+		const highPriority = DEither.unwrapByInformationOrThrow(EntityFixture.Priority.map(8), "map-success");
 
-		it("sends validated newtypes and a tagged tree, and receives a JSON entity", async() => {
-			const fetchSpy = vi.spyOn(globalThis, "fetch");
-			try {
-				const result = await httpClient.post("/entity-fixture/new", { body: newBody })
-					.iWantInformationOrThrow("entity-fixture.created");
+		it("reconstructs and validates the entity with default response codecs", async() => {
+			const originalFetch = globalThis.fetch;
+			const cloneResponse = vi.fn((response: Response) => response.clone());
+			const fetchSpy = vi.spyOn(globalThis, "fetch").mockImplementation(async(...args) => {
+				const response = await originalFetch(...args);
+				cloneResponse(response);
+				return response;
+			});
+			const result = await httpClient.post("/entity-fixture/new", { body: newBody })
+				.iWantInformationOrThrow("entity-fixture.created");
 
-				type _Response = DCommon.ExpectType<
-					Pick<typeof result, "code" | "information" | "body">,
-					{
-						code: "200";
-						information: "entity-fixture.created";
-						body: (
-							& DModeling.Entity<"EntityFixture">
-							& {
-								readonly id: string & DModeling.NewType<"EntityFixtureId", DString.Uuid>;
-								readonly name: string & DModeling.NewType<"EntityFixtureName", DString.MinCharacters<3> | DString.MaxCharacters<80>>;
-								readonly priority: number & DModeling.NewType<"EntityFixturePriority", DNumber.GreaterThanOrEqual<1> | DNumber.LessThanOrEqual<10>>;
-								readonly createdAt: `date${number}+` | `date${number}-`;
-								readonly duration: `time${number}+` | `time${number}-`;
-								readonly tree: DModeling.ObjectTag<"EntityFixtureNode"> & {
-									readonly label: string;
-									readonly children: readonly JsonNode[];
-								};
-							}
-						);
-					},
-					"strict"
-				>;
+			type _Response = DCommon.ExpectType<Pick<typeof result, "code" | "information" | "body">, CreatedResponse, "strict">;
 
-				expect(fetchSpy).toHaveBeenCalledWith(
-					`${baseUrl}/entity-fixture/new`,
-					expect.objectContaining({
-						body: JSON.stringify({
-							id,
-							name: "Example",
-							priority: 3,
-							createdAt: "date1704067200000+",
-							duration: "time3661007+",
-							tree: jsonTree,
-						}),
-					}),
-				);
-				expect(result.code).toBe("200");
-				expect(result.body).toStrictEqual({
-					id,
-					name: "Example",
-					priority: 3,
-					createdAt: "date1704067200000+",
-					duration: "time3661007+",
+			expect(fetchSpy).toHaveBeenCalledWith(`${baseUrl}/entity-fixture/new`, expect.objectContaining({
+				headers: codecHeaders,
+				body: JSON.stringify({
+					...newBody,
+					...jsonDates,
 					tree: jsonTree,
-					[DModeling.entityKind.runTimeKey]: "EntityFixture",
-				});
-			} finally {
-				fetchSpy.mockRestore();
-			}
+				}),
+			}));
+			expect(result.code).toBe("200");
+			expect(result.information).toBe("entity-fixture.created");
+			expect(result.headers.get(bodyOptionsHeaderKey)).toBe("json-codecs");
+			expect(cloneResponse).toHaveBeenCalledTimes(1);
+			expect(await cloneResponse.mock.results[0]!.value.json()).toStrictEqual({
+				...expectedEntity,
+				createdAt: {
+					[jsonSerializationKey]: true,
+					type: "TheDate",
+					content: 1704067200000,
+				},
+				duration: {
+					[jsonSerializationKey]: true,
+					type: "TheTime",
+					content: 3661007,
+				},
+			});
+			expect(result.body).toStrictEqual(expectedEntity);
+			const validated = DEither.unwrapByInformationOrThrow(EntityFixture.Entity.parse(result.body), "parse-success");
+			expect(validated).toStrictEqual(result.body);
 		});
 
 		it("maps plain values and returns a flagged entity", async() => {
 			const fetchSpy = vi.spyOn(globalThis, "fetch");
-			try {
-				const result = await httpClient.post("/entity-fixture/map", { body: mapBody })
-					.iWantInformationOrThrow("entity-fixture.high-priority");
+			const result = await httpClient.post("/entity-fixture/map", { body: mapBody })
+				.iWantInformationOrThrow("entity-fixture.high-priority");
 
-				type _Response = DCommon.ExpectType<
-					Pick<typeof result, "code" | "information" | "body">,
-					{
-						code: "201";
-						information: "entity-fixture.high-priority";
-						body: (
-							& DModeling.Entity<"EntityFixture">
-							& {
-								readonly id: string & DModeling.NewType<"EntityFixtureId", DString.Uuid>;
-								readonly name: string & DModeling.NewType<"EntityFixtureName", DString.MinCharacters<3> | DString.MaxCharacters<80>>;
-								readonly priority: number & DModeling.NewType<"EntityFixturePriority", DNumber.GreaterThanOrEqual<1> | DNumber.LessThanOrEqual<10>>;
-								readonly createdAt: `date${number}+` | `date${number}-`;
-								readonly duration: `time${number}+` | `time${number}-`;
-								readonly tree: DModeling.ObjectTag<"EntityFixtureNode"> & {
-									readonly label: string;
-									readonly children: readonly JsonNode[];
-								};
-							}
-							& DModeling.Flag<
-								"HighPriority",
-								& number
-								& DModeling.NewType<"EntityFixturePriority", DNumber.GreaterThanOrEqual<1> | DNumber.LessThanOrEqual<10>>
-								& DNumber.GreaterThanOrEqual<6>
-							>
-						);
-					},
-					"strict"
-				>;
+			type _Response = DCommon.ExpectType<Pick<typeof result, "code" | "information" | "body">, HighPriorityResponse, "strict">;
 
-				expect(fetchSpy).toHaveBeenCalledWith(
-					`${baseUrl}/entity-fixture/map`,
-					expect.objectContaining({
-						body: JSON.stringify({
-							id,
-							name: "Example",
-							priority: 8,
-							createdAt: "date1704067200000+",
-							duration: "time3661007+",
-							tree: rawTree,
-						}),
-					}),
-				);
-				expect(result.code).toBe("201");
-				expect(result.body).toStrictEqual({
-					id,
-					name: "Example",
-					priority: 8,
-					createdAt: "date1704067200000+",
-					duration: "time3661007+",
-					tree: jsonTree,
-					[DModeling.entityKind.runTimeKey]: "EntityFixture",
-					[DModeling.flagKind.runTimeKey]: { HighPriority: 8 },
-				});
-			} finally {
-				fetchSpy.mockRestore();
-			}
+			expect(fetchSpy).toHaveBeenCalledWith(`${baseUrl}/entity-fixture/map`, expect.objectContaining({
+				headers: codecHeaders,
+				body: JSON.stringify({
+					...mapBody,
+					...jsonDates,
+				}),
+			}));
+			expect(result.code).toBe("201");
+			expect(result.information).toBe("entity-fixture.high-priority");
+			expect(result.headers.get(bodyOptionsHeaderKey)).toBe("json-codecs");
+			expect(result.body).toStrictEqual(expectedHighPriority);
 		});
 
 		it("returns a flagged entity from the new route for a high priority", async() => {
-			const priority = DEither.unwrapByInformationOrThrow(EntityFixture.Priority.map(8), "map-success");
 			const result = await httpClient.post("/entity-fixture/new", {
 				body: {
 					...newBody,
-					priority,
+					priority: highPriority,
 				},
-			}).iWantInformationOrThrow("entity-fixture.high-priority");
+			})
+				.iWantInformationOrThrow("entity-fixture.high-priority");
 
-			type _Response = DCommon.ExpectType<
-				Pick<typeof result, "code" | "information" | "body">,
-				{
-					code: "201";
-					information: "entity-fixture.high-priority";
-					body: (
-						& DModeling.Entity<"EntityFixture">
-						& {
-							readonly id: string & DModeling.NewType<"EntityFixtureId", DString.Uuid>;
-							readonly name: string & DModeling.NewType<"EntityFixtureName", DString.MinCharacters<3> | DString.MaxCharacters<80>>;
-							readonly priority: number & DModeling.NewType<"EntityFixturePriority", DNumber.GreaterThanOrEqual<1> | DNumber.LessThanOrEqual<10>>;
-							readonly createdAt: `date${number}+` | `date${number}-`;
-							readonly duration: `time${number}+` | `time${number}-`;
-							readonly tree: DModeling.ObjectTag<"EntityFixtureNode"> & {
-								readonly label: string;
-								readonly children: readonly JsonNode[];
-							};
-						}
-						& DModeling.Flag<
-							"HighPriority",
-							& number
-							& DModeling.NewType<"EntityFixturePriority", DNumber.GreaterThanOrEqual<1> | DNumber.LessThanOrEqual<10>>
-							& DNumber.GreaterThanOrEqual<6>
-						>
-					);
-				},
-				"strict"
-			>;
+			type _Response = DCommon.ExpectType<Pick<typeof result, "code" | "information" | "body">, HighPriorityResponse, "strict">;
+
 			expect(result.code).toBe("201");
-			expect(result.body).toStrictEqual({
-				id,
-				name: "Example",
-				priority: 8,
-				createdAt: "date1704067200000+",
-				duration: "time3661007+",
-				tree: jsonTree,
-				[DModeling.entityKind.runTimeKey]: "EntityFixture",
-				[DModeling.flagKind.runTimeKey]: { HighPriority: 8 },
-			});
+			expect(result.information).toBe("entity-fixture.high-priority");
+			expect(result.headers.get(bodyOptionsHeaderKey)).toBe("json-codecs");
+			expect(result.body).toStrictEqual(expectedHighPriority);
 		});
 
 		it("returns an unflagged entity from the map route for a lower priority", async() => {
@@ -301,40 +241,49 @@ describe("client", async() => {
 					...mapBody,
 					priority: 3,
 				},
-			}).iWantInformationOrThrow("entity-fixture.created");
+			})
+				.iWantInformationOrThrow("entity-fixture.created");
+
+			type _Response = DCommon.ExpectType<Pick<typeof result, "code" | "information" | "body">, CreatedResponse, "strict">;
+
+			expect(result.code).toBe("200");
+			expect(result.information).toBe("entity-fixture.created");
+			expect(result.headers.get(bodyOptionsHeaderKey)).toBe("json-codecs");
+			expect(result.body).toStrictEqual(expectedEntity);
+		});
+
+		it("requests standard JSON explicitly without advertising response codecs", async() => {
+			// Describe the standard JSON transport for this request, without a global codec override.
+			const plainJsonClient = createHttpClient<DCommon.ToJson<NewRoute>>({ baseUrl });
+			const body = {
+				...newBody,
+				...jsonDates,
+			};
+			const fetchSpy = vi.spyOn(globalThis, "fetch");
+			const result = await plainJsonClient.post("/entity-fixture/new", {
+				body,
+				requestJsonCodecs: false,
+			})
+				.iWantInformationOrThrow("entity-fixture.created");
 
 			type _Response = DCommon.ExpectType<
 				Pick<typeof result, "code" | "information" | "body">,
 				{
 					code: "200";
 					information: "entity-fixture.created";
-					body: (
-						& DModeling.Entity<"EntityFixture">
-						& {
-							readonly id: string & DModeling.NewType<"EntityFixtureId", DString.Uuid>;
-							readonly name: string & DModeling.NewType<"EntityFixtureName", DString.MinCharacters<3> | DString.MaxCharacters<80>>;
-							readonly priority: number & DModeling.NewType<"EntityFixturePriority", DNumber.GreaterThanOrEqual<1> | DNumber.LessThanOrEqual<10>>;
-							readonly createdAt: `date${number}+` | `date${number}-`;
-							readonly duration: `time${number}+` | `time${number}-`;
-							readonly tree: DModeling.ObjectTag<"EntityFixtureNode"> & {
-								readonly label: string;
-								readonly children: readonly JsonNode[];
-							};
-						}
-					);
+					body: DCommon.ToJson<EntityOutput>;
 				},
 				"strict"
 			>;
+
+			expect(fetchSpy).toHaveBeenCalledWith(`${baseUrl}/entity-fixture/new`, expect.objectContaining({
+				headers: standardHeaders,
+				body: JSON.stringify(body),
+			}));
 			expect(result.code).toBe("200");
-			expect(result.body).toStrictEqual({
-				id,
-				name: "Example",
-				priority: 3,
-				createdAt: "date1704067200000+",
-				duration: "time3661007+",
-				tree: jsonTree,
-				[DModeling.entityKind.runTimeKey]: "EntityFixture",
-			});
+			expect(result.information).toBe("entity-fixture.created");
+			expect(result.headers.get(bodyOptionsHeaderKey)).toBeNull();
+			expect(result.body).toStrictEqual(expectedJsonEntity);
 		});
 
 		it.each([

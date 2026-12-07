@@ -7,6 +7,7 @@ import { PromiseRequest } from "./promiseRequest";
 import { autoCreateCacheKey } from "./clientCache";
 import type * as DKind from "@duplojs/lang/kind";
 import { type RoutePath, type RouteContract } from "@core";
+import { defaultJsonCodecs, type JsonCodecs } from "@core/jsonCodec";
 
 export const httpClientKind = createKind("http-client");
 
@@ -88,6 +89,8 @@ export interface HttpClientConfig {
 	readonly informationHeaderKey: string;
 	readonly predictedHeaderKey: string;
 	readonly disabledPredictedMode: boolean;
+	readonly requestJsonCodecs: boolean;
+	readonly jsonCodecs: JsonCodecs;
 	readonly credentials?: ClientRequestInitParams["credentials"];
 	readonly cache?: ClientRequestInitParams["cache"];
 	readonly clientCacheInitialValues?: ClientCacheInitialValues;
@@ -201,6 +204,8 @@ export interface CreateHttpClientParams {
 	readonly informationHeaderKey?: string;
 	readonly predictedHeaderKey?: string;
 	readonly disabledPredictedMode?: boolean;
+	readonly requestJsonCodecs?: boolean;
+	readonly jsonCodecs?: JsonCodecs;
 	readonly clientCacheInitialValues?: ClientCacheInitialValues;
 }
 
@@ -249,6 +254,8 @@ export function createHttpClient<
 	const config: HttpClientConfig = {
 		baseUrl: clientParams.baseUrl,
 		disabledPredictedMode: clientParams.disabledPredictedMode ?? false,
+		requestJsonCodecs: clientParams.requestJsonCodecs ?? true,
+		jsonCodecs: clientParams.jsonCodecs ?? defaultJsonCodecs,
 		informationHeaderKey: clientParams.informationHeaderKey ?? "information",
 		predictedHeaderKey: clientParams.predictedHeaderKey ?? "predicted",
 		cache: clientParams.cache,
@@ -371,6 +378,8 @@ export function createHttpClient<
 					predictedHeaderKey: config.predictedHeaderKey,
 					informationHeaderKey: config.informationHeaderKey,
 					disabledPredicateMode: config.disabledPredictedMode,
+					requestJsonCodecs: params.requestJsonCodecs ?? config.requestJsonCodecs,
+					jsonCodecs: config.jsonCodecs,
 					abortController: params.abortController ?? new AbortController(),
 					cacheStore: cacheStore,
 					clientCache: params.clientCache === "auto"

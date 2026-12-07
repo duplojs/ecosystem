@@ -1,7 +1,9 @@
-import type * as DString from "@duplojs/lang/string";
+import * as DString from "@duplojs/lang/string";
 import { createKind } from "../kind";
 import * as DKind from "@duplojs/lang/kind";
 import * as DObject from "@duplojs/lang/object";
+import * as DArray from "@duplojs/lang/array";
+import * as DCommon from "@duplojs/lang/common";
 
 export type InformationResponseCode = `1${DString.Digit}${DString.Digit}`;
 
@@ -67,6 +69,42 @@ export class Response<
 		}
 
 		return this;
+	}
+
+	public appendHeader(key: string, header: string | readonly string[]) {
+		for (const value of DArray.coalescing(header)) {
+			const currentHeader = this.headers?.[key];
+			if (currentHeader === undefined) {
+				this.setHeader(key, value);
+			} else if (!this.headerInclude(key, value)) {
+				if (typeof currentHeader === "string") {
+					this.setHeader(key, currentHeader ? `${currentHeader}, ${value}` : value);
+				} else {
+					const [firstValue] = currentHeader;
+					const appendedValue = firstValue ? `${firstValue}, ${value}` : value;
+					this.setHeader(
+						key,
+						currentHeader.length === 0
+							? [value]
+							: DArray.set(currentHeader, 0, appendedValue),
+					);
+				}
+			}
+		}
+
+		return this;
+	}
+
+	public headerInclude(key: string, value: string) {
+		const header = this.headers?.[key];
+		if (header === undefined) {
+			return false;
+		}
+		const regex = new RegExp(`(?:^|,)\\s*${DCommon.escapeRegExp(value)}\\s*(?=,|$)`);
+
+		return typeof header === "string"
+			? DString.test(header, regex)
+			: DArray.some(header, (item) => DString.test(item, regex));
 	}
 
 	public deleteHeader(key: string) {

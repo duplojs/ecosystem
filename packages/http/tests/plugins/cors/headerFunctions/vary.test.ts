@@ -10,7 +10,7 @@ describe("varyFunction", () => {
 		expect(response.headers!.vary).toStrictEqual("Origin");
 	});
 
-	it("reuses cached vary", () => {
+	it("keeps each response vary independent for the same origin", () => {
 		const vary = varyFunction.default();
 		const firstResponse = new Response("204", "cors", undefined)
 			.setHeader("vary", "Accept-Encoding");
@@ -21,7 +21,7 @@ describe("varyFunction", () => {
 		vary({ origin: "https://cache.example.com" } as never, secondResponse);
 
 		expect(firstResponse.headers!.vary).toStrictEqual("Accept-Encoding, Origin");
-		expect(secondResponse.headers!.vary).toStrictEqual("Accept-Encoding, Origin");
+		expect(secondResponse.headers!.vary).toStrictEqual("X-Test, Origin");
 	});
 
 	it("with array vary", () => {
@@ -30,7 +30,7 @@ describe("varyFunction", () => {
 
 		varyFunction.default()({ origin: "https://array.example.com" } as never, response);
 
-		expect(response.headers!.vary).toStrictEqual("Accept-Encoding, Accept-Language, Origin");
+		expect(response.headers!.vary).toStrictEqual(["Accept-Encoding, Origin", "Accept-Language"]);
 	});
 
 	it("keeps star vary header", () => {
@@ -51,25 +51,28 @@ describe("varyFunction", () => {
 		expect(response.headers!.vary).toStrictEqual("Accept-Encoding, Origin");
 	});
 
-	it("does not cache new origin when store is full", () => {
-		const vary = varyFunction.default();
+	it.each([
+		{
+			input: ["Accept-Encoding", "oRiGiN, Accept"],
+			expected: ["Accept-Encoding", "oRiGiN, Accept"],
+		},
+		{
+			input: ["Accept", "*"],
+			expected: "*",
+		},
+		{
+			input: [],
+			expected: ["Origin"],
+		},
+		{
+			input: "X-Origin",
+			expected: "X-Origin, Origin",
+		},
+	])("handles complete Origin and wildcard values in $input", ({ input, expected }) => {
+		const response = new Response("204", "cors", undefined).setHeader("vary", input);
 
-		for (let index = 0; index < 500; index++) {
-			const response = new Response("204", "cors", undefined)
-				.setHeader("vary", `X-Test-${index}`);
+		varyFunction.default()({ origin: "https://example.com" } as never, response);
 
-			vary({ origin: `https://filled-${index}.example.com` } as never, response);
-		}
-
-		const firstOverflowResponse = new Response("204", "cors", undefined)
-			.setHeader("vary", "Accept-Encoding");
-		const secondOverflowResponse = new Response("204", "cors", undefined)
-			.setHeader("vary", "X-Second");
-
-		vary({ origin: "https://overflow.example.com" } as never, firstOverflowResponse);
-		vary({ origin: "https://overflow.example.com" } as never, secondOverflowResponse);
-
-		expect(firstOverflowResponse.headers!.vary).toStrictEqual("Accept-Encoding, Origin");
-		expect(secondOverflowResponse.headers!.vary).toStrictEqual("X-Second, Origin");
+		expect(response.headers?.vary).toStrictEqual(expected);
 	});
 });

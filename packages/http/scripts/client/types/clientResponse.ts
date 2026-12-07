@@ -1,7 +1,9 @@
+import type * as DChrono from "@duplojs/lang/chrono";
 import type * as DCommon from "@duplojs/lang/common";
 import { type PromiseRequestParams } from "./promiseRequestParams";
-import { type RouteContractResponseDefault, type RouteContract, type RouteContractResponse, type RouteContractResponseFlux, type RouteContractResponseSSE, type RouteContractResponseStream } from "@core";
+import { type RouteContractResponseDefault, type RouteContract, type RouteContractResponse, type RouteContractResponseFlux, type RouteContractResponseSSE, type RouteContractResponseStream, type defaultJsonCodecs, type JsonCodec, type JsonCodecs } from "@core";
 import { type RouteContractToClientRequestParams } from "./clientRequestParams";
+import type * as DObject from "@duplojs/lang/object";
 
 export type ClientResponseBody = unknown;
 
@@ -116,6 +118,27 @@ export type AllNotPredictedClientResponse<
 	| NotPredictedClientEventsResponse<GenericHookParams>
 );
 
+export interface OverrideClientResponseJsonCodecs {
+
+}
+
+export type ClientResponseJsonIgnore = DObject.Values<(
+	OverrideClientResponseJsonCodecs extends infer InferredValue
+		? "override" extends keyof InferredValue
+			? DCommon.NeverCoalescing<
+				Extract<InferredValue["override"], JsonCodecs>,
+				typeof defaultJsonCodecs
+			>
+			: typeof defaultJsonCodecs
+		: never
+)["definition"]> extends JsonCodec<infer InferredConstructor>
+	? DCommon.Coalescing<
+		InferredConstructor["prototype"],
+		unknown,
+		never
+	>
+	: never;
+
 export type RouteContractToClientResponse<
 	GenericRouteContract extends RouteContract = RouteContract,
 	GenericHookParams extends Record<string, unknown> = Record<string, unknown>,
@@ -130,7 +153,10 @@ export type RouteContractToClientResponse<
 						? InferredResponse["body"] extends infer InferredBodyValue
 							? InferredBodyValue extends File
 								? undefined
-								: DCommon.ToJson<InferredBodyValue>
+								: DCommon.ToJson<
+									InferredBodyValue,
+									ClientResponseJsonIgnore
+								>
 							: never
 						: undefined;
 					ok: boolean | null;
@@ -156,7 +182,10 @@ export type RouteContractToClientResponse<
 								[EventName in keyof InferredResponse["events"]]: EventName extends string
 									? {
 										event: EventName;
-										data: DCommon.ToJson<InferredResponse["events"][EventName]>;
+										data: DCommon.ToJson<
+											InferredResponse["events"][EventName],
+											ClientResponseJsonIgnore
+										>;
 										id?: string;
 										retry?: number;
 									}

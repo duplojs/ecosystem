@@ -1,3 +1,4 @@
+import { defaultJsonCodecs } from "@core";
 import { type ClientResponse, type Hooks, type PromiseRequestParams, isClientStreamResponse, makeClientStreamResponse } from "@client";
 import * as DArray from "@duplojs/lang/array";
 
@@ -32,6 +33,8 @@ describe("stream", () => {
 		overrides: Partial<PromiseRequestParams> = {},
 	): PromiseRequestParams => ({
 		baseUrl: "http://test.local",
+		jsonCodecs: defaultJsonCodecs,
+		requestJsonCodecs: true,
 		method: "GET",
 		path: "/stream",
 		headers: {},

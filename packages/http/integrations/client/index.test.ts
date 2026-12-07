@@ -6,6 +6,7 @@ import { createHttpServer } from "@duplojs/http/node";
 import { type AllNotPredictedClientResponse, type ClientEventsResponseHandler, createHttpClient, type PromiseRequestParams, type RequestErrorContent, type RouteContractToClientRequestParams } from "@duplojs/http/client";
 import { type Routes } from "./clientType";
 import * as DCommon from "@duplojs/lang/common";
+import type * as DChrono from "@duplojs/lang/chrono";
 import * as DArray from "@duplojs/lang/array";
 import * as DEither from "@duplojs/lang/either";
 import { createFileToSend } from "@utils";
@@ -29,144 +30,83 @@ describe("client", async() => {
 		baseUrl: "http://localhost:8946",
 	});
 
-	interface JsonUserOutput {
+	interface ClientUserOutput {
 		readonly id: number;
 		readonly name: string;
 		readonly age: number;
-		readonly friends?: readonly JsonUserOutput[] | undefined;
-		readonly createdAt?: `date${number}-` | `date${number}+` | undefined;
+		readonly friends?: readonly ClientUserOutput[] | undefined;
+		readonly createdAt?: DChrono.TheDate | undefined;
 	}
 
+	type ExpectedRequestParams<GenericRoute extends Routes> = DCommon.SimplifyTopLevel<
+		& RouteContractToClientRequestParams<GenericRoute>
+		& PromiseRequestParams
+	>;
+
+	interface ExpectedResponse<GenericCode, GenericInformation, GenericBody, GenericRequestParams> {
+		code: GenericCode;
+		information: GenericInformation;
+		body: GenericBody;
+		ok: boolean | null;
+		headers: Headers;
+		type: ResponseType;
+		url: string;
+		redirected: boolean;
+		raw: Response;
+		requestParams: GenericRequestParams;
+		predicted: boolean;
+		fromCache?: boolean;
+	}
+
+	type ExpectedResult<GenericResponse> = (
+		| DEither.Left<"request-error", RequestErrorContent>
+		| DEither.Right<"response", GenericResponse | AllNotPredictedClientResponse>
+	);
+
 	it("get all users", async() => {
-		type RequestParams = DCommon.SimplifyTopLevel<
-			& RouteContractToClientRequestParams<
-				FindRouteContract<
-					Routes,
-					"GET",
-					"/users"
-				>
-			>
-			& PromiseRequestParams
-		>;
+		type RequestParams = ExpectedRequestParams<FindRouteContract<Routes, "GET", "/users">>;
 
 		const result = await httpClient.get("/users", { clientCache: "auto" });
 
 		type Check = DCommon.ExpectType<
 			typeof result,
-			| DEither.Left<"request-error", RequestErrorContent>
-			| DEither.Right<
-				"response",
-				| {
-					code: "200";
-					information: "users.findMany";
-					body: readonly JsonUserOutput[];
-					ok: boolean | null;
-					headers: Headers;
-					type: ResponseType;
-					url: string;
-					redirected: boolean;
-					raw: Response;
-					requestParams: RequestParams;
-					predicted: boolean;
-					fromCache?: boolean;
-				}
-				| AllNotPredictedClientResponse<
-					Record<string, unknown>
-				>
-			>,
+			ExpectedResult<ExpectedResponse<"200", "users.findMany", readonly ClientUserOutput[], RequestParams>>,
 			"strict"
 		>;
 
-		expect(result).toStrictEqual(
-			DEither.right(
-				"response",
-				expect.objectContaining({
-					url: "http://localhost:8946/users",
-					information: "users.findMany",
-					body: [
-						{
-							age: 28,
-							id: 23,
-							name: "",
-						},
-					],
-					predicted: true,
-				}),
-			),
-		);
+		const expectedResponse = {
+			url: "http://localhost:8946/users",
+			information: "users.findMany",
+			body: [{
+				age: 28,
+				id: 23,
+				name: "",
+			}],
+			predicted: true,
+		};
+
+		expect(result).toStrictEqual(DEither.right("response", expect.objectContaining(expectedResponse)));
 
 		const resultFromCache = await httpClient.get("/users", { clientCache: "auto" });
 
 		expect(resultFromCache).toStrictEqual(
-			DEither.right(
-				"response",
-				expect.objectContaining({
-					url: "http://localhost:8946/users",
-					information: "users.findMany",
-					body: [
-						{
-							age: 28,
-							id: 23,
-							name: "",
-						},
-					],
-					predicted: true,
-					fromCache: true,
-				}),
-			),
+			DEither.right("response", expect.objectContaining({
+				...expectedResponse,
+				fromCache: true,
+			})),
 		);
 	});
 
 	it("get user", async() => {
 		const result = await httpClient.get("/users/{userId}", { params: { userId: 15 } });
 
-		type RequestParams = DCommon.SimplifyTopLevel<
-			& RouteContractToClientRequestParams<
-				FindRouteContract<
-					Routes,
-					"GET",
-					"/users/{userId}"
-				>
-			>
-			& PromiseRequestParams
-		>;
+		type RequestParams = ExpectedRequestParams<FindRouteContract<Routes, "GET", "/users/{userId}">>;
 
 		type Check = DCommon.ExpectType<
 			typeof result,
-			| DEither.Left<"request-error", RequestErrorContent>
-			| DEither.Right<
-				"response",
-				| AllNotPredictedClientResponse<
-					Record<string, unknown>
-				>
-				| {
-					code: "422";
-					information: "extract-error";
-					body: string;
-					ok: boolean | null;
-					headers: Headers;
-					type: ResponseType;
-					url: string;
-					redirected: boolean;
-					raw: Response;
-					requestParams: RequestParams;
-					predicted: boolean;
-					fromCache?: boolean;
-				}
-				| {
-					code: "200";
-					information: "users.find";
-					body: JsonUserOutput;
-					ok: boolean | null;
-					headers: Headers;
-					type: ResponseType;
-					url: string;
-					redirected: boolean;
-					raw: Response;
-					requestParams: RequestParams;
-					predicted: boolean;
-					fromCache?: boolean;
-				}
+			ExpectedResult<
+				| ExpectedResponse<"422", "extract-error", string, RequestParams>
+				| ExpectedResponse<"200", "users.find", ClientUserOutput, RequestParams>
 			>,
 			"strict"
 		>;
@@ -197,53 +137,13 @@ describe("client", async() => {
 			},
 		});
 
-		type RequestParams = DCommon.SimplifyTopLevel<
-			& RouteContractToClientRequestParams<
-				FindRouteContract<
-					Routes,
-					"POST",
-					"/users"
-				>
-			>
-			& PromiseRequestParams
-		>;
+		type RequestParams = ExpectedRequestParams<FindRouteContract<Routes, "POST", "/users">>;
 
 		type Check = DCommon.ExpectType<
 			typeof result,
-			| DEither.Left<"request-error", RequestErrorContent>
-			| DEither.Right<
-				"response",
-				| {
-					code: "422";
-					information: "extract-error";
-					body: string;
-					ok: boolean | null;
-					headers: Headers;
-					type: ResponseType;
-					url: string;
-					redirected: boolean;
-					raw: Response;
-					requestParams: RequestParams;
-					predicted: boolean;
-					fromCache?: boolean;
-				}
-				| {
-					code: "200";
-					information: "users.create";
-					body: JsonUserOutput;
-					ok: boolean | null;
-					headers: Headers;
-					type: ResponseType;
-					url: string;
-					redirected: boolean;
-					raw: Response;
-					requestParams: RequestParams;
-					predicted: boolean;
-					fromCache?: boolean;
-				}
-				| AllNotPredictedClientResponse<
-					Record<string, unknown>
-				>
+			ExpectedResult<
+				| ExpectedResponse<"422", "extract-error", string, RequestParams>
+				| ExpectedResponse<"200", "users.create", ClientUserOutput, RequestParams>
 			>,
 			"strict"
 		>;
@@ -274,53 +174,13 @@ describe("client", async() => {
 			}),
 		});
 
-		type RequestParams = DCommon.SimplifyTopLevel<
-			& RouteContractToClientRequestParams<
-				FindRouteContract<
-					Routes,
-					"POST",
-					"/documents"
-				>
-			>
-			& PromiseRequestParams
-		>;
+		type RequestParams = ExpectedRequestParams<FindRouteContract<Routes, "POST", "/documents">>;
 
 		type Check = DCommon.ExpectType<
 			typeof result,
-			| DEither.Left<"request-error", RequestErrorContent>
-			| DEither.Right<
-				"response",
-				| {
-					code: "422";
-					information: "extract-error";
-					body: string;
-					ok: boolean | null;
-					headers: Headers;
-					type: ResponseType;
-					url: string;
-					redirected: boolean;
-					raw: Response;
-					requestParams: RequestParams;
-					predicted: boolean;
-					fromCache?: boolean;
-				}
-				| {
-					code: "204";
-					information: "file.receive";
-					body: undefined;
-					ok: boolean | null;
-					headers: Headers;
-					type: ResponseType;
-					url: string;
-					redirected: boolean;
-					raw: Response;
-					requestParams: RequestParams;
-					predicted: boolean;
-					fromCache?: boolean;
-				}
-				| AllNotPredictedClientResponse<
-					Record<string, unknown>
-				>
+			ExpectedResult<
+				| ExpectedResponse<"422", "extract-error", string, RequestParams>
+				| ExpectedResponse<"204", "file.receive", undefined, RequestParams>
 			>,
 			"strict"
 		>;
@@ -379,34 +239,12 @@ describe("client", async() => {
 				.whenReceiveServerEvent("other", spyClientOther)
 				.iWantInformationOrThrow("super-sse");
 
-			type RequestParams = DCommon.SimplifyTopLevel<
-				& RouteContractToClientRequestParams<
-					FindRouteContract<
-						Routes,
-						"GET",
-						"/sse"
-					>
-				>
-				& PromiseRequestParams
-			>;
+			type RequestParams = ExpectedRequestParams<FindRouteContract<Routes, "GET", "/sse">>;
 
 			type Check = DCommon.ExpectType<
 				typeof result,
 				(
-					{
-						code: "200";
-						information: "super-sse";
-						body: undefined;
-						ok: boolean | null;
-						headers: Headers;
-						type: ResponseType;
-						url: string;
-						redirected: boolean;
-						raw: Response;
-						requestParams: RequestParams;
-						predicted: boolean;
-						fromCache?: boolean;
-					}
+					ExpectedResponse<"200", "super-sse", undefined, RequestParams>
 					& ClientEventsResponseHandler<
 						| {
 							event: "other";
@@ -463,25 +301,19 @@ describe("client", async() => {
 			expect(spyAllEvent).toHaveBeenNthCalledWith(5, event2, expect.any(Object));
 			expect(spyAllEvent).toHaveBeenNthCalledWith(6, event3, expect.any(Object));
 
-			expect(spyClientMessage).toHaveBeenCalledTimes(4);
-			expect(spyClientMessage).toHaveBeenNthCalledWith(1, event1, expect.any(Object));
-			expect(spyClientMessage).toHaveBeenNthCalledWith(2, event2, expect.any(Object));
-			expect(spyClientMessage).toHaveBeenNthCalledWith(3, event1, expect.any(Object));
-			expect(spyClientMessage).toHaveBeenNthCalledWith(4, event2, expect.any(Object));
+			for (const spy of [spyClientMessage, spyMessage]) {
+				expect(spy).toHaveBeenCalledTimes(4);
+				expect(spy).toHaveBeenNthCalledWith(1, event1, expect.any(Object));
+				expect(spy).toHaveBeenNthCalledWith(2, event2, expect.any(Object));
+				expect(spy).toHaveBeenNthCalledWith(3, event1, expect.any(Object));
+				expect(spy).toHaveBeenNthCalledWith(4, event2, expect.any(Object));
+			}
 
-			expect(spyMessage).toHaveBeenCalledTimes(4);
-			expect(spyMessage).toHaveBeenNthCalledWith(1, event1, expect.any(Object));
-			expect(spyMessage).toHaveBeenNthCalledWith(2, event2, expect.any(Object));
-			expect(spyMessage).toHaveBeenNthCalledWith(3, event1, expect.any(Object));
-			expect(spyMessage).toHaveBeenNthCalledWith(4, event2, expect.any(Object));
-
-			expect(spyClientOther).toHaveBeenCalledTimes(2);
-			expect(spyClientOther).toHaveBeenNthCalledWith(1, event3, expect.any(Object));
-			expect(spyOther).toHaveBeenNthCalledWith(1, event3, expect.any(Object));
-
-			expect(spyOther).toHaveBeenCalledTimes(2);
-			expect(spyOther).toHaveBeenNthCalledWith(1, event3, expect.any(Object));
-			expect(spyOther).toHaveBeenNthCalledWith(1, event3, expect.any(Object));
+			for (const spy of [spyClientOther, spyOther]) {
+				expect(spy).toHaveBeenCalledTimes(2);
+				expect(spy).toHaveBeenNthCalledWith(1, event3, expect.any(Object));
+				expect(spy).toHaveBeenNthCalledWith(2, event3, expect.any(Object));
+			}
 		});
 
 		it("cancel reconnection", async() => {

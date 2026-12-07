@@ -1,3 +1,4 @@
+import { createJsonCodecs, defaultJsonCodecs } from "@core";
 vi.mock("@client/promiseRequest", () => ({
 	PromiseRequest: vi.fn(),
 }));
@@ -21,6 +22,8 @@ describe("httpClient", () => {
 		expect(httpClient.config).toStrictEqual({
 			baseUrl: "http://test.com",
 			disabledPredictedMode: false,
+			requestJsonCodecs: true,
+			jsonCodecs: defaultJsonCodecs,
 			informationHeaderKey: "information",
 			predictedHeaderKey: "predicted",
 			cache: undefined,
@@ -59,6 +62,33 @@ describe("httpClient", () => {
 			["test", expect.any(Function)],
 			["toto", expect.any(Function)],
 		]);
+	});
+
+	it("uses custom codecs and lets each request override capability announcement", () => {
+		const jsonCodecs = createJsonCodecs({});
+		const client = createHttpClient({
+			baseUrl: "http://test.com",
+			jsonCodecs,
+			requestJsonCodecs: false,
+		});
+
+		void client.get("/test/ok");
+		void client.get("/test/ok", { requestJsonCodecs: true });
+		void httpClient.get("/test/ok", { requestJsonCodecs: false });
+
+		expect(client.config.jsonCodecs).toBe(jsonCodecs);
+		expect(PromiseRequest).toHaveBeenNthCalledWith(1, expect.objectContaining({
+			jsonCodecs,
+			requestJsonCodecs: false,
+		}));
+		expect(PromiseRequest).toHaveBeenNthCalledWith(2, expect.objectContaining({
+			jsonCodecs,
+			requestJsonCodecs: true,
+		}));
+		expect(PromiseRequest).toHaveBeenNthCalledWith(3, expect.objectContaining({
+			jsonCodecs: defaultJsonCodecs,
+			requestJsonCodecs: false,
+		}));
 	});
 
 	it("addDefaultHeaders", () => {
@@ -122,6 +152,8 @@ describe("httpClient", () => {
 			predictedHeaderKey: "predicted",
 			informationHeaderKey: "information",
 			disabledPredicateMode: false,
+			requestJsonCodecs: true,
+			jsonCodecs: defaultJsonCodecs,
 			method: "GET",
 			path: "/test/ok",
 			cacheStore: httpClient.cacheStore,
@@ -170,6 +202,8 @@ describe("httpClient", () => {
 			predictedHeaderKey: "predicted",
 			informationHeaderKey: "information",
 			disabledPredicateMode: false,
+			requestJsonCodecs: true,
+			jsonCodecs: defaultJsonCodecs,
 			method: "GET",
 			path: "/test/ok",
 			cacheStore: httpClient.cacheStore,
@@ -220,6 +254,8 @@ describe("httpClient", () => {
 			predictedHeaderKey: "predicted",
 			informationHeaderKey: "information",
 			disabledPredicateMode: false,
+			requestJsonCodecs: true,
+			jsonCodecs: defaultJsonCodecs,
 			method: "GET",
 			path: "/test/ok",
 			cacheStore: httpClient.cacheStore,
@@ -269,6 +305,8 @@ describe("httpClient", () => {
 			predictedHeaderKey: "predicted",
 			informationHeaderKey: "information",
 			disabledPredicateMode: false,
+			requestJsonCodecs: true,
+			jsonCodecs: defaultJsonCodecs,
 			method: "GET",
 			path: "/test/ok",
 			bypassClientCache: true,
@@ -317,6 +355,8 @@ describe("httpClient", () => {
 			predictedHeaderKey: "predicted",
 			informationHeaderKey: "information",
 			disabledPredicateMode: false,
+			requestJsonCodecs: true,
+			jsonCodecs: defaultJsonCodecs,
 			method: "GET",
 			path: "/test/ok",
 			cacheStore: httpClient.cacheStore,
@@ -363,6 +403,8 @@ describe("httpClient", () => {
 			predictedHeaderKey: "predicted",
 			informationHeaderKey: "information",
 			disabledPredicateMode: false,
+			requestJsonCodecs: true,
+			jsonCodecs: defaultJsonCodecs,
 			method: "POST",
 			path: "/test/ok",
 			body: { prop1: "" },
@@ -410,6 +452,8 @@ describe("httpClient", () => {
 			predictedHeaderKey: "predicted",
 			informationHeaderKey: "information",
 			disabledPredicateMode: false,
+			requestJsonCodecs: true,
+			jsonCodecs: defaultJsonCodecs,
 			method: "PUT",
 			path: "/test/ok",
 			body: { prop1: "" },
@@ -457,6 +501,8 @@ describe("httpClient", () => {
 			predictedHeaderKey: "predicted",
 			informationHeaderKey: "information",
 			disabledPredicateMode: false,
+			requestJsonCodecs: true,
+			jsonCodecs: defaultJsonCodecs,
 			method: "PATCH",
 			path: "/test/ok",
 			body: { prop1: "" },
@@ -504,6 +550,8 @@ describe("httpClient", () => {
 			predictedHeaderKey: "predicted",
 			informationHeaderKey: "information",
 			disabledPredicateMode: false,
+			requestJsonCodecs: true,
+			jsonCodecs: defaultJsonCodecs,
 			method: "DELETE",
 			path: "/test/ok",
 			cacheStore: httpClient.cacheStore,
@@ -670,6 +718,8 @@ describe("httpClient", () => {
 				predictedHeaderKey: "predicted",
 				informationHeaderKey: "information",
 				disabledPredicateMode: false,
+				requestJsonCodecs: true,
+				jsonCodecs: defaultJsonCodecs,
 				method: "GET",
 				path: "/test/ok",
 				cacheStore: httpClient.cacheStore,

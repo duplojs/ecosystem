@@ -9,7 +9,8 @@ import { type HubPlugin } from "@core/hub";
 import { IgnoreRouteCorsMetadata } from "./metadata";
 import { createHookRouteLifeCycle, createRoute } from "@core/route";
 import { allowHeadersFunction, allowMethodsFunction, allowOriginFunction, credentialsFunction, exposeHeadersFunction, maxAgeFunction, varyFunction } from "./headerFunctions";
-import * as DString from "@duplojs/lang/string";
+import { bodyOptionsHeaderKey } from "@core/bodyOptions";
+import { responseJsonCodecsHeaderKey } from "@core/jsonCodec";
 
 export interface CorsPluginParams {
 	readonly allowOrigin?: (
@@ -29,7 +30,7 @@ export interface CorsPluginParams {
 export function corsPlugin<
 	GenericParams extends CorsPluginParams,
 >(params: GenericParams & DObject.RequireAtLeastOne<GenericParams>) {
-	const headerFunctionOtherRoutes: ((request: Request, response: Response) => void)[] = [];
+	const headerFunctionOtherRoutes: ((request: Request, response: Response) => DCommon.MaybePromise<void>)[] = [];
 
 	if (params.allowOrigin) {
 		headerFunctionOtherRoutes.push(
@@ -40,25 +41,21 @@ export function corsPlugin<
 			typeof params.allowOrigin === "function"
 				? allowOriginFunction.isFunction(params.allowOrigin)
 				: allowOriginFunction.default(
-					DCommon.toRegExp(
-						params.allowOrigin === true
-							? "*"
-							: params.allowOrigin,
-					),
+					params.allowOrigin === true
+						? /.*/
+						: DCommon.toRegExp(params.allowOrigin),
 				),
 		);
 	}
 
 	if (params.exposeHeaders) {
 		headerFunctionOtherRoutes.push(
-			DCommon.pipe(
-				params.exposeHeaders,
-				DArray.coalescing,
-				DString.join(","),
-				exposeHeadersFunction.default,
-			),
+			exposeHeadersFunction.default(params.exposeHeaders),
 		);
 	}
+	headerFunctionOtherRoutes.push((_request, response) => {
+		response.appendHeader("access-control-expose-headers", bodyOptionsHeaderKey);
+	});
 
 	if (params.credentials) {
 		headerFunctionOtherRoutes.push(
@@ -67,10 +64,12 @@ export function corsPlugin<
 	}
 
 	const hookOtherRoute = createHookRouteLifeCycle({
-		beforeSendResponse: (params) => {
+		beforeSendResponse: async(params) => {
 			for (let index = 0; index < headerFunctionOtherRoutes.length; index++) {
-				headerFunctionOtherRoutes[index]!(params.request, params.currentResponse);
+				const result = headerFunctionOtherRoutes[index]!(params.request, params.currentResponse);
+				void (result instanceof Promise && await result);
 			}
+
 			return params.next();
 		},
 	});
@@ -99,11 +98,9 @@ export function corsPlugin<
 							),
 							DGenerator.flat,
 							DGenerator.reduce(
-								DGenerator.reduceFrom<Record<string, string>>({}),
+								DGenerator.reduceFrom<Record<string, readonly RequestMethods[]>>({}),
 								({ item, lastValue, next }) => {
-									lastValue[item.path] = lastValue[item.path]
-										? `${lastValue[item.path]},${item.method}`
-										: item.method;
+									lastValue[item.path] = DArray.push(lastValue[item.path] ?? [], item.method);
 									return next(lastValue);
 								},
 							),
@@ -113,28 +110,26 @@ export function corsPlugin<
 						headerFunctionRouteOptions.push(allowMethodsFunctionIsBool);
 					} else if (params.allowMethods) {
 						headerFunctionRouteOptions.push(
-							DCommon.pipe(
-								params.allowMethods,
-								DArray.coalescing,
-								DString.join(","),
-								allowMethodsFunction.default,
-							),
+							allowMethodsFunction.default(params.allowMethods),
 						);
 					}
 
-					if (params.allowHeaders) {
+					if (params.allowHeaders === true && params.credentials === true) {
+						headerFunctionRouteOptions.push((request, response) => {
+							response.appendHeader("access-control-allow-headers", request.headers["access-control-request-headers"] ?? []);
+						});
+					} else if (params.allowHeaders) {
 						headerFunctionRouteOptions.push(
 							allowHeadersFunction.default(
 								params.allowHeaders === true
 									? "*"
-									: DCommon.pipe(
-										params.allowHeaders,
-										DArray.coalescing,
-										DString.join(","),
-									),
+									: params.allowHeaders,
 							),
 						);
 					}
+					headerFunctionRouteOptions.push((_request, response) => {
+						response.appendHeader("access-control-allow-headers", [responseJsonCodecsHeaderKey, bodyOptionsHeaderKey]);
+					});
 
 					if (params.maxAge) {
 						headerFunctionRouteOptions.push(
@@ -155,7 +150,7 @@ export function corsPlugin<
 					const routeOptions = createRoute({
 						paths: ["/*"],
 						method: "OPTIONS",
-						hooks: [hookRouteOptions],
+						hooks: [hookRouteOptions, hookOtherRoute],
 						metadata: [IgnoreRouteCorsMetadata()],
 						steps: [],
 						preflightSteps: [],

@@ -1,5 +1,5 @@
 import { createTestRequest } from "@test-utils/createTestRequest";
-import { ResponseHelper, PredictedResponse, type ExtractOtherwise, type HookRouteLifeCycle, defaultBodyController, createHub, defaultCheckerStepFunctionBuilder, defaultExtractOtherwise, defaultNotfoundHandler, defaultRouteFunctionBuilder, hubKind, Request, type HookHubLifeCycle, TextBodyController, controlBodyAsText, defaultMalformedUrlHandler, defaultEmptyReaderImplementation, defaultExtractShapeCodecs } from "@core";
+import { createJsonCodecs, defaultJsonCodecs, ResponseHelper, PredictedResponse, type ExtractOtherwise, type HookRouteLifeCycle, defaultBodyController, createHub, defaultCheckerStepFunctionBuilder, defaultExtractOtherwise, defaultNotfoundHandler, defaultRouteFunctionBuilder, hubKind, Request, type HookHubLifeCycle, TextBodyController, controlBodyAsText, defaultMalformedUrlHandler, defaultEmptyReaderImplementation, defaultExtractShapeCodecs } from "@core";
 import * as DDataStructure from "@duplojs/lang/dataStructure";
 import { testRoute } from "@test-utils/route";
 
@@ -21,6 +21,7 @@ describe("hub", () => {
 		bodyReaderImplementations: [defaultEmptyReaderImplementation],
 		routerFunctionBuilder: undefined,
 		defaultExtractShapeCodecs: defaultExtractShapeCodecs,
+		jsonCodecs: defaultJsonCodecs,
 	};
 
 	it("hub shape", () => {
@@ -29,6 +30,16 @@ describe("hub", () => {
 		});
 
 		expect({ ...hub }).toStrictEqual(baseHub);
+	});
+
+	it("sets an independent JSON codec collection and supports chaining", () => {
+		const codecs = createJsonCodecs({});
+		const hub = createHub({ environment: "DEV" });
+		const otherHub = createHub({ environment: "DEV" });
+
+		expect(hub.setJsonCodecs(codecs)).toBe(hub);
+		expect(hub.jsonCodecs).toBe(codecs);
+		expect(otherHub.jsonCodecs).toBe(defaultJsonCodecs);
 	});
 
 	it("hub register", () => {

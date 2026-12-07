@@ -1,4 +1,4 @@
-import { ServerSentEvents } from "@core";
+import { ServerSentEvents, defaultJsonCodecs } from "@core";
 
 describe("ServerSentEvents", () => {
 	afterEach(() => {
@@ -29,6 +29,7 @@ describe("ServerSentEvents", () => {
 			},
 			{
 				lastId: "test",
+				jsonStringify: JSON.stringify,
 			},
 		);
 
@@ -78,6 +79,32 @@ describe("ServerSentEvents", () => {
 		);
 	});
 
+	it("applies the selected codec serializer only to JSON events", async() => {
+		const jsonStringify = vi.fn(defaultJsonCodecs.jsonStringify);
+		const sendChunk = vi.fn();
+		const close = vi.fn();
+		const handler = ServerSentEvents.init(async({ send }) => {
+			await send("value", { amount: 42n });
+			await send("text", "line1\nline2");
+			await send("empty", undefined);
+			await send("primitive", false);
+		}, {
+			lastId: null,
+			jsonStringify,
+		});
+
+		await handler.start(sendChunk, close);
+
+		expect(jsonStringify).toHaveBeenCalledTimes(2);
+		expect(jsonStringify).toHaveBeenNthCalledWith(1, { amount: 42n });
+		expect(jsonStringify).toHaveBeenNthCalledWith(2, false);
+		expect(sendChunk).toHaveBeenNthCalledWith(1, `event: value\ncontent-type: application/json\ndata: ${defaultJsonCodecs.jsonStringify({ amount: 42n })}\n\n`);
+		expect(sendChunk).toHaveBeenNthCalledWith(2, "event: text\ndata: line1\ndata: line2\n\n");
+		expect(sendChunk).toHaveBeenNthCalledWith(3, "event: empty\n\n");
+		expect(sendChunk).toHaveBeenNthCalledWith(4, "event: primitive\ncontent-type: application/json\ndata: false\n\n");
+		expect(close).toHaveBeenCalledTimes(1);
+	});
+
 	it("stops serializing when the stream is closed", async() => {
 		const spySend = vi.fn();
 		const spyClose = vi.fn();
@@ -96,6 +123,7 @@ describe("ServerSentEvents", () => {
 			},
 			{
 				lastId: null,
+				jsonStringify: JSON.stringify,
 			},
 		);
 
@@ -127,6 +155,7 @@ describe("ServerSentEvents", () => {
 			},
 			{
 				lastId: null,
+				jsonStringify: JSON.stringify,
 			},
 		);
 

@@ -2,15 +2,18 @@ import type { Request } from "@core/request";
 import type { Response } from "@core/response";
 
 export const allowMethodsFunction = {
-	default(methods: string) {
+	default(methods: string | readonly string[]) {
 		return (request: Request, response: Response) => {
-			response.setHeader("access-control-allow-methods", methods);
+			response.appendHeader("access-control-allow-methods", methods);
 		};
 	},
 
-	isBool(allowMethods: Record<string, string>) {
+	isBool(allowMethods: Record<string, string | readonly string[]>) {
 		return (request: Request, response: Response) => {
-			response.setHeader("access-control-allow-methods", allowMethods[request.path]);
+			const methods = allowMethods[request.path];
+			if (methods !== undefined) {
+				response.appendHeader("access-control-allow-methods", methods);
+			}
 		};
 	},
 };

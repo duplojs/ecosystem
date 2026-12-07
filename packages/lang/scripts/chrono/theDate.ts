@@ -137,4 +137,6 @@ export class TheDate extends DKind.parentClass(
 	public static "new"(timestamp: number): TheDate {
 		return new TheDate(makeSafeTimestamp(timestamp));
 	}
+
+	public static override name = "TheDate";
 }

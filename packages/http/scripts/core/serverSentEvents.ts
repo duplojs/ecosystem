@@ -31,6 +31,7 @@ export namespace ServerSentEvents {
 
 	export interface InitParams {
 		readonly lastId: string | null;
+		readonly jsonStringify: DCommon.Forward<(value: unknown) => string>;
 	}
 
 	const regexServerSentEventSplitStringData = /\r\n|\r|\n/;
@@ -39,12 +40,12 @@ export namespace ServerSentEvents {
 		startSendingEvents: (
 			params: StartSendingParams,
 		) => DCommon.MaybePromise<void>,
-		initParams: InitParams,
+		{ lastId, jsonStringify }: InitParams,
 	) {
 		return Stream.init(
 			(streamParams) => startSendingEvents({
 				...streamParams,
-				lastId: initParams.lastId,
+				lastId,
 				send: (event, data, params) => {
 					if (streamParams.isClose()) {
 						return Promise.resolve();
@@ -58,7 +59,7 @@ export namespace ServerSentEvents {
 							content += `data: ${splitData[index]}\n`;
 						}
 					} else if (data !== undefined) {
-						content += `content-type: application/json\ndata: ${JSON.stringify(data)}\n`;
+						content += `content-type: application/json\ndata: ${jsonStringify(data)}\n`;
 					}
 
 					if (typeof params?.id === "string" && !nullIdRegexp.test(params.id)) {

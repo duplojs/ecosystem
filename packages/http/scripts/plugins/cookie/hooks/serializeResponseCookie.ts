@@ -11,9 +11,11 @@ export function serializeResponseCookieHook(params: SerializeResponseCookieHookP
 			if (currentResponse.cookie !== undefined && Object.keys(currentResponse.cookie).length !== 0) {
 				currentResponse.setHeader(
 					"set-cookie",
-					Object.entries(currentResponse.cookie).map(
-						([name, content]) => params.serializer(name, content.value, content.params),
-					),
+					Object
+						.entries(currentResponse.cookie)
+						.map(
+							([name, content]) => params.serializer(name, content.value, content.params),
+						),
 				);
 			}
 

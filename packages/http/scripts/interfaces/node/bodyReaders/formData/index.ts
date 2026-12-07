@@ -13,6 +13,7 @@ import { open } from "node:fs/promises";
 import * as DPath from "@duplojs/lang/path";
 import * as DString from "@duplojs/lang/string";
 import * as DDataStructure from "@duplojs/lang/dataStructure";
+import { bodyOptionsHeaderKey, advancedBodyOption } from "@core/bodyOptions";
 
 export * from "./error";
 export * from "./readRequestFormData";
@@ -159,7 +160,7 @@ export function createFormDataBodyReaderImplementation(serverParams: HttpServerP
 				return result;
 			}
 
-			if (request.headers["x-duplojs-body-options"]?.includes("advanced")) {
+			if (request.headers[bodyOptionsHeaderKey]?.includes(advancedBodyOption)) {
 				return DEither.success(
 					DCommon.TheFormData.fromEntries(result.entries(), params.maxIndexArray),
 				);

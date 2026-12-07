@@ -12,6 +12,8 @@ import { type PromiseRequestParams, type Hooks, type NotPredictedResponseHook, t
 import { isClientEventsResponse, makeClientEventsResponse } from "./serverSentEvents";
 import { findResponseFromCacheStore, saveResponseInCacheStore } from "./clientCache";
 import { isClientStreamResponse, makeClientStreamResponse } from "./stream";
+import { bodyOptionsHeaderKey, advancedBodyOption, streamBodyOption } from "@core/bodyOptions";
+import { responseJsonCodecsHeaderKey } from "@core/jsonCodec";
 
 type MaybeResponse<
 	GenericClientResponse extends AllClientResponse = AllClientResponse,
@@ -1245,30 +1247,29 @@ export class PromiseRequest<
 			: path;
 
 		const headers = { ...requestParams.headers };
+		const jsonCodecs = requestParams.jsonCodecs;
+		if (requestParams.requestJsonCodecs) {
+			headers[responseJsonCodecsHeaderKey] = "1";
+		}
 		let body = requestParams.body;
 
-		if (body) {
-			if (!headers["content-type"]) {
-				if (typeof body === "string") {
-					headers["content-type"] = "text/plain; charset=utf-8";
-					body = body.toString();
-				} else if (body instanceof DCommon.TheFormData) {
-					headers["x-duplojs-body-options"] = "advanced";
-				} else if (
-					(
-						body
-						&& typeof body === "object"
-						&& (body as object)?.constructor?.name === "Object"
-					)
-					|| (
-						body instanceof Array
-						&& body?.constructor?.name === "Array"
-					)
-					|| body === null
+		if (body !== undefined) {
+			if (body instanceof DCommon.TheFormData) {
+				headers[bodyOptionsHeaderKey] = advancedBodyOption;
+			} else if (typeof body === "string") {
+				headers["content-type"] ??= "text/plain; charset=utf-8";
+			} else if (
+				!headers["content-type"]
+				|| DString.includes(DString.to(headers["content-type"]), "json")
+			) {
+				if (
+					body === null
 					|| typeof body === "boolean"
 					|| typeof body === "number"
+					|| (typeof body === "object" && body.constructor?.name === "Object")
+					|| body instanceof Array
 				) {
-					headers["content-type"] = "application/json; charset=utf-8";
+					headers["content-type"] ??= "application/json; charset=utf-8";
 					body = JSON.stringify(body);
 				}
 			}
@@ -1316,7 +1317,7 @@ export class PromiseRequest<
 						);
 					}
 
-					if (response.headers.get("x-duplojs-body-options")?.includes("stream")) {
+					if (response.headers.get(bodyOptionsHeaderKey)?.includes(streamBodyOption)) {
 						return DEither.right(
 							"response",
 							makeClientStreamResponse(
@@ -1325,7 +1326,7 @@ export class PromiseRequest<
 						);
 					}
 
-					return getBody(response)
+					return getBody(response, jsonCodecs)
 						.then(
 							(body) => {
 								clientResponse.body = body;

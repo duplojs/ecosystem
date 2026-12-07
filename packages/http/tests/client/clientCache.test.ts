@@ -1,3 +1,4 @@
+import { defaultJsonCodecs } from "@core";
 import { autoCreateCacheKey, findResponseFromCacheStore, type Hooks, saveResponseInCacheStore, type PromiseRequestParams } from "@client";
 import { type ClientResponse } from "@client/types/clientResponse";
 
@@ -30,6 +31,8 @@ describe("clientCache", () => {
 		overrides: Partial<PromiseRequestParams> = {},
 	): PromiseRequestParams => ({
 		baseUrl: "http://test.local",
+		jsonCodecs: defaultJsonCodecs,
+		requestJsonCodecs: true,
 		method: "GET",
 		path: "/resource/{id}",
 		params: { id: "42" },

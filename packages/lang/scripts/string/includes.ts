@@ -1,4 +1,6 @@
+import type * as DCommon from "@scripts/common";
 import { type ApplyFormat } from "./constraints";
+import { type IsLiteral } from "./types";
 
 type IncludesOutput<
 	GenericString extends string,
@@ -13,7 +15,14 @@ export function includes<
 	GenericString extends string,
 	GenericSearchString extends string,
 >(
-	searchString: GenericSearchString,
+	searchString: (
+		& GenericSearchString
+		& (
+			IsLiteral<GenericString> extends true
+				? unknown
+				: never
+		)
+	),
 ): (
 	string: GenericString,
 ) => string is IncludesOutput<
@@ -23,14 +32,36 @@ export function includes<
 
 export function includes<
 	GenericString extends string,
+>(
+	searchString: string,
+): (
+	string: GenericString,
+) => boolean;
+
+export function includes<
+	GenericString extends string,
 	GenericSearchString extends string,
 >(
 	string: GenericString,
-	searchString: GenericSearchString,
+	searchString: (
+		& GenericSearchString
+		& (
+			IsLiteral<GenericString> extends true
+				? unknown
+				: never
+		)
+	),
 ): string is IncludesOutput<
 	GenericString,
 	GenericSearchString
 >;
+
+export function includes<
+	GenericString extends string,
+>(
+	searchString: string,
+	string: GenericString,
+): boolean;
 
 export function includes(
 	...args:

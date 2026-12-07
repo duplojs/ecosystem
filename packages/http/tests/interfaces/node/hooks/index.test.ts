@@ -1,5 +1,5 @@
 import { fsSpy } from "@test-utils/fs";
-import { type HttpServerParams, Response, ServerSentEventsPredictedResponse, StreamPredictedResponse, StreamTextPredictedResponse, exitHookFunction, nextHookFunction } from "@core";
+import { createHub, defaultJsonCodecs, type HttpServerParams, Response, ServerSentEventsPredictedResponse, StreamPredictedResponse, StreamTextPredictedResponse, exitHookFunction, nextHookFunction } from "@core";
 import { createFakeRequest } from "@test-utils/request";
 import { initNodeHook } from "@interface-node";
 import * as DSFile from "@duplojs/server/file";
@@ -57,12 +57,115 @@ describe("makeNodeHook", () => {
 	});
 
 	describe("sendResponse", () => {
+		it.each([
+			{
+				options: "json-codecs",
+				requestHeaders: {},
+				body: { value: 42n },
+				expected: defaultJsonCodecs.jsonStringify({ value: 42n }),
+			},
+			{
+				options: ["other", " json-codecs, custom "],
+				requestHeaders: {},
+				body: 42n,
+				expected: defaultJsonCodecs.jsonStringify(42n),
+			},
+			{
+				options: undefined,
+				requestHeaders: { "x-duplojs-response-json-codecs": "1" },
+				body: { date: new Date("2025-01-01T00:00:00.000Z") },
+				expected: "{\"date\":\"2025-01-01T00:00:00.000Z\"}",
+			},
+			{
+				options: "json-codecs",
+				requestHeaders: {},
+				body: "{\"already\":\"serialized\"}",
+				expected: "{\"already\":\"serialized\"}",
+			},
+			{
+				options: undefined,
+				requestHeaders: {},
+				body: false,
+				expected: "false",
+			},
+			{
+				options: undefined,
+				requestHeaders: {},
+				body: null,
+				expected: "null",
+			},
+		])("serializes $body according to response options $options", async({ options, requestHeaders, body, expected }) => {
+			const request = createFakeRequest({ headers: requestHeaders });
+			const currentResponse = new Response("200", "test", body).setHeader("x-duplojs-body-options", options);
+
+			await hooks.sendResponse({
+				request,
+				currentResponse,
+				exit: exitHookFunction,
+			} as never);
+
+			expect(request.raw.response._getData()).toBe(expected);
+			expect(request.raw.response._isEndCalled()).toBe(true);
+		});
+
+		it("propagates standard JSON bigint errors without a selected codec representation", async() => {
+			const request = createFakeRequest({ headers: { "x-duplojs-response-json-codecs": "1" } });
+			const currentResponse = new Response("200", "test", { value: 42n });
+
+			await expect(hooks.sendResponse({
+				request,
+				currentResponse,
+				exit: exitHookFunction,
+			} as never)).rejects.toBeInstanceOf(TypeError);
+			expect(request.raw.response._isEndCalled()).toBe(false);
+		});
+
+		it("uses the hub serializer for selected JSON and SSE representations", async() => {
+			const jsonStringify = vi.fn(() => "\"custom\"");
+			const hub = createHub({ environment: "DEV" }).setJsonCodecs({
+				...defaultJsonCodecs,
+				jsonStringify,
+			});
+			const nodeHooks = initNodeHook(hub, baseServerParams);
+			const request = createFakeRequest();
+			const response = new Response("200", "test", { value: 1 }).setHeader("x-duplojs-body-options", "json-codecs");
+
+			await nodeHooks.sendResponse({
+				request,
+				currentResponse: response,
+				exit: exitHookFunction,
+			} as never);
+
+			expect(request.raw.response._getData()).toBe("\"custom\"");
+			const sseRequest = createFakeRequest();
+			const write = sseRequest.raw.response.write;
+			vi.spyOn(sseRequest.raw.response, "write").mockImplementation((chunk: any) => {
+				write(chunk);
+				return true;
+			});
+			const sseResponse = new ServerSentEventsPredictedResponse("200", "test", async({ send }) => {
+				await send("json", { value: 2 });
+				await send("text", "plain");
+			}).setHeader("x-duplojs-body-options", "json-codecs");
+
+			await nodeHooks.sendResponse({
+				request: sseRequest,
+				currentResponse: sseResponse,
+				exit: exitHookFunction,
+			} as never);
+			await vi.waitFor(() => expect(sseRequest.raw.response._isEndCalled()).toBe(true));
+
+			expect(jsonStringify).toHaveBeenCalledTimes(2);
+			expect(jsonStringify).toHaveBeenNthCalledWith(1, { value: 1 });
+			expect(jsonStringify).toHaveBeenNthCalledWith(2, { value: 2 });
+			expect(sseRequest.raw.response._getData()).toBe("event: json\ncontent-type: application/json\ndata: \"custom\"\n\nevent: text\ndata: plain\n\n");
+		});
 		it("writes object body", async() => {
 			const request = createFakeRequest();
 
 			await hooks.sendResponse!({
 				request,
-				currentResponse: { body: { ok: true } },
+				currentResponse: new Response("200", "test", { ok: true }),
 				exit: exitHookFunction,
 			} as any);
 
@@ -75,7 +178,7 @@ describe("makeNodeHook", () => {
 
 			await hooks.sendResponse!({
 				request,
-				currentResponse: { body: "text" },
+				currentResponse: new Response("200", "test", "text"),
 				exit: exitHookFunction,
 			} as any);
 
@@ -88,7 +191,7 @@ describe("makeNodeHook", () => {
 
 			await hooks.sendResponse!({
 				request,
-				currentResponse: { body: 42 },
+				currentResponse: new Response("200", "test", 42),
 				exit: exitHookFunction,
 			} as any);
 
@@ -101,7 +204,7 @@ describe("makeNodeHook", () => {
 
 			await hooks.sendResponse!({
 				request,
-				currentResponse: { body: new Error("boom") },
+				currentResponse: new Response("200", "test", new Error("boom")),
 				exit: exitHookFunction,
 			} as any);
 
@@ -114,7 +217,7 @@ describe("makeNodeHook", () => {
 
 			await hooks.sendResponse!({
 				request,
-				currentResponse: { body: (() => {}) },
+				currentResponse: new Response("200", "test", () => {}),
 				exit: exitHookFunction,
 			} as any);
 
@@ -143,7 +246,7 @@ describe("makeNodeHook", () => {
 
 			await hooks.sendResponse({
 				request,
-				currentResponse: { body: DSFile.createFileInterface(DPath.declareSegment("test.txt")) },
+				currentResponse: new Response("200", "test", DSFile.createFileInterface(DPath.declareSegment("test.txt"))),
 				exit: exitHookFunction,
 			} as any);
 
@@ -163,7 +266,7 @@ describe("makeNodeHook", () => {
 
 			await hooks.sendResponse({
 				request,
-				currentResponse: { body },
+				currentResponse: new Response("200", "test", body),
 				exit: exitHookFunction,
 			} as any);
 

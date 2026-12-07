@@ -1,6 +1,6 @@
 import * as DSPath from "@duplojs/server/path";
 import { type Hub } from "@core/hub";
-import { ServerSentEventsPredictedResponse, StreamPredictedResponse, StreamTextPredictedResponse } from "@core/response";
+import { PredictedResponse, ServerSentEventsPredictedResponse, StreamPredictedResponse, StreamTextPredictedResponse } from "@core/response";
 import { createHookRouteLifeCycle } from "@core/route";
 import { ServerSentEvents } from "@core/serverSentEvents";
 import { Stream } from "@core/stream";
@@ -8,6 +8,7 @@ import { type HttpServerParams } from "@core/types";
 import * as DSFile from "@duplojs/server/file";
 import * as DArray from "@duplojs/lang/array";
 import { createReadStream } from "node:fs";
+import { bodyOptionsHeaderKey, jsonCodecsBodyOption } from "@core/bodyOptions";
 
 export function initNodeHook(
 	hub: Hub,
@@ -26,11 +27,16 @@ export function initNodeHook(
 		},
 		async sendResponse({ request, currentResponse, exit }) {
 			const { response: rawResponse, request: rawRequest } = request.raw;
+			const useJsonCodecs = currentResponse.headerInclude(bodyOptionsHeaderKey, jsonCodecsBodyOption);
+			const jsonStringify = useJsonCodecs
+				? hub.jsonCodecs.jsonStringify
+				: JSON.stringify;
 
 			if (currentResponse instanceof ServerSentEventsPredictedResponse) {
 				const handler = ServerSentEvents.init(
 					currentResponse.startSendingEvents,
 					{
+						jsonStringify,
 						lastId: typeof request.headers["last-event-id"] === "string"
 							? request.headers["last-event-id"]
 							: null,
@@ -101,9 +107,10 @@ export function initNodeHook(
 				typeof body === "object"
 				|| typeof body === "number"
 				|| typeof body === "boolean"
+				|| (typeof body === "bigint" && useJsonCodecs)
 			) {
 				rawResponse.write(
-					JSON.stringify(body),
+					jsonStringify(body),
 				);
 			} else if (typeof body === "string") {
 				rawResponse.write(body);

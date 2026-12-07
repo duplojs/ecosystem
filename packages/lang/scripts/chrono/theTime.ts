@@ -33,4 +33,6 @@ export class TheTime extends DKind.parentClass(
 	public static "new"(time: number): TheTime {
 		return new TheTime(makeSafeTimeValue(time));
 	}
+
+	public static override name = "TheTime";
 }

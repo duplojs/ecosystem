@@ -1,3 +1,4 @@
+import { defaultJsonCodecs, jsonSerializationKey } from "@core";
 import { type ClientCacheStore, type Hooks, type PromiseRequestParams } from "@client";
 import { PromiseRequest } from "@client/promiseRequest";
 import { type AllClientResponse, type ClientResponse } from "@client/types/clientResponse";
@@ -33,6 +34,8 @@ describe("PromiseRequest", () => {
 
 	const createParams = (overrides: Partial<PromiseRequestParams> = {}): PromiseRequestParams => ({
 		baseUrl: "http://test.local",
+		jsonCodecs: defaultJsonCodecs,
+		requestJsonCodecs: true,
 		method: "GET",
 		path: "/resource",
 		headers: {},
@@ -66,6 +69,162 @@ describe("PromiseRequest", () => {
 	afterEach(() => {
 		vi.restoreAllMocks();
 		vi.unstubAllGlobals();
+	});
+
+	it.each([
+		{
+			requestJsonCodecs: true,
+			options: "json-codecs",
+			expectedBody: { value: 42n },
+			expectedHeader: "1",
+		},
+		{
+			requestJsonCodecs: true,
+			options: "",
+			expectedBody: { value: {
+				[jsonSerializationKey]: true,
+				type: "BigInt",
+				content: "42",
+			} },
+			expectedHeader: "1",
+		},
+		{
+			requestJsonCodecs: false,
+			options: "json-codecs",
+			expectedBody: { value: 42n },
+			expectedHeader: undefined,
+		},
+		{
+			requestJsonCodecs: false,
+			options: "",
+			expectedBody: { value: {
+				[jsonSerializationKey]: true,
+				type: "BigInt",
+				content: "42",
+			} },
+			expectedHeader: undefined,
+		},
+	])("announces $requestJsonCodecs and parses the selected response $options", async({ requestJsonCodecs, options, expectedBody, expectedHeader }) => {
+		const wire = defaultJsonCodecs.jsonStringify({ value: 42n });
+		const fetchMock = vi.fn().mockResolvedValue(new Response(wire, {
+			headers: {
+				"content-type": "application/json",
+				"x-duplojs-body-options": options,
+				predicted: "1",
+			},
+		}));
+		vi.stubGlobal("fetch", fetchMock);
+		const params = createParams({ requestJsonCodecs });
+
+		const response = DEither.unwrapByInformationOrThrow(await PromiseRequest.fetch(params), "response");
+
+		expect(response.body).toStrictEqual(expectedBody);
+		expect(fetchMock.mock.calls[0]?.[1].headers["x-duplojs-response-json-codecs"]).toBe(expectedHeader);
+		expect(params.headers).toStrictEqual({});
+	});
+
+	it.each([
+		{
+			body: null,
+			headers: {},
+			expectedBody: "null",
+			expectedContentType: "application/json; charset=utf-8",
+		},
+		{
+			body: false,
+			headers: {},
+			expectedBody: "false",
+			expectedContentType: "application/json; charset=utf-8",
+		},
+		{
+			body: 0,
+			headers: {},
+			expectedBody: "0",
+			expectedContentType: "application/json; charset=utf-8",
+		},
+		{
+			body: "",
+			headers: {},
+			expectedBody: "",
+			expectedContentType: "text/plain; charset=utf-8",
+		},
+		{
+			body: { value: 1 },
+			headers: { "content-type": "application/custom+json" },
+			expectedBody: "{\"value\":1}",
+			expectedContentType: "application/custom+json",
+		},
+		{
+			body: "{\"value\":1}",
+			headers: { "content-type": "application/json" },
+			expectedBody: "{\"value\":1}",
+			expectedContentType: "application/json",
+		},
+		{
+			body: { value: 1 },
+			headers: { "content-type": "text/plain" },
+			expectedBody: { value: 1 },
+			expectedContentType: "text/plain",
+		},
+		{
+			body: undefined,
+			headers: {},
+			expectedBody: undefined,
+			expectedContentType: undefined,
+		},
+	])("uses standard request serialization for $body and $headers", async({ body, headers, expectedBody, expectedContentType }) => {
+		const fetchMock = vi.fn().mockResolvedValue(new Response(null, { status: 204 }));
+		vi.stubGlobal("fetch", fetchMock);
+
+		await PromiseRequest.fetch(createParams({
+			body,
+			headers,
+		}));
+
+		expect(fetchMock).toHaveBeenCalledWith(expect.any(String), expect.objectContaining({ body: expectedBody }));
+		expect(fetchMock.mock.calls[0]?.[1].headers["content-type"]).toBe(expectedContentType);
+		expect(fetchMock.mock.calls[0]?.[1].headers["x-duplojs-body-options"]).toBeUndefined();
+	});
+
+	it("keeps request dates in standard JSON without calling response encoders", async() => {
+		const jsonStringify = vi.fn(defaultJsonCodecs.jsonStringify);
+		const fetchMock = vi.fn().mockResolvedValue(new Response(null, { status: 204 }));
+		vi.stubGlobal("fetch", fetchMock);
+		const body = { date: new Date("2025-01-01T00:00:00.000Z") };
+
+		await PromiseRequest.fetch(createParams({
+			body,
+			jsonCodecs: {
+				...defaultJsonCodecs,
+				jsonStringify,
+			},
+		}));
+
+		expect(fetchMock).toHaveBeenCalledWith(expect.any(String), expect.objectContaining({ body: "{\"date\":\"2025-01-01T00:00:00.000Z\"}" }));
+		expect(jsonStringify).not.toHaveBeenCalled();
+	});
+
+	it("rejects bigint request objects instead of converting them to strings", () => {
+		const fetchMock = vi.fn();
+		vi.stubGlobal("fetch", fetchMock);
+
+		expect(() => PromiseRequest.fetch(createParams({ body: { value: 42n } }))).toThrow(TypeError);
+		expect(fetchMock).not.toHaveBeenCalled();
+	});
+
+	it("returns a request error when codec decoding fails", async() => {
+		vi.stubGlobal("fetch", vi.fn().mockResolvedValue(new Response("broken", {
+			headers: {
+				"content-type": "application/json",
+				"x-duplojs-body-options": "json-codecs",
+			},
+		})));
+		const params = createParams();
+
+		const error = DEither.unwrapByInformationOrThrow(await PromiseRequest.fetch(params), "request-error");
+
+		expect(error.error).toBeInstanceOf(SyntaxError);
+		expect(error.requestParams).toBe(params);
 	});
 
 	it("static fetch returns stream response without consuming body or caching it", async() => {
@@ -235,6 +394,7 @@ describe("PromiseRequest", () => {
 				method: "GET",
 				headers: {
 					"x-duplojs-body-options": "advanced",
+					"x-duplojs-response-json-codecs": "1",
 				},
 			}),
 		);

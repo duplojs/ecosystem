@@ -19,6 +19,7 @@ import { defaultEmptyReaderImplementation } from "./defaultEmptyReaderImplementa
 import { type createRouterFunctionBuilder } from "@core/functionsBuilders/router";
 import * as DKind from "@duplojs/lang/kind";
 import { defaultExtractShapeCodecs } from "./defaultExtractShapeCodecs";
+import { type JsonCodecs, defaultJsonCodecs } from "@core/jsonCodec";
 
 export * from "./hooks";
 export * from "./defaultNotfoundHandler";
@@ -79,6 +80,8 @@ export class Hub<
 	public malformedUrlHandler: HandlerStep = defaultMalformedUrlHandler;
 
 	public defaultExtractShapeCodecs = defaultExtractShapeCodecs;
+
+	public jsonCodecs: JsonCodecs = defaultJsonCodecs;
 
 	private constructor(
 		public config: GenericConfig,
@@ -253,6 +256,14 @@ export class Hub<
 			this.defaultExtractShapeCodecs,
 			defaultCodecs,
 		);
+
+		return this;
+	}
+
+	public setJsonCodecs<
+		GenericJsonCodecs extends JsonCodecs,
+	>(jsonCodecs: GenericJsonCodecs) {
+		this.jsonCodecs = jsonCodecs;
 
 		return this;
 	}
