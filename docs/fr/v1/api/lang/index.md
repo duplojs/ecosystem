@@ -40,6 +40,10 @@ Lire, vérifier et transformer les propriétés des objets.
 
 Exploiter la structure connue des tuples et transformer leurs éléments.
 
+### [DataStructure](/fr/v1/api/lang/dataStructure/)
+
+Décrire, valider et convertir des données à partir de contrats typés.
+
 ### [Either](/fr/v1/api/lang/either/)
 
 Représenter les résultats d’une opération et traiter explicitement leurs différentes issues.

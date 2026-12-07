@@ -957,6 +957,292 @@ export const frV1ThemeConfig = {
 				],
 			},
 			{
+				text: "DataStructure",
+				collapsed: true,
+				items: [
+					{
+						text: "Vue d’ensemble",
+						link: `${apiRoot}lang/dataStructure/`,
+					},
+					{
+						text: "string",
+						link: `${apiRoot}lang/dataStructure/string`,
+					},
+					{
+						text: "number",
+						link: `${apiRoot}lang/dataStructure/number`,
+					},
+					{
+						text: "bigint",
+						link: `${apiRoot}lang/dataStructure/bigint`,
+					},
+					{
+						text: "boolean",
+						link: `${apiRoot}lang/dataStructure/boolean`,
+					},
+					{
+						text: "date",
+						link: `${apiRoot}lang/dataStructure/date`,
+					},
+					{
+						text: "time",
+						link: `${apiRoot}lang/dataStructure/time`,
+					},
+					{
+						text: "null",
+						link: `${apiRoot}lang/dataStructure/null`,
+					},
+					{
+						text: "undefined",
+						link: `${apiRoot}lang/dataStructure/undefined`,
+					},
+					{
+						text: "literal",
+						link: `${apiRoot}lang/dataStructure/literal`,
+					},
+					{
+						text: "object",
+						link: `${apiRoot}lang/dataStructure/object`,
+					},
+					{
+						text: "array",
+						link: `${apiRoot}lang/dataStructure/array`,
+					},
+					{
+						text: "record",
+						link: `${apiRoot}lang/dataStructure/record`,
+					},
+					{
+						text: "union",
+						link: `${apiRoot}lang/dataStructure/union`,
+					},
+					{
+						text: "optional",
+						link: `${apiRoot}lang/dataStructure/optional`,
+					},
+					{
+						text: "nullable",
+						link: `${apiRoot}lang/dataStructure/nullable`,
+					},
+					{
+						text: "lazy",
+						link: `${apiRoot}lang/dataStructure/lazy`,
+					},
+					{
+						text: "unwrapLazy",
+						link: `${apiRoot}lang/dataStructure/unwrapLazy`,
+					},
+					{
+						text: "extend",
+						link: `${apiRoot}lang/dataStructure/extend`,
+					},
+					{
+						text: "partial",
+						link: `${apiRoot}lang/dataStructure/partial`,
+					},
+					{
+						text: "required",
+						link: `${apiRoot}lang/dataStructure/required`,
+					},
+					{
+						text: "greaterThan",
+						link: `${apiRoot}lang/dataStructure/greaterThan`,
+					},
+					{
+						text: "greaterThanOrEqual",
+						link: `${apiRoot}lang/dataStructure/greaterThanOrEqual`,
+					},
+					{
+						text: "lessThan",
+						link: `${apiRoot}lang/dataStructure/lessThan`,
+					},
+					{
+						text: "lessThanOrEqual",
+						link: `${apiRoot}lang/dataStructure/lessThanOrEqual`,
+					},
+					{
+						text: "betweenThan",
+						link: `${apiRoot}lang/dataStructure/betweenThan`,
+					},
+					{
+						text: "betweenThanOrEqual",
+						link: `${apiRoot}lang/dataStructure/betweenThanOrEqual`,
+					},
+					{
+						text: "positive",
+						link: `${apiRoot}lang/dataStructure/positive`,
+					},
+					{
+						text: "strictPositive",
+						link: `${apiRoot}lang/dataStructure/strictPositive`,
+					},
+					{
+						text: "negative",
+						link: `${apiRoot}lang/dataStructure/negative`,
+					},
+					{
+						text: "strictNegative",
+						link: `${apiRoot}lang/dataStructure/strictNegative`,
+					},
+					{
+						text: "notZero",
+						link: `${apiRoot}lang/dataStructure/notZero`,
+					},
+					{
+						text: "integer",
+						link: `${apiRoot}lang/dataStructure/integer`,
+					},
+					{
+						text: "safe",
+						link: `${apiRoot}lang/dataStructure/safe`,
+					},
+					{
+						text: "even",
+						link: `${apiRoot}lang/dataStructure/even`,
+					},
+					{
+						text: "odd",
+						link: `${apiRoot}lang/dataStructure/odd`,
+					},
+					{
+						text: "multipleOf",
+						link: `${apiRoot}lang/dataStructure/multipleOf`,
+					},
+					{
+						text: "notEmpty",
+						link: `${apiRoot}lang/dataStructure/notEmpty`,
+					},
+					{
+						text: "minCharacters",
+						link: `${apiRoot}lang/dataStructure/minCharacters`,
+					},
+					{
+						text: "maxCharacters",
+						link: `${apiRoot}lang/dataStructure/maxCharacters`,
+					},
+					{
+						text: "stringLengthEqual",
+						link: `${apiRoot}lang/dataStructure/stringLengthEqual`,
+					},
+					{
+						text: "allowedCharacters",
+						link: `${apiRoot}lang/dataStructure/allowedCharacters`,
+					},
+					{
+						text: "trimmed",
+						link: `${apiRoot}lang/dataStructure/trimmed`,
+					},
+					{
+						text: "startsWith",
+						link: `${apiRoot}lang/dataStructure/startsWith`,
+					},
+					{
+						text: "endsWith",
+						link: `${apiRoot}lang/dataStructure/endsWith`,
+					},
+					{
+						text: "include",
+						link: `${apiRoot}lang/dataStructure/include`,
+					},
+					{
+						text: "regex",
+						link: `${apiRoot}lang/dataStructure/regex`,
+					},
+					{
+						text: "numberInString",
+						link: `${apiRoot}lang/dataStructure/numberInString`,
+					},
+					{
+						text: "email",
+						link: `${apiRoot}lang/dataStructure/email`,
+					},
+					{
+						text: "url",
+						link: `${apiRoot}lang/dataStructure/url`,
+					},
+					{
+						text: "uuid",
+						link: `${apiRoot}lang/dataStructure/uuid`,
+					},
+					{
+						text: "path",
+						link: `${apiRoot}lang/dataStructure/path`,
+					},
+					{
+						text: "absolutePath",
+						link: `${apiRoot}lang/dataStructure/absolutePath`,
+					},
+					{
+						text: "segmentPath",
+						link: `${apiRoot}lang/dataStructure/segmentPath`,
+					},
+					{
+						text: "minElements",
+						link: `${apiRoot}lang/dataStructure/minElements`,
+					},
+					{
+						text: "maxElements",
+						link: `${apiRoot}lang/dataStructure/maxElements`,
+					},
+					{
+						text: "arrayLengthEqual",
+						link: `${apiRoot}lang/dataStructure/arrayLengthEqual`,
+					},
+					{
+						text: "refine",
+						link: `${apiRoot}lang/dataStructure/refine`,
+					},
+					{
+						text: "createCodec",
+						link: `${apiRoot}lang/dataStructure/createCodec`,
+					},
+					{
+						text: "createCodecs",
+						link: `${apiRoot}lang/dataStructure/createCodecs`,
+					},
+					{
+						text: "isOptional",
+						link: `${apiRoot}lang/dataStructure/isOptional`,
+					},
+					{
+						text: "isNullable",
+						link: `${apiRoot}lang/dataStructure/isNullable`,
+					},
+					{
+						text: "isUndefinedStructure",
+						link: `${apiRoot}lang/dataStructure/isUndefinedStructure`,
+					},
+					{
+						text: "isNullStructure",
+						link: `${apiRoot}lang/dataStructure/isNullStructure`,
+					},
+					{
+						text: "fundamentalTypeIdentifier",
+						link: `${apiRoot}lang/dataStructure/fundamentalTypeIdentifier`,
+					},
+					{
+						text: "typeIdentifier",
+						link: `${apiRoot}lang/dataStructure/typeIdentifier`,
+					},
+					{
+						text: "structureIdentifier",
+						link: `${apiRoot}lang/dataStructure/structureIdentifier`,
+					},
+					{
+						text: "constraintIdentifier",
+						link: `${apiRoot}lang/dataStructure/constraintIdentifier`,
+					},
+					{
+						text: "typeStructureIdentifier",
+						link: `${apiRoot}lang/dataStructure/typeStructureIdentifier`,
+					},
+					{
+						text: "createErrorInterpreter",
+						link: `${apiRoot}lang/dataStructure/createErrorInterpreter`,
+					},
+				],
+			},
+			{
 				text: "Either",
 				collapsed: true,
 				items: [
