@@ -1,5 +1,5 @@
 ---
-title: "Lang — référence API DuploJS"
+title: "Lang - Référence API"
 description: "Référence des primitives fonctionnelles de @duplojs/lang pour composer des transformations et manipuler les données."
 outline: 3
 lastUpdated: false
@@ -27,6 +27,10 @@ Lire, sélectionner et transformer les éléments d’un tableau.
 ### [String](/fr/v1/api/lang/string/)
 
 Manipuler, rechercher et vérifier des chaînes de caractères.
+
+### [Chrono](/fr/v1/api/lang/chrono/)
+
+Représenter et manipuler des dates et des durées.
 
 ### [Number](/fr/v1/api/lang/number/)
 

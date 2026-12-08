@@ -491,6 +491,328 @@ export const frV1ThemeConfig = {
 				],
 			},
 			{
+				text: "Chrono",
+				collapsed: true,
+				items: [
+					{
+						text: "Vue d’ensemble",
+						link: `${apiRoot}lang/chrono/`,
+					},
+					{
+						text: "createDate",
+						link: `${apiRoot}lang/chrono/createDate`,
+					},
+					{
+						text: "createDateOrThrow",
+						link: `${apiRoot}lang/chrono/createDateOrThrow`,
+					},
+					{
+						text: "createTime",
+						link: `${apiRoot}lang/chrono/createTime`,
+					},
+					{
+						text: "createTimeOrThrow",
+						link: `${apiRoot}lang/chrono/createTimeOrThrow`,
+					},
+					{
+						text: "now",
+						link: `${apiRoot}lang/chrono/now`,
+					},
+					{
+						text: "today",
+						link: `${apiRoot}lang/chrono/today`,
+					},
+					{
+						text: "tomorrow",
+						link: `${apiRoot}lang/chrono/tomorrow`,
+					},
+					{
+						text: "yesterday",
+						link: `${apiRoot}lang/chrono/yesterday`,
+					},
+					{
+						text: "isDate",
+						link: `${apiRoot}lang/chrono/isDate`,
+					},
+					{
+						text: "isTime",
+						link: `${apiRoot}lang/chrono/isTime`,
+					},
+					{
+						text: "serialize",
+						link: `${apiRoot}lang/chrono/serialize`,
+					},
+					{
+						text: "isSerializedTheDate",
+						link: `${apiRoot}lang/chrono/isSerializedTheDate`,
+					},
+					{
+						text: "isSerializedTheTime",
+						link: `${apiRoot}lang/chrono/isSerializedTheTime`,
+					},
+					{
+						text: "toTimestamp",
+						link: `${apiRoot}lang/chrono/toTimestamp`,
+					},
+					{
+						text: "toTimeValue",
+						link: `${apiRoot}lang/chrono/toTimeValue`,
+					},
+					{
+						text: "toNative",
+						link: `${apiRoot}lang/chrono/toNative`,
+					},
+					{
+						text: "toDateISOString",
+						link: `${apiRoot}lang/chrono/toDateISOString`,
+					},
+					{
+						text: "computeTime",
+						link: `${apiRoot}lang/chrono/computeTime`,
+					},
+					{
+						text: "formatDate",
+						link: `${apiRoot}lang/chrono/formatDate`,
+					},
+					{
+						text: "formatTime",
+						link: `${apiRoot}lang/chrono/formatTime`,
+					},
+					{
+						text: "getTimezoneOffset",
+						link: `${apiRoot}lang/chrono/getTimezoneOffset`,
+					},
+					{
+						text: "applyTimezone",
+						link: `${apiRoot}lang/chrono/applyTimezone`,
+					},
+					{
+						text: "getYear",
+						link: `${apiRoot}lang/chrono/getYear`,
+					},
+					{
+						text: "getMonth",
+						link: `${apiRoot}lang/chrono/getMonth`,
+					},
+					{
+						text: "getDayOfMonth",
+						link: `${apiRoot}lang/chrono/getDayOfMonth`,
+					},
+					{
+						text: "getDayOfWeek",
+						link: `${apiRoot}lang/chrono/getDayOfWeek`,
+					},
+					{
+						text: "getDayOfYear",
+						link: `${apiRoot}lang/chrono/getDayOfYear`,
+					},
+					{
+						text: "getWeekOfYear",
+						link: `${apiRoot}lang/chrono/getWeekOfYear`,
+					},
+					{
+						text: "getHour",
+						link: `${apiRoot}lang/chrono/getHour`,
+					},
+					{
+						text: "getMinute",
+						link: `${apiRoot}lang/chrono/getMinute`,
+					},
+					{
+						text: "getSecond",
+						link: `${apiRoot}lang/chrono/getSecond`,
+					},
+					{
+						text: "getMilliseconds",
+						link: `${apiRoot}lang/chrono/getMilliseconds`,
+					},
+					{
+						text: "getFirstDayOfWeek",
+						link: `${apiRoot}lang/chrono/getFirstDayOfWeek`,
+					},
+					{
+						text: "getLastDayOfWeek",
+						link: `${apiRoot}lang/chrono/getLastDayOfWeek`,
+					},
+					{
+						text: "getFirstDayOfMonth",
+						link: `${apiRoot}lang/chrono/getFirstDayOfMonth`,
+					},
+					{
+						text: "getLastDayOfMonth",
+						link: `${apiRoot}lang/chrono/getLastDayOfMonth`,
+					},
+					{
+						text: "round",
+						link: `${apiRoot}lang/chrono/round`,
+					},
+					{
+						text: "addTime",
+						link: `${apiRoot}lang/chrono/addTime`,
+					},
+					{
+						text: "subtractTime",
+						link: `${apiRoot}lang/chrono/subtractTime`,
+					},
+					{
+						text: "getDifference",
+						link: `${apiRoot}lang/chrono/getDifference`,
+					},
+					{
+						text: "addYears",
+						link: `${apiRoot}lang/chrono/addYears`,
+					},
+					{
+						text: "subtractYears",
+						link: `${apiRoot}lang/chrono/subtractYears`,
+					},
+					{
+						text: "addMonths",
+						link: `${apiRoot}lang/chrono/addMonths`,
+					},
+					{
+						text: "subtractMonths",
+						link: `${apiRoot}lang/chrono/subtractMonths`,
+					},
+					{
+						text: "addWeeks",
+						link: `${apiRoot}lang/chrono/addWeeks`,
+					},
+					{
+						text: "subtractWeeks",
+						link: `${apiRoot}lang/chrono/subtractWeeks`,
+					},
+					{
+						text: "addDays",
+						link: `${apiRoot}lang/chrono/addDays`,
+					},
+					{
+						text: "subtractDays",
+						link: `${apiRoot}lang/chrono/subtractDays`,
+					},
+					{
+						text: "addHours",
+						link: `${apiRoot}lang/chrono/addHours`,
+					},
+					{
+						text: "subtractHours",
+						link: `${apiRoot}lang/chrono/subtractHours`,
+					},
+					{
+						text: "addMinutes",
+						link: `${apiRoot}lang/chrono/addMinutes`,
+					},
+					{
+						text: "subtractMinutes",
+						link: `${apiRoot}lang/chrono/subtractMinutes`,
+					},
+					{
+						text: "addSeconds",
+						link: `${apiRoot}lang/chrono/addSeconds`,
+					},
+					{
+						text: "subtractSeconds",
+						link: `${apiRoot}lang/chrono/subtractSeconds`,
+					},
+					{
+						text: "addMilliseconds",
+						link: `${apiRoot}lang/chrono/addMilliseconds`,
+					},
+					{
+						text: "subtractMilliseconds",
+						link: `${apiRoot}lang/chrono/subtractMilliseconds`,
+					},
+					{
+						text: "equalDate",
+						link: `${apiRoot}lang/chrono/equalDate`,
+					},
+					{
+						text: "greaterThanDate",
+						link: `${apiRoot}lang/chrono/greaterThanDate`,
+					},
+					{
+						text: "greaterThanOrEqualDate",
+						link: `${apiRoot}lang/chrono/greaterThanOrEqualDate`,
+					},
+					{
+						text: "lessThanDate",
+						link: `${apiRoot}lang/chrono/lessThanDate`,
+					},
+					{
+						text: "lessThanOrEqualDate",
+						link: `${apiRoot}lang/chrono/lessThanOrEqualDate`,
+					},
+					{
+						text: "betweenThanDate",
+						link: `${apiRoot}lang/chrono/betweenThanDate`,
+					},
+					{
+						text: "betweenThanOrEqualDate",
+						link: `${apiRoot}lang/chrono/betweenThanOrEqualDate`,
+					},
+					{
+						text: "equalTime",
+						link: `${apiRoot}lang/chrono/equalTime`,
+					},
+					{
+						text: "greaterThanTime",
+						link: `${apiRoot}lang/chrono/greaterThanTime`,
+					},
+					{
+						text: "greaterThanOrEqualTime",
+						link: `${apiRoot}lang/chrono/greaterThanOrEqualTime`,
+					},
+					{
+						text: "lessThanTime",
+						link: `${apiRoot}lang/chrono/lessThanTime`,
+					},
+					{
+						text: "lessThanOrEqualTime",
+						link: `${apiRoot}lang/chrono/lessThanOrEqualTime`,
+					},
+					{
+						text: "betweenThanTime",
+						link: `${apiRoot}lang/chrono/betweenThanTime`,
+					},
+					{
+						text: "betweenThanOrEqualTime",
+						link: `${apiRoot}lang/chrono/betweenThanOrEqualTime`,
+					},
+					{
+						text: "eachDate",
+						link: `${apiRoot}lang/chrono/eachDate`,
+					},
+					{
+						text: "closestTo",
+						link: `${apiRoot}lang/chrono/closestTo`,
+					},
+					{
+						text: "minDate",
+						link: `${apiRoot}lang/chrono/minDate`,
+					},
+					{
+						text: "maxDate",
+						link: `${apiRoot}lang/chrono/maxDate`,
+					},
+					{
+						text: "sortDates",
+						link: `${apiRoot}lang/chrono/sortDates`,
+					},
+					{
+						text: "minTime",
+						link: `${apiRoot}lang/chrono/minTime`,
+					},
+					{
+						text: "maxTime",
+						link: `${apiRoot}lang/chrono/maxTime`,
+					},
+					{
+						text: "sortTimes",
+						link: `${apiRoot}lang/chrono/sortTimes`,
+					},
+				],
+			},
+			{
 				text: "Number",
 				collapsed: true,
 				items: [

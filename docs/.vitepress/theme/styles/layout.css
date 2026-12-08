@@ -42,6 +42,11 @@
 		min-width: 0;
 	}
 
+	/* VitePress delegates this background to the local nav, which is hidden here. */
+	.duplo-doc .VPNavBar.has-local-nav::before {
+		background-color: var(--vp-nav-bg-color);
+	}
+
 	.duplo-doc .VPNavBar.has-sidebar {
 		--vp-nav-col-offset: 0px;
 	}
@@ -64,7 +69,8 @@
 	}
 
 	.duplo-doc .VPContent.has-sidebar {
-		padding-top: calc(var(--vp-nav-height) + var(--duplo-toolbar-height));
+		margin-top: calc(var(--vp-layout-top-height, 0px) + var(--vp-nav-height) + var(--duplo-toolbar-height));
+		padding-top: 0;
 		padding-left: calc(var(--duplo-gutter) + var(--duplo-sidebar-width));
 		padding-right: var(--duplo-gutter);
 	}
@@ -75,6 +81,13 @@
 
 	.duplo-doc.duplo-left-closed .VPContent.has-sidebar {
 		padding-left: var(--duplo-gutter);
+	}
+
+	.duplo-doc:has(.duplo-toolbar) .vp-doc [id] {
+		scroll-margin-top: calc(
+			var(--vp-layout-top-height, 0px) + var(--vp-nav-height) + var(--duplo-toolbar-height) +
+			var(--vp-extra-scroll-margin, 1.5rem)
+		);
 	}
 
 	.duplo-doc .VPDoc.has-sidebar {
