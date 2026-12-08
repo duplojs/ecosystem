@@ -47,11 +47,15 @@ export const directoryToTableOfContent: (params: DirectoryToTableOfContentParams
 	async(entries, params) => {
 		const index = DArray.first(entries.indexes ?? []);
 		const summary = DArray.first(entries.summaries ?? []);
+		const folders = DCommon.pipe(
+			entries.folders ?? [],
+			DArray.sort((first, second) => DString.sortCompare(first.path, second.path)),
+		);
 
 		const children = await DGenerator.asyncReduce(
 			index && summary
 				? []
-				: entries.folders ?? [],
+				: folders,
 			DGenerator.reduceFrom<readonly string[]>([]),
 			async({ item, lastValue, next, nextPush, exit }) => {
 				const result = await directoryToTableOfContent({

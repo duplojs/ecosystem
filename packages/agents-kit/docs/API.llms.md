@@ -122,15 +122,19 @@ Préparer des builders de routes réutilisables avec des process, leurs données
 
 Les hooks du Hub interviennent dans la construction et le cycle de vie du serveur ; les hooks de route accompagnent le traitement d'une requête et de sa réponse.
 
-## [Client](API/30-http/70-client/index.llms.md)
+## [JSON codecs](API/30-http/70-json-codecs/index.llms.md)
+
+Créer, assembler et configurer les JSON codecs.
+
+## [Client](API/30-http/80-client/index.llms.md)
 
 Construire un client typé et gérer les échanges avec le serveur.
 
-## [Connecteurs](API/30-http/80-connectors/index.llms.md)
+## [Connecteurs](API/30-http/90-connectors/index.llms.md)
 
 Démarrer une application HTTP sur une plateforme avec le connecteur adapté.
 
-## [Plugins](API/30-http/90-plugins/index.llms.md)
+## [Plugins](API/30-http/100-plugins/index.llms.md)
 
 Générer des contrats, ajouter des fonctionnalités HTTP et créer des plugins pour le Hub.
 

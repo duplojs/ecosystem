@@ -38,6 +38,10 @@ Configurer la réponse par défaut lorsqu'une extraction échoue.
 
 Configurer les codecs utilisés pour valider les sources d'extraction hors body.
  
+### [Hub.setJsonCodecs](10-setJsonCodecs.ts)
+
+Choisir les codecs JSON utilisés pour sérialiser les réponses du serveur.
+ 
 ### [Hub.setMalformedUrlHandler](10-setMalformedUrlHandler.ts)
 
 Personnaliser la réponse lorsque l'URL de la requête est malformée.

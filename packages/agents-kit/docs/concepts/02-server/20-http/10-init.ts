@@ -12,6 +12,8 @@ export const hub = createHub({ environment: "DEV" })
 	);
 
 // Le connecteur démarre le `Hub` sur la plateforme ciblée.
+// Les JSON codecs du Hub préservent les valeurs prises
+// en charge dans les réponses destinées à un client compatible.
 import { createHttpServer } from "@duplojs/http/node";
 
 await createHttpServer(

@@ -27,9 +27,12 @@ if (DEither.isRight(result)) {
 // donc aussi aboutir à request-error.
 // code est la chaîne du statut ; information vient du header configuré ; body
 // est lu en JSON ou texte selon content-type, et vaut undefined pour un fichier
-// attachment ou un autre contenu non pris en charge. raw est le Response fetch,
-// headers ses Headers, requestParams les paramètres de l'échange et fromCache
-// indique une réponse issue du cache. ok reflète fetch pour un statut inférieur
+// attachment ou un autre contenu non pris en charge.
+// L'option json-codecs de x-duplojs-body-options sélectionne jsonCodecs.jsonParse
+// pour le JSON reçu ; sans elle, le parsing JSON ordinaire est conservé.
+// raw est le Response fetch, headers ses Headers, requestParams les paramètres
+// de l'échange et fromCache indique une réponse issue du cache.
+// ok reflète fetch pour un statut inférieur
 // à 500 et vaut null dès 500. raw permet notamment de traiter un téléchargement.
 // predicted indique la présence du header configuré, quelle que soit sa valeur.
 // Il ne valide ni le body ni l'authenticité de la réponse. Par défaut, une

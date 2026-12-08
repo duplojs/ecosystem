@@ -43,6 +43,6 @@ export default oxlint.defineConfig({
 	ignorePatterns: [
 		"dist/**",
 		// Copie inchangée de la sortie Rolldown utilisée par la documentation.
-		"docs/API/30-http/90-plugins/10-code-generator/fixtures/routes.d.ts",
+		"docs/API/30-http/100-plugins/10-code-generator/fixtures/routes.d.ts",
 	],
 });

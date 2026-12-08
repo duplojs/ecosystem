@@ -52,6 +52,7 @@ const update = client.post(
 			credentials: "include",
 		},
 		abortController: new AbortController(),
+		requestJsonCodecs: false,
 	},
 );
 
@@ -67,9 +68,11 @@ const upload = client.request({
 // leur forme. hookParams transmet un contexte aux hooks.
 // params remplace les segments {nom} ; query construit la chaîne de requête et
 // répète les valeurs des tableaux. Ces opérations n'encodent pas les composants.
-// Sans content-type explicite, un objet simple ou un tableau
-// est sérialisé en JSON, une chaîne non vide en texte, et TheFormData utilise
-// le format avancé DuploJS. Les valeurs falsy ne passent pas par cette détection.
-// Un content-type fourni évite cette préparation automatique. Une requête sans
-// body omet simplement body. initParams configure fetch ; le signal utilisé est
+// Sans content-type explicite, null, un booléen, un nombre, un objet simple ou
+// un tableau sont sérialisés en JSON. Ils le sont aussi avec un content-type
+// contenant json. Une chaîne utilise text/plain en l'absence de content-type ;
+// TheFormData utilise le format avancé DuploJS. Une requête sans body omet body.
+// requestJsonCodecs remplace la préférence du client pour cette requête ;
+// false omet le header automatique x-duplojs-response-json-codecs.
+// initParams configure fetch ; le signal utilisé est
 // celui de abortController, même si initParams contient aussi signal.

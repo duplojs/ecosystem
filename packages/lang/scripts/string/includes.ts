@@ -18,7 +18,7 @@ export function includes<
 	searchString: (
 		& GenericSearchString
 		& (
-			IsLiteral<GenericString> extends true
+			IsLiteral<GenericSearchString> extends true
 				? unknown
 				: never
 		)
@@ -46,7 +46,7 @@ export function includes<
 	searchString: (
 		& GenericSearchString
 		& (
-			IsLiteral<GenericString> extends true
+			IsLiteral<GenericSearchString> extends true
 				? unknown
 				: never
 		)

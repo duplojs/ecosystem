@@ -14,6 +14,7 @@ export type Routes = RouteDeclarationToContract<typeof usersRoute>;
 
 // `baseUrl` suffit pour créer un client.
 // Les autres options configurent le comportement global.
+// Les JSON codecs par défaut reconstruisent notamment les dates reçues.
 export const client = createHttpClient<Routes>({
 	baseUrl: "http://localhost:1506",
 });

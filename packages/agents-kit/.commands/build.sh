@@ -37,9 +37,10 @@ pnpm run llms generate-summary --input docs/API/30-http/30-checker --output docs
 pnpm run llms generate-summary --input docs/API/30-http/40-process --output docs/API/30-http/40-process/index.llms.md --ignore '*.llms.md'
 pnpm run llms generate-summary --input docs/API/30-http/50-preflight --output docs/API/30-http/50-preflight/index.llms.md --ignore '*.llms.md'
 pnpm run llms generate-summary --input docs/API/30-http/60-hooks --output docs/API/30-http/60-hooks/index.llms.md --ignore '*.llms.md'
-pnpm run llms generate-summary --input docs/API/30-http/70-client --output docs/API/30-http/70-client/index.llms.md --ignore '*.llms.md'
-pnpm run llms generate-summary --input docs/API/30-http/80-connectors --output docs/API/30-http/80-connectors/index.llms.md --ignore '*.llms.md'
-pnpm run llms generate-summary --input docs/API/30-http/90-plugins --output docs/API/30-http/90-plugins/index.llms.md --ignore '*.llms.md'
+pnpm run llms generate-summary --input docs/API/30-http/70-json-codecs --output docs/API/30-http/70-json-codecs/index.llms.md --ignore '*.llms.md'
+pnpm run llms generate-summary --input docs/API/30-http/80-client --output docs/API/30-http/80-client/index.llms.md --ignore '*.llms.md'
+pnpm run llms generate-summary --input docs/API/30-http/90-connectors --output docs/API/30-http/90-connectors/index.llms.md --ignore '*.llms.md'
+pnpm run llms generate-summary --input docs/API/30-http/100-plugins --output docs/API/30-http/100-plugins/index.llms.md --ignore '*.llms.md'
 
 pnpm run llms generate-summary --input docs/API/40-json-web-token/10-tokenHandler --output docs/API/40-json-web-token/10-tokenHandler/index.llms.md --ignore '*.llms.md'
 pnpm run llms generate-summary --input docs/API/40-json-web-token/20-signer --output docs/API/40-json-web-token/20-signer/index.llms.md --ignore '*.llms.md'

@@ -359,6 +359,11 @@ Déclaration d'une politique unique pour créer et vérifier une famille de toke
 
 Décrire les réponses des routes et exposer leur documentation.
  
+### [Préserver les valeurs dans les échanges JSON](concepts/02-server/20-http/60-json-codecs.ts)
+
+Transport des valeurs avec les JSON codecs et continuité entre les types
+des réponses du serveur et les valeurs reçues par le client.
+ 
 ## Environnement
 
 Exploitation des capacités de l’environnement serveur et adaptation aux API des différentes plateformes d’exécution.
@@ -403,6 +408,10 @@ Envoi de données et traitement des réponses typées d’une API HTTP.
 ### [Utiliser les hooks du client HTTP](concepts/03-client/10-http/30-hook.ts)
 
 Comportements transversaux et instrumentation du cycle des échanges HTTP.
+ 
+### [Configurer les JSON codecs du client HTTP](concepts/03-client/10-http/40-json-codecs.ts)
+
+Décodage des réponses, codecs personnalisés et référence de typage commune aux clients.
  
 ## Form
 

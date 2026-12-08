@@ -6,6 +6,7 @@
 import { createHttpClient } from "@duplojs/http/client";
 import * as DEither from "@duplojs/lang/either";
 import type * as DCommon from "@duplojs/lang/common";
+import type * as DChrono from "@duplojs/lang/chrono";
 
 interface Routes {
 	method: "GET";
@@ -15,7 +16,10 @@ interface Routes {
 		information: "events.open";
 		events: {
 			progress: { percent: number };
-			finished: { id: string };
+			finished: {
+				id: string;
+				completedAt: DChrono.TheDate;
+			};
 		};
 	};
 }
@@ -52,7 +56,15 @@ if (DEither.isRight(result)) {
 
 	response.onReceiveEvent(
 		"finished",
-		(_event, stream) => stream.closeEventStream(),
+		(event, stream) => {
+			type CheckCompletedAt = DCommon.ExpectType<
+				typeof event.data.completedAt,
+				DChrono.TheDate,
+				"strict"
+			>;
+
+			return stream.closeEventStream();
+		},
 	);
 
 	await response.consumeEventStream();
@@ -68,3 +80,5 @@ if (DEither.isRight(result)) {
 // addCloseServerEventHook, addErrorServerEventHook, addBeforeRetryServerEventHook
 // et addReceiveEventServerEventHook pour les réactions globales. Une reconnexion
 // utilise le délai retry reçu, ou 3000 ms par défaut.
+// L'option json-codecs de x-duplojs-body-options sélectionne le parsing des
+// codecs configurés sur le client, y compris après une reconnexion.

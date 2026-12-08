@@ -33,4 +33,4 @@ const route = configuredBuilder.handler(
 	(__, { response }) => response.noContent("event.received"),
 );
 // Pour appliquer des process à plusieurs routes, créer un builder avec un
-// [preflight](../../50-preflight/10-usePreflightBuilder.ts).
+// preflight.
