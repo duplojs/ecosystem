@@ -52,6 +52,10 @@ Décrire, valider et convertir des données à partir de contrats typés.
 
 Représenter les résultats d’une opération et traiter explicitement leurs différentes issues.
 
+### [Pattern](/fr/v1/api/lang/pattern/)
+
+Discriminer des valeurs et traiter leurs variantes selon des motifs ou des conditions.
+
 ### [Generator](/fr/v1/api/lang/generator/)
 
 Produire et traiter progressivement des séquences synchrones ou asynchrones.

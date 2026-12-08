@@ -1766,6 +1766,92 @@ export const frV1ThemeConfig = {
 					},
 				],
 			},
+			{
+				text: "Pattern",
+				collapsed: true,
+				items: [
+					{
+						text: "Vue d’ensemble",
+						link: `${apiRoot}lang/pattern/`,
+					},
+					{
+						text: "match",
+						link: `${apiRoot}lang/pattern/match`,
+					},
+					{
+						text: "when",
+						link: `${apiRoot}lang/pattern/when`,
+					},
+					{
+						text: "whenNot",
+						link: `${apiRoot}lang/pattern/whenNot`,
+					},
+					{
+						text: "isMatch",
+						link: `${apiRoot}lang/pattern/isMatch`,
+					},
+					{
+						text: "union",
+						link: `${apiRoot}lang/pattern/union`,
+					},
+					{
+						text: "exhaustive",
+						link: `${apiRoot}lang/pattern/exhaustive`,
+					},
+					{
+						text: "otherwise",
+						link: `${apiRoot}lang/pattern/otherwise`,
+					},
+					{
+						text: "matchWithString",
+						link: `${apiRoot}lang/pattern/matchWithString`,
+					},
+					{
+						text: "matchWithStringOtherwise",
+						link: `${apiRoot}lang/pattern/matchWithStringOtherwise`,
+					},
+					{
+						text: "matchWithNumber",
+						link: `${apiRoot}lang/pattern/matchWithNumber`,
+					},
+					{
+						text: "matchWithNumberOtherwise",
+						link: `${apiRoot}lang/pattern/matchWithNumberOtherwise`,
+					},
+					{
+						text: "matchWithTaggedObject",
+						link: `${apiRoot}lang/pattern/matchWithTaggedObject`,
+					},
+					{
+						text: "matchWithTaggedObjectOtherwise",
+						link: `${apiRoot}lang/pattern/matchWithTaggedObjectOtherwise`,
+					},
+					{
+						text: "matchWithEntity",
+						link: `${apiRoot}lang/pattern/matchWithEntity`,
+					},
+					{
+						text: "matchWithEntityOtherwise",
+						link: `${apiRoot}lang/pattern/matchWithEntityOtherwise`,
+					},
+					{
+						text: "matchWithFact",
+						link: `${apiRoot}lang/pattern/matchWithFact`,
+					},
+					{
+						text: "matchWithFactOtherwise",
+						link: `${apiRoot}lang/pattern/matchWithFactOtherwise`,
+					},
+					{
+						text: "matchWithError",
+						link: `${apiRoot}lang/pattern/matchWithError`,
+					},
+					{
+						text: "matchWithErrorOtherwise",
+						link: `${apiRoot}lang/pattern/matchWithErrorOtherwise`,
+					},
+				],
+			},
 		],
 		[`${apiRoot}server/`]: [{
 			text: "Server",
