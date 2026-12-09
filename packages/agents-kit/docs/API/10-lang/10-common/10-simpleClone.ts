@@ -1,7 +1,7 @@
 /**
  * @title DCommon.simpleClone
  *
- * Créer une copie superficielle d’une valeur clonable.
+ * Copier récursivement les objets simples et les tableaux ordinaires en conservant les autres instances.
  */
 import * as DCommon from "@duplojs/lang/common";
 

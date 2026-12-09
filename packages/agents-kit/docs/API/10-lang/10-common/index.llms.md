@@ -188,7 +188,7 @@ Contourner explicitement une contrainte attendue dans un contrat de type.
  
 ### [DCommon.simpleClone](10-simpleClone.ts)
 
-Créer une copie superficielle d’une valeur clonable.
+Copier récursivement les objets simples et les tableaux ordinaires en conservant les autres instances.
  
 ### [DCommon.stringToBytes](10-stringToBytes.ts)
 

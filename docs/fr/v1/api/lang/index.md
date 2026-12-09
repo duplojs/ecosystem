@@ -20,6 +20,10 @@ Les fonctions sont disponibles par sous-export : par exemple, `@duplojs/lang/str
 
 ## Explorer les domaines
 
+### [Common](/fr/v1/api/lang/common/)
+
+Composer des traitements et utiliser des fonctions générales de manipulation des valeurs.
+
 ### [Array](/fr/v1/api/lang/array/)
 
 Lire, sélectionner et transformer les éléments d’un tableau.

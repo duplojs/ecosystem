@@ -59,6 +59,260 @@ export const frV1ThemeConfig = {
 				link: `${apiRoot}lang/`,
 			},
 			{
+				text: "Common",
+				collapsed: true,
+				items: [
+					{
+						text: "Vue d’ensemble",
+						link: `${apiRoot}lang/common/`,
+					},
+					{
+						text: "pipe",
+						link: `${apiRoot}lang/common/pipe`,
+					},
+					{
+						text: "asyncPipe",
+						link: `${apiRoot}lang/common/asyncPipe`,
+					},
+					{
+						text: "innerPipe",
+						link: `${apiRoot}lang/common/innerPipe`,
+					},
+					{
+						text: "asyncInnerPipe",
+						link: `${apiRoot}lang/common/asyncInnerPipe`,
+					},
+					{
+						text: "preparePipe",
+						link: `${apiRoot}lang/common/preparePipe`,
+					},
+					{
+						text: "prepareAsyncPipe",
+						link: `${apiRoot}lang/common/prepareAsyncPipe`,
+					},
+					{
+						text: "pipeCall",
+						link: `${apiRoot}lang/common/pipeCall`,
+					},
+					{
+						text: "forward",
+						link: `${apiRoot}lang/common/forward`,
+					},
+					{
+						text: "justReturn",
+						link: `${apiRoot}lang/common/justReturn`,
+					},
+					{
+						text: "justExec",
+						link: `${apiRoot}lang/common/justExec`,
+					},
+					{
+						text: "tap",
+						link: `${apiRoot}lang/common/tap`,
+					},
+					{
+						text: "print",
+						link: `${apiRoot}lang/common/print`,
+					},
+					{
+						text: "forwardLog",
+						link: `${apiRoot}lang/common/forwardLog`,
+					},
+					{
+						text: "equal",
+						link: `${apiRoot}lang/common/equal`,
+					},
+					{
+						text: "isType",
+						link: `${apiRoot}lang/common/isType`,
+					},
+					{
+						text: "instanceOf",
+						link: `${apiRoot}lang/common/instanceOf`,
+					},
+					{
+						text: "truthy",
+						link: `${apiRoot}lang/common/truthy`,
+					},
+					{
+						text: "falsy",
+						link: `${apiRoot}lang/common/falsy`,
+					},
+					{
+						text: "and",
+						link: `${apiRoot}lang/common/and`,
+					},
+					{
+						text: "or",
+						link: `${apiRoot}lang/common/or`,
+					},
+					{
+						text: "toCurriedPredicate",
+						link: `${apiRoot}lang/common/toCurriedPredicate`,
+					},
+					{
+						text: "asserts",
+						link: `${apiRoot}lang/common/asserts`,
+					},
+					{
+						text: "forwardAsserts",
+						link: `${apiRoot}lang/common/forwardAsserts`,
+					},
+					{
+						text: "when",
+						link: `${apiRoot}lang/common/when`,
+					},
+					{
+						text: "whenNot",
+						link: `${apiRoot}lang/common/whenNot`,
+					},
+					{
+						text: "whenElse",
+						link: `${apiRoot}lang/common/whenElse`,
+					},
+					{
+						text: "loop",
+						link: `${apiRoot}lang/common/loop`,
+					},
+					{
+						text: "loopAccumulator",
+						link: `${apiRoot}lang/common/loopAccumulator`,
+					},
+					{
+						text: "asyncLoop",
+						link: `${apiRoot}lang/common/asyncLoop`,
+					},
+					{
+						text: "asyncLoopAccumulator",
+						link: `${apiRoot}lang/common/asyncLoopAccumulator`,
+					},
+					{
+						text: "loopAccumulatorFrom",
+						link: `${apiRoot}lang/common/loopAccumulatorFrom`,
+					},
+					{
+						text: "callThen",
+						link: `${apiRoot}lang/common/callThen`,
+					},
+					{
+						text: "promiseAll",
+						link: `${apiRoot}lang/common/promiseAll`,
+					},
+					{
+						text: "promiseObject",
+						link: `${apiRoot}lang/common/promiseObject`,
+					},
+					{
+						text: "createExternalPromise",
+						link: `${apiRoot}lang/common/createExternalPromise`,
+					},
+					{
+						text: "timeout",
+						link: `${apiRoot}lang/common/timeout`,
+					},
+					{
+						text: "useAsyncRetry",
+						link: `${apiRoot}lang/common/useAsyncRetry`,
+					},
+					{
+						text: "createAsyncRetry",
+						link: `${apiRoot}lang/common/createAsyncRetry`,
+					},
+					{
+						text: "memo",
+						link: `${apiRoot}lang/common/memo`,
+					},
+					{
+						text: "memoObject",
+						link: `${apiRoot}lang/common/memoObject`,
+					},
+					{
+						text: "memoPromise",
+						link: `${apiRoot}lang/common/memoPromise`,
+					},
+					{
+						text: "cast",
+						link: `${apiRoot}lang/common/cast`,
+					},
+					{
+						text: "infer",
+						link: `${apiRoot}lang/common/infer`,
+					},
+					{
+						text: "createConstraintFactory",
+						link: `${apiRoot}lang/common/createConstraintFactory`,
+					},
+					{
+						text: "removeConstraint",
+						link: `${apiRoot}lang/common/removeConstraint`,
+					},
+					{
+						text: "shameOnYou",
+						link: `${apiRoot}lang/common/shameOnYou`,
+					},
+					{
+						text: "simpleClone",
+						link: `${apiRoot}lang/common/simpleClone`,
+					},
+					{
+						text: "clone",
+						link: `${apiRoot}lang/common/clone`,
+					},
+					{
+						text: "transformer",
+						link: `${apiRoot}lang/common/transformer`,
+					},
+					{
+						text: "createTransformer",
+						link: `${apiRoot}lang/common/createTransformer`,
+					},
+					{
+						text: "toNative",
+						link: `${apiRoot}lang/common/toNative`,
+					},
+					{
+						text: "toJSON",
+						link: `${apiRoot}lang/common/toJSON`,
+					},
+					{
+						text: "createEnum",
+						link: `${apiRoot}lang/common/createEnum`,
+					},
+					{
+						text: "createBuilder",
+						link: `${apiRoot}lang/common/createBuilder`,
+					},
+					{
+						text: "createFormData",
+						link: `${apiRoot}lang/common/createFormData`,
+					},
+					{
+						text: "detachObjectMethod",
+						link: `${apiRoot}lang/common/detachObjectMethod`,
+					},
+					{
+						text: "createInterpolation",
+						link: `${apiRoot}lang/common/createInterpolation`,
+					},
+					{
+						text: "escapeRegExp",
+						link: `${apiRoot}lang/common/escapeRegExp`,
+					},
+					{
+						text: "toRegExp",
+						link: `${apiRoot}lang/common/toRegExp`,
+					},
+					{
+						text: "stringToBytes",
+						link: `${apiRoot}lang/common/stringToBytes`,
+					},
+					{
+						text: "stringToMillisecond",
+						link: `${apiRoot}lang/common/stringToMillisecond`,
+					},
+				],
+			},
+			{
 				text: "Modeling",
 				collapsed: true,
 				items: [
