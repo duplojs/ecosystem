@@ -1,6 +1,6 @@
 ---
-title: "DDataStructure.minElements | référence API DataStructure"
-description: "`DDataStructure."
+title: "DDataStructure.minElements - Référence API DataStructure"
+description: "DDataStructure.minElements construit une contrainte qui exige au moins le nombre d’éléments indiqué."
 outline: [2, 3]
 pageClass: docs-layout-api
 prev:

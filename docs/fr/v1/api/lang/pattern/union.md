@@ -1,5 +1,5 @@
 ---
-title: "DPattern.union | combiner des motifs"
+title: "DPattern.union - Référence API Pattern"
 description: "Réunir plusieurs motifs alternatifs avec DPattern.union."
 outline: [2, 3]
 pageClass: docs-layout-api

@@ -1,5 +1,5 @@
 ---
-title: "Generator | référence API Lang"
+title: "Generator - Référence API de Lang"
 description: "Produire et traiter progressivement des séquences avec DGenerator."
 outline: [2, 3]
 lastUpdated: false

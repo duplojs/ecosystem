@@ -1,5 +1,5 @@
 ---
-title: "DGenerator.chunk | découper une séquence"
+title: "DGenerator.chunk - Référence API Generator"
 description: "DGenerator.chunk découpe un itérable synchrone en groupes successifs."
 outline: [2, 3]
 pageClass: docs-layout-api

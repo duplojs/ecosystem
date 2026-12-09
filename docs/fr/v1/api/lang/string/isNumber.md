@@ -1,5 +1,5 @@
 ---
-title: "DString.isNumber | référence API String"
+title: "DString.isNumber - Référence API String"
 description: "DString.isNumber vérifie qu’une chaîne représente un nombre dans le format reconnu."
 outline: [2, 3]
 pageClass: docs-layout-api

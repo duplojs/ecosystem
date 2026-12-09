@@ -1,5 +1,5 @@
 ---
-title: "DChrono.getMilliseconds | référence API Chrono"
+title: "DChrono.getMilliseconds - Référence API Chrono"
 description: "DChrono.getMilliseconds lit les millisecondes d’une date."
 outline: [2, 3]
 pageClass: docs-layout-api

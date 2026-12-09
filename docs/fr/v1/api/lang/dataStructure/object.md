@@ -1,6 +1,6 @@
 ---
-title: "DDataStructure.object | référence API DataStructure"
-description: "DDataStructure.object : décrit un objet dont chaque propriété possède sa propre structure."
+title: "DDataStructure.object - Référence API DataStructure"
+description: "DDataStructure.object décrit un objet dont chaque propriété possède sa propre structure."
 outline: [2, 3]
 pageClass: docs-layout-api
 prev:

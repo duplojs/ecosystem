@@ -1,5 +1,5 @@
 ---
-title: "DArray.maxElements | référence API Array"
+title: "DArray.maxElements - Référence API Array"
 description: "DArray.maxElements vérifie le nombre maximal d’éléments d’un tableau."
 outline: [2, 3]
 pageClass: docs-layout-api

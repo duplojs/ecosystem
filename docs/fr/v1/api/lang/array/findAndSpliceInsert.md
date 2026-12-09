@@ -1,5 +1,5 @@
 ---
-title: "DArray.findAndSpliceInsert | insère des éléments avant le premier élément qui satisfait un prédicat"
+title: "DArray.findAndSpliceInsert - Référence API Array"
 description: "DArray.findAndSpliceInsert insère des éléments avant le premier élément qui satisfait un prédicat."
 outline: [2, 3]
 pageClass: docs-layout-api

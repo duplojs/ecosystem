@@ -1,5 +1,5 @@
 ---
-title: "Invocation | référence API Lang"
+title: "Invocation - Référence API de Lang"
 description: "Composer des traitements, exprimer leurs contrats et orchestrer leurs dépendances avec DInvocation."
 outline: 2
 lastUpdated: false

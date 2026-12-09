@@ -1,5 +1,5 @@
 ---
-title: "DDataStructure.regex | référence API DataStructure"
+title: "DDataStructure.regex - Référence API DataStructure"
 description: "DDataStructure.regex construit une contrainte pour une correspondance avec une expression régulière."
 outline: [2, 3]
 pageClass: docs-layout-api

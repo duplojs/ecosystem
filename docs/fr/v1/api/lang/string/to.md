@@ -1,5 +1,5 @@
 ---
-title: "DString.to | référence API String"
+title: "DString.to - Référence API String"
 description: "Documentation de DString.to pour les chaînes de caractères."
 outline: [2, 3]
 pageClass: docs-layout-api

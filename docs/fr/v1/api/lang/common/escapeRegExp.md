@@ -1,5 +1,5 @@
 ---
-title: "DCommon.escapeRegExp | référence API Common"
+title: "DCommon.escapeRegExp - Référence API Common"
 description: "DCommon.escapeRegExp échappe du texte pour une expression régulière."
 outline: [2, 3]
 pageClass: docs-layout-api

@@ -1,6 +1,6 @@
 ---
-title: "DKind.isRuntimeKey | Reconnaître le préfixe d’une clé de kind à l’exécution"
-description: "Reconnaître le préfixe d’une clé de kind à l’exécution."
+title: "DKind.isRuntimeKey - Référence API Kind"
+description: "DKind.isRuntimeKey reconnaît le préfixe d’une clé de kind à l’exécution."
 outline: [2, 3]
 pageClass: docs-layout-api
 prev:

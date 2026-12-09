@@ -1,6 +1,6 @@
 ---
-title: "DCommon.pipeCall | référence API Common"
-description: "DCommon.pipeCall : adapte une fonction pour son inférence dans une composition."
+title: "DCommon.pipeCall - Référence API Common"
+description: "DCommon.pipeCall adapte une fonction pour son inférence dans une composition."
 outline: [2, 3]
 pageClass: docs-layout-api
 prev:

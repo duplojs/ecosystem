@@ -1,6 +1,6 @@
 ---
-title: "DDataStructure.union | référence API DataStructure"
-description: "DDataStructure.union : combine plusieurs structures pour décrire les différentes formes possibles d’une donnée."
+title: "DDataStructure.union - Référence API DataStructure"
+description: "DDataStructure.union combine plusieurs structures pour décrire les différentes formes possibles d’une donnée."
 outline: [2, 3]
 pageClass: docs-layout-api
 prev:

@@ -1,5 +1,5 @@
 ---
-title: "DEither.whenHasInformationOtherwise | traiter certaines informations ou les autres entrées"
+title: "DEither.whenHasInformationOtherwise - Référence API Either"
 description: "DEither.whenHasInformationOtherwise applique une callback à la valeur des résultats portant une information choisie ou une callback de repli à l’entrée entière."
 outline: [2, 3]
 pageClass: docs-layout-api

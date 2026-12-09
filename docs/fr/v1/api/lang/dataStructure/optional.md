@@ -1,6 +1,6 @@
 ---
-title: "DDataStructure.optional | référence API DataStructure"
-description: "DDataStructure.optional : ajoute `undefined` aux valeurs acceptées par une structure."
+title: "DDataStructure.optional - Référence API DataStructure"
+description: "DDataStructure.optional ajoute undefined aux valeurs acceptées par une structure."
 outline: [2, 3]
 pageClass: docs-layout-api
 prev:

@@ -1,5 +1,5 @@
 ---
-title: "DChrono.today | crée le début du jour courant en UTC"
+title: "DChrono.today - Référence API Chrono"
 description: "DChrono.today crée le début du jour courant en UTC."
 outline: [2, 3]
 pageClass: docs-layout-api

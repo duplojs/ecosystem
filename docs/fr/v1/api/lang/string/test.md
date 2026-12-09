@@ -1,5 +1,5 @@
 ---
-title: "DString.test | référence API String"
+title: "DString.test - Référence API String"
 description: "DString.test vérifie si une expression régulière correspond à une partie d’une chaîne."
 outline: [2, 3]
 pageClass: docs-layout-api

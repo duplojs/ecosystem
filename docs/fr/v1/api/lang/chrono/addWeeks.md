@@ -1,5 +1,5 @@
 ---
-title: "DChrono.addWeeks | référence API Chrono"
+title: "DChrono.addWeeks - Référence API Chrono"
 description: "DChrono.addWeeks ajoute un nombre de semaines à une date."
 outline: [2, 3]
 pageClass: docs-layout-api

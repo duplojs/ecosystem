@@ -1,6 +1,6 @@
 ---
-title: "DEither.unwrapRightOrThrow | extraire un Right ou lever une exception"
-description: "DEither.unwrapRightOrThrow extrait la valeur d’un `Right` ou lève une exception si l’entrée n’est pas un `Right`."
+title: "DEither.unwrapRightOrThrow - Référence API Either"
+description: "DEither.unwrapRightOrThrow extrait la valeur d’un Right ou lève une exception si l’entrée n’est pas un Right."
 outline: [2, 3]
 pageClass: docs-layout-api
 prev:

@@ -1,6 +1,6 @@
 ---
-title: "DDataStructure.partial | référence API DataStructure"
-description: "DDataStructure.partial : Construit une structure objet dont toutes les propriétés immédiates sont optionnelles."
+title: "DDataStructure.partial - Référence API DataStructure"
+description: "DDataStructure.partial construit une structure objet dont toutes les propriétés immédiates sont optionnelles."
 outline: [2, 3]
 pageClass: docs-layout-api
 prev:

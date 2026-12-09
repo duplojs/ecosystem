@@ -1,5 +1,5 @@
 ---
-title: "DDataStructure.string | référence API DataStructure"
+title: "DDataStructure.string - Référence API DataStructure"
 description: "DDataStructure.string construit une structure décrivant une chaîne de caractères."
 outline: [2, 3]
 pageClass: docs-layout-api

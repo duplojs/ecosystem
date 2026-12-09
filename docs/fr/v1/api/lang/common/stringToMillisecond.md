@@ -1,5 +1,5 @@
 ---
-title: "DCommon.stringToMillisecond | référence API Common"
+title: "DCommon.stringToMillisecond - Référence API Common"
 description: "DCommon.stringToMillisecond convertit des durées en millisecondes."
 outline: [2, 3]
 pageClass: docs-layout-api

@@ -1,5 +1,5 @@
 ---
-title: "DDataStructure.lessThan | référence API DataStructure"
+title: "DDataStructure.lessThan - Référence API DataStructure"
 description: "DDataStructure.lessThan construit une contrainte pour un nombre strictement inférieur à un seuil."
 outline: [2, 3]
 pageClass: docs-layout-api

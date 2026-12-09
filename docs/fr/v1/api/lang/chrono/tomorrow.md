@@ -1,5 +1,5 @@
 ---
-title: "DChrono.tomorrow | crée l'instant situé 24 heures après l'instant courant"
+title: "DChrono.tomorrow - Référence API Chrono"
 description: "DChrono.tomorrow crée l'instant situé 24 heures après l'instant courant."
 outline: [2, 3]
 pageClass: docs-layout-api

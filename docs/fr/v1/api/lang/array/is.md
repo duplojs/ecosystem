@@ -1,5 +1,5 @@
 ---
-title: "DArray.is | référence API Array"
+title: "DArray.is - Référence API Array"
 description: "DArray.is vérifie si une valeur est un tableau et affine son type."
 outline: [2, 3]
 pageClass: docs-layout-api

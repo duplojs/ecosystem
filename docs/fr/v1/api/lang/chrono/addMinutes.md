@@ -1,5 +1,5 @@
 ---
-title: "DChrono.addMinutes | référence API Chrono"
+title: "DChrono.addMinutes - Référence API Chrono"
 description: "DChrono.addMinutes ajoute un nombre de minutes à une date."
 outline: [2, 3]
 pageClass: docs-layout-api

@@ -1,5 +1,5 @@
 ---
-title: "DPath.getExtensionName | extraire une extension"
+title: "DPath.getExtensionName - Référence API Path"
 description: "DPath.getExtensionName extrait l’extension du dernier segment d’un chemin."
 outline: [2, 3]
 pageClass: docs-layout-api

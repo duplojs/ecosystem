@@ -1,5 +1,5 @@
 ---
-title: "DCommon.simpleClone | référence API Common"
+title: "DCommon.simpleClone - Référence API Common"
 description: "DCommon.simpleClone copie récursivement les objets simples et les tableaux ordinaires."
 outline: [2, 3]
 pageClass: docs-layout-api

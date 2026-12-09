@@ -1,5 +1,5 @@
 ---
-title: "DModeling.Flag | représenter un état métier"
+title: "Flag - Référence API Modeling"
 description: "Représenter un état métier d'une entité avec un Flag."
 outline: [2, 3]
 pageClass: docs-layout-api

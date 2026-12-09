@@ -1,5 +1,5 @@
 ---
-title: "DNumber.maxOf | référence API Number"
+title: "DNumber.maxOf - Référence API Number"
 description: "DNumber.maxOf recherche le plus grand nombre d’un tableau non vide en parcourant ses éléments."
 outline: [2, 3]
 pageClass: docs-layout-api

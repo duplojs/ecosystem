@@ -1,5 +1,5 @@
 ---
-title: "DChrono.getWeekOfYear | référence API Chrono"
+title: "DChrono.getWeekOfYear - Référence API Chrono"
 description: "DChrono.getWeekOfYear lit le numéro ISO de la semaine d’une date."
 outline: [2, 3]
 pageClass: docs-layout-api

@@ -1,5 +1,5 @@
 ---
-title: "DString.concat | référence API String"
+title: "DString.concat - Référence API String"
 description: "DString.concat ajoute une ou plusieurs chaînes à la fin d’une chaîne initiale, dans l’ordre fourni, sans séparateur."
 outline: [2, 3]
 pageClass: docs-layout-api

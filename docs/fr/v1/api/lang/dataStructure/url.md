@@ -1,5 +1,5 @@
 ---
-title: "DDataStructure.url | référence API DataStructure"
+title: "DDataStructure.url - Référence API DataStructure"
 description: "DDataStructure.url construit une contrainte pour une URL acceptée par le constructeur JavaScript."
 outline: [2, 3]
 pageClass: docs-layout-api

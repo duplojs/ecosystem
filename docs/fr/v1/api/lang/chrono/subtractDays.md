@@ -1,5 +1,5 @@
 ---
-title: "DChrono.subtractDays | référence API Chrono"
+title: "DChrono.subtractDays - Référence API Chrono"
 description: "DChrono.subtractDays soustrait un nombre de jours à une date."
 outline: [2, 3]
 pageClass: docs-layout-api

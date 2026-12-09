@@ -1,5 +1,5 @@
 ---
-title: "DString.replace | référence API String"
+title: "DString.replace - Référence API String"
 description: "DString.replace remplace les correspondances d’un motif par du texte."
 outline: [2, 3]
 pageClass: docs-layout-api

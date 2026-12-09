@@ -1,5 +1,5 @@
 ---
-title: "DNumber.isEven | référence API Number"
+title: "DNumber.isEven - Référence API Number"
 description: "DNumber.isEven vérifie qu’un nombre est de reste nul dans la division par deux."
 outline: [2, 3]
 pageClass: docs-layout-api

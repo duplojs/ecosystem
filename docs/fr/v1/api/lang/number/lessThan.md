@@ -1,5 +1,5 @@
 ---
-title: "DNumber.lessThan | référence API Number"
+title: "DNumber.lessThan - Référence API Number"
 description: "DNumber.lessThan vérifie qu’un nombre est strictement inférieur à une borne."
 outline: [2, 3]
 pageClass: docs-layout-api

@@ -1,6 +1,6 @@
 ---
-title: "DKind.hasSome | Vérifier la présence d’au moins un des kinds demandés"
-description: "Vérifier la présence d’au moins un des kinds demandés."
+title: "DKind.hasSome - Référence API Kind"
+description: "DKind.hasSome vérifie la présence d’au moins un des kinds demandés."
 outline: [2, 3]
 pageClass: docs-layout-api
 prev:

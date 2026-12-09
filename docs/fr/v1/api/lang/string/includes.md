@@ -1,5 +1,5 @@
 ---
-title: "DString.includes | référence API String"
+title: "DString.includes - Référence API String"
 description: "DString.includes vérifie si une chaîne contient une sous-chaîne."
 outline: [2, 3]
 pageClass: docs-layout-api

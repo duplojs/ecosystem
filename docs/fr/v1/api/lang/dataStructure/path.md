@@ -1,5 +1,5 @@
 ---
-title: "DDataStructure.path | référence API DataStructure"
+title: "DDataStructure.path - Référence API DataStructure"
 description: "DDataStructure.path construit une contrainte pour un chemin Unix normalisé."
 outline: [2, 3]
 pageClass: docs-layout-api

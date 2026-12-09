@@ -1,6 +1,6 @@
 ---
-title: "SignedFunction : identifier une action | Invocation"
-description: "SignedFunction : identifier une action avec DInvocation."
+title: "SignedFunction - Référence API Invocation"
+description: "Une SignedFunction ajoute une identité à une fonction pour permettre à un contrat d’exiger une action particulière."
 outline: [2, 3]
 pageClass: docs-layout-api
 prev:

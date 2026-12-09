@@ -1,5 +1,5 @@
 ---
-title: "Workflow : décrire un parcours et ses effets | Invocation"
+title: "Workflow - Référence API Invocation"
 description: "Décrire une opération et satisfaire ses demandes extérieures avec DInvocation.createWorkflow et consumeWorkflow."
 outline: [2, 3]
 pageClass: docs-layout-api

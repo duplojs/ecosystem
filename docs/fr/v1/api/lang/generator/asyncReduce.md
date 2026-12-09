@@ -1,5 +1,5 @@
 ---
-title: "DGenerator.asyncReduce | réduire une séquence asynchrone"
+title: "DGenerator.asyncReduce - Référence API Generator"
 description: "DGenerator.asyncReduce parcourt un itérable avec un accumulateur et permet un arrêt anticipé."
 outline: [2, 3]
 pageClass: docs-layout-api

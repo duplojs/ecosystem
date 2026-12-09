@@ -1,6 +1,6 @@
 ---
-title: "DPrinter.bold | mettre du texte en gras"
-description: "`DPrinter.bold` entoure une chaîne de codes ANSI pour demander son affichage en gras."
+title: "DPrinter.bold - Référence API Printer"
+description: "DPrinter.bold entoure une chaîne de codes ANSI pour demander son affichage en gras."
 outline: [2, 3]
 pageClass: docs-layout-api
 prev:

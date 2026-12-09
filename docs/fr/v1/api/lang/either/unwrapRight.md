@@ -1,6 +1,6 @@
 ---
-title: "DEither.unwrapRight | extraire un Right"
-description: "DEither.unwrapRight extrait la valeur d’un `Right` et transmet les autres entrées inchangées."
+title: "DEither.unwrapRight - Référence API Either"
+description: "DEither.unwrapRight extrait la valeur d’un Right et transmet les autres entrées inchangées."
 outline: [2, 3]
 pageClass: docs-layout-api
 prev:

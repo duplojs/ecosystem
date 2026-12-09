@@ -1,5 +1,5 @@
 ---
-title: "DCommon.createTransformer | référence API Common"
+title: "DCommon.createTransformer - Référence API Common"
 description: "DCommon.createTransformer prépare une transformation récursive réutilisable."
 outline: [2, 3]
 pageClass: docs-layout-api

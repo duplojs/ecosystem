@@ -1,5 +1,5 @@
 ---
-title: "DChrono.equalTime | référence API Chrono"
+title: "DChrono.equalTime - Référence API Chrono"
 description: "DChrono.equalTime vérifie si deux durées représentent la même durée."
 outline: [2, 3]
 pageClass: docs-layout-api

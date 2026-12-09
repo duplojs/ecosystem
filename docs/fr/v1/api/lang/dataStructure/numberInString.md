@@ -1,5 +1,5 @@
 ---
-title: "DDataStructure.numberInString | référence API DataStructure"
+title: "DDataStructure.numberInString - Référence API DataStructure"
 description: "DDataStructure.numberInString construit une contrainte pour une représentation décimale de nombre."
 outline: [2, 3]
 pageClass: docs-layout-api

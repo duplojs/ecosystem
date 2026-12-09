@@ -1,5 +1,5 @@
 ---
-title: "DPattern.matchWithFactOtherwise | discriminer par identité"
+title: "DPattern.matchWithFactOtherwise - Référence API Pattern"
 description: "DPattern.matchWithFactOtherwise sélectionne des traitements pour une union de facts identifiés."
 outline: [2, 3]
 pageClass: docs-layout-api

@@ -1,6 +1,6 @@
 ---
-title: "DEither.unwrapLeftOrThrow | extraire un Left ou lever une exception"
-description: "DEither.unwrapLeftOrThrow extrait la valeur d’un `Left` ou lève une exception si l’entrée n’est pas un `Left`."
+title: "DEither.unwrapLeftOrThrow - Référence API Either"
+description: "DEither.unwrapLeftOrThrow extrait la valeur d’un Left ou lève une exception si l’entrée n’est pas un Left."
 outline: [2, 3]
 pageClass: docs-layout-api
 prev:

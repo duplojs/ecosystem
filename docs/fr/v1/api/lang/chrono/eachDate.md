@@ -1,6 +1,6 @@
 ---
-title: "DChrono.eachDate | référence API Chrono"
-description: "`DChrono.eachDate` produit une suite de dates entre deux bornes."
+title: "DChrono.eachDate - Référence API Chrono"
+description: "DChrono.eachDate produit une suite de dates entre deux bornes."
 outline: [2, 3]
 pageClass: docs-layout-api
 prev:

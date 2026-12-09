@@ -1,6 +1,6 @@
 ---
-title: "DCommon.loop | référence API Common"
-description: "DCommon.loop : Répète une fonction synchrone jusqu’à son signal de sortie."
+title: "DCommon.loop - Référence API Common"
+description: "DCommon.loop répète une fonction synchrone jusqu’à son signal de sortie."
 outline: [2, 3]
 pageClass: docs-layout-api
 prev:

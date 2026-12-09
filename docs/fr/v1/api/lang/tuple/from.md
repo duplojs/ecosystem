@@ -1,5 +1,5 @@
 ---
-title: "DTuple.from | construire un type de tuple"
+title: "DTuple.from - Référence API Tuple"
 description: "DTuple.from interprète les contraintes de longueur d’un tableau comme des positions de tuple."
 outline: [2, 3]
 pageClass: docs-layout-api

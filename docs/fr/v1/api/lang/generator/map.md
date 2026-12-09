@@ -1,5 +1,5 @@
 ---
-title: "DGenerator.map | transformer les valeurs"
+title: "DGenerator.map - Référence API Generator"
 description: "DGenerator.map transforme chaque valeur d’un itérable synchrone."
 outline: [2, 3]
 pageClass: docs-layout-api

@@ -1,5 +1,5 @@
 ---
-title: "DPath.createSegmentOrThrow | créer un chemin à partir d’un segment"
+title: "DPath.createSegmentOrThrow - Référence API Path"
 description: "DPath.createSegmentOrThrow normalise une chaîne et crée un chemin constitué d’un seul segment."
 outline: [2, 3]
 pageClass: docs-layout-api

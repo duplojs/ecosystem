@@ -1,6 +1,6 @@
 ---
-title: "DDataStructure.null | référence API DataStructure"
-description: "DDataStructure.null construit une structure décrivant la valeur `null`."
+title: "DDataStructure.null - Référence API DataStructure"
+description: "DDataStructure.null construit une structure décrivant la valeur null."
 outline: [2, 3]
 pageClass: docs-layout-api
 prev:

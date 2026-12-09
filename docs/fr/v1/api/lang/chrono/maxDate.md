@@ -1,6 +1,6 @@
 ---
-title: "DChrono.maxDate | référence API Chrono"
-description: "`DChrono.maxDate` retourne la date la plus récente d’un tableau."
+title: "DChrono.maxDate - Référence API Chrono"
+description: "DChrono.maxDate retourne la date la plus récente d’un tableau."
 outline: [2, 3]
 pageClass: docs-layout-api
 prev:

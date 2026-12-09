@@ -1,5 +1,5 @@
 ---
-title: "DArray.reverse | inverser un tableau"
+title: "DArray.reverse - Référence API Array"
 description: "DArray.reverse inverse l’ordre des éléments sans modifier le tableau d’origine."
 outline: [2, 3]
 pageClass: docs-layout-api

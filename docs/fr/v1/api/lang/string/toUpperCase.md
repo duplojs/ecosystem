@@ -1,5 +1,5 @@
 ---
-title: "DString.toUpperCase | référence API String"
+title: "DString.toUpperCase - Référence API String"
 description: "DString.toUpperCase convertit toute la chaîne en majuscules."
 outline: [2, 3]
 pageClass: docs-layout-api

@@ -1,5 +1,5 @@
 ---
-title: "DNumber.isStrictPositive | référence API Number"
+title: "DNumber.isStrictPositive - Référence API Number"
 description: "DNumber.isStrictPositive vérifie qu’un nombre est strictement positif."
 outline: [2, 3]
 pageClass: docs-layout-api

@@ -1,5 +1,5 @@
 ---
-title: "DChrono.now | crée l'instant courant"
+title: "DChrono.now - Référence API Chrono"
 description: "DChrono.now crée l'instant courant."
 outline: [2, 3]
 pageClass: docs-layout-api

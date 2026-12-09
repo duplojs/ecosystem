@@ -1,5 +1,5 @@
 ---
-title: "DCommon.createInterpolation | référence API Common"
+title: "DCommon.createInterpolation - Référence API Common"
 description: "DCommon.createInterpolation prépare un modèle textuel réutilisable."
 outline: [2, 3]
 pageClass: docs-layout-api

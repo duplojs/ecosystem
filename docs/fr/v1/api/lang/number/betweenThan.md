@@ -1,5 +1,5 @@
 ---
-title: "DNumber.betweenThan | référence API Number"
+title: "DNumber.betweenThan - Référence API Number"
 description: "DNumber.betweenThan vérifie qu’un nombre est strictement compris entre deux bornes."
 outline: [2, 3]
 pageClass: docs-layout-api

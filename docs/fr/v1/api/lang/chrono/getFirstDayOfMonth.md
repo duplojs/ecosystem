@@ -1,5 +1,5 @@
 ---
-title: "DChrono.getFirstDayOfMonth | référence API Chrono"
+title: "DChrono.getFirstDayOfMonth - Référence API Chrono"
 description: "DChrono.getFirstDayOfMonth retourne le début du mois UTC d’une date."
 outline: [2, 3]
 pageClass: docs-layout-api

@@ -1,5 +1,5 @@
 ---
-title: "NewType | identité métier et contraintes"
+title: "NewType - Référence API Modeling"
 description: "Définir et valider des valeurs métier avec DModeling.createNewType."
 outline: [2, 3]
 pageClass: docs-layout-api

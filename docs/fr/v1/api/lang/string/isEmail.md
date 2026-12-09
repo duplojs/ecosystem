@@ -1,5 +1,5 @@
 ---
-title: "DString.isEmail | référence API String"
+title: "DString.isEmail - Référence API String"
 description: "DString.isEmail vérifie qu’une chaîne respecte le format d’adresse e-mail reconnu."
 outline: [2, 3]
 pageClass: docs-layout-api

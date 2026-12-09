@@ -1,5 +1,5 @@
 ---
-title: "DString.repeat | référence API String"
+title: "DString.repeat - Référence API String"
 description: "DString.repeat répète une chaîne le nombre de fois demandé, sans séparateur."
 outline: [2, 3]
 pageClass: docs-layout-api

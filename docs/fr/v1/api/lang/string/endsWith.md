@@ -1,5 +1,5 @@
 ---
-title: "DString.endsWith | référence API String"
+title: "DString.endsWith - Référence API String"
 description: "DString.endsWith vérifie si une chaîne se termine par une sous-chaîne."
 outline: [2, 3]
 pageClass: docs-layout-api

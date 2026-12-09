@@ -1,5 +1,5 @@
 ---
-title: "DPath.createAbsoluteOrThrow | créer un chemin absolu"
+title: "DPath.createAbsoluteOrThrow - Référence API Path"
 description: "DPath.createAbsoluteOrThrow normalise une chaîne et crée un chemin absolu."
 outline: [2, 3]
 pageClass: docs-layout-api

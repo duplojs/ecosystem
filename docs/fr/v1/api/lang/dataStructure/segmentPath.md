@@ -1,5 +1,5 @@
 ---
-title: "DDataStructure.segmentPath | référence API DataStructure"
+title: "DDataStructure.segmentPath - Référence API DataStructure"
 description: "DDataStructure.segmentPath construit une contrainte pour un segment de chemin."
 outline: [2, 3]
 pageClass: docs-layout-api

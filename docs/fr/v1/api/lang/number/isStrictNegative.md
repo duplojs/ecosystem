@@ -1,5 +1,5 @@
 ---
-title: "DNumber.isStrictNegative | référence API Number"
+title: "DNumber.isStrictNegative - Référence API Number"
 description: "DNumber.isStrictNegative vérifie qu’un nombre est strictement négatif."
 outline: [2, 3]
 pageClass: docs-layout-api

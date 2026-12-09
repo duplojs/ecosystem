@@ -1,5 +1,5 @@
 ---
-title: "DNumber.isNotZero | référence API Number"
+title: "DNumber.isNotZero - Référence API Number"
 description: "DNumber.isNotZero vérifie qu’un nombre est différent de zéro."
 outline: [2, 3]
 pageClass: docs-layout-api

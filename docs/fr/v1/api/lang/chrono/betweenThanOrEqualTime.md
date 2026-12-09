@@ -1,5 +1,5 @@
 ---
-title: "DChrono.betweenThanOrEqualTime | référence API Chrono"
+title: "DChrono.betweenThanOrEqualTime - Référence API Chrono"
 description: "DChrono.betweenThanOrEqualTime vérifie si une durée est comprise entre deux bornes incluses."
 outline: [2, 3]
 pageClass: docs-layout-api

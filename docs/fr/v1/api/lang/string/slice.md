@@ -1,5 +1,5 @@
 ---
-title: "DString.slice | référence API String"
+title: "DString.slice - Référence API String"
 description: "DString.slice extrait une portion comprise entre deux index, avec la possibilité de compter depuis la fin."
 outline: [2, 3]
 pageClass: docs-layout-api

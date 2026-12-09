@@ -1,5 +1,5 @@
 ---
-title: "DDataStructure.notZero | référence API DataStructure"
+title: "DDataStructure.notZero - Référence API DataStructure"
 description: "DDataStructure.notZero construit une contrainte pour un nombre différent de zéro."
 outline: [2, 3]
 pageClass: docs-layout-api

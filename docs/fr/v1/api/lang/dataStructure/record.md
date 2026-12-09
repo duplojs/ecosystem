@@ -1,6 +1,6 @@
 ---
-title: "DDataStructure.record | référence API DataStructure"
-description: "DDataStructure.record : décrit un objet dont les noms de propriétés suivent une même structure de clé et dont les valeurs suivent une même structure."
+title: "DDataStructure.record - Référence API DataStructure"
+description: "DDataStructure.record décrit un objet dont les noms de propriétés suivent une même structure de clé et dont les valeurs suivent une même structure."
 outline: [2, 3]
 pageClass: docs-layout-api
 prev:

@@ -1,5 +1,5 @@
 ---
-title: "Flow : composer et contrôler un traitement | Invocation"
+title: "Flow - Référence API Invocation"
 description: "Composer des étapes synchrones et asynchrones et contrôler leur exécution avec DInvocation.flow."
 outline: [2, 3]
 pageClass: docs-layout-api

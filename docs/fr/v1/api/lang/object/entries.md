@@ -1,5 +1,5 @@
 ---
-title: "DObject.entries | référence API Object"
+title: "DObject.entries - Référence API Object"
 description: "DObject.entries transforme un objet en tableau d’entrées associant chaque clé à sa valeur."
 outline: [2, 3]
 pageClass: docs-layout-api

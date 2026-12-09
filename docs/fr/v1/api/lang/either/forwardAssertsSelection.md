@@ -1,5 +1,5 @@
 ---
-title: "DEither.forwardAssertsSelection | affirmer une sélection d’informations"
+title: "DEither.forwardAssertsSelection - Référence API Either"
 description: "DEither.forwardAssertsSelection retourne une entrée si son information est sélectionnée et lève une exception si elle ne l’est pas."
 outline: [2, 3]
 pageClass: docs-layout-api

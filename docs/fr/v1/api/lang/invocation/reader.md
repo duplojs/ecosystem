@@ -1,6 +1,6 @@
 ---
-title: "Reader : construire un traitement | Invocation"
-description: "Reader : construire un traitement avec DInvocation."
+title: "Reader - Référence API Invocation"
+description: "Un Reader décrit les dépendances nécessaires pour construire une valeur et la manière de la construire."
 outline: [2, 3]
 pageClass: docs-layout-api
 prev:

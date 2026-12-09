@@ -1,5 +1,5 @@
 ---
-title: "DPattern.match | sélectionner par motif"
+title: "DPattern.match - Référence API Pattern"
 description: "Sélectionner par motif avec DPattern.match."
 outline: [2, 3]
 pageClass: docs-layout-api

@@ -1,5 +1,5 @@
 ---
-title: "DObject.transformProperty | référence API Object"
+title: "DObject.transformProperty - Référence API Object"
 description: "DObject.transformProperty transforme une propriété d’un objet."
 outline: [2, 3]
 pageClass: docs-layout-api

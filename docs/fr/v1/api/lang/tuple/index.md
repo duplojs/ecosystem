@@ -1,5 +1,5 @@
 ---
-title: "Tuple | référence API Lang"
+title: "Tuple - Référence API de Lang"
 description: "Construire et transformer des tuples avec DTuple."
 outline: [2, 3]
 lastUpdated: false

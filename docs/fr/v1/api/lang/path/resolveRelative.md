@@ -1,5 +1,5 @@
 ---
-title: "DPath.resolveRelative | résoudre une suite de chemins"
+title: "DPath.resolveRelative - Référence API Path"
 description: "DPath.resolveRelative permet de résoudre une suite de chemins."
 outline: [2, 3]
 pageClass: docs-layout-api

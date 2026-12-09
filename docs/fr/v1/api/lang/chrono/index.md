@@ -1,5 +1,5 @@
 ---
-title: "Chrono | référence API Lang"
+title: "Chrono - Référence API de Lang"
 description: "Représenter, calculer et présenter les dates et les durées avec DChrono."
 outline: [2, 3]
 lastUpdated: false

@@ -1,6 +1,6 @@
 ---
-title: "DCommon.innerPipe | référence API Common"
-description: "DCommon.innerPipe : compose des transformations dans une fonction."
+title: "DCommon.innerPipe - Référence API Common"
+description: "DCommon.innerPipe compose des transformations dans une fonction."
 outline: [2, 3]
 pageClass: docs-layout-api
 prev:

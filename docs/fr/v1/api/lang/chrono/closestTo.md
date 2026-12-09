@@ -1,6 +1,6 @@
 ---
-title: "DChrono.closestTo | référence API Chrono"
-description: "`DChrono.closestTo` recherche la date la plus proche d’une date cible dans un itérable."
+title: "DChrono.closestTo - Référence API Chrono"
+description: "DChrono.closestTo recherche la date la plus proche d’une date cible dans un itérable."
 outline: [2, 3]
 pageClass: docs-layout-api
 prev:

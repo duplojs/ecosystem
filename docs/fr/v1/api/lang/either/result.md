@@ -1,5 +1,5 @@
 ---
-title: "DEither.result | créer un état contextualisé"
+title: "DEither.result - Référence API Either"
 description: "DEither.result crée un Result pour décrire un état sans décider s’il représente une réussite ou un échec."
 outline: [2, 3]
 pageClass: docs-layout-api

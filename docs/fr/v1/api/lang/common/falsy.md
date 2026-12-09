@@ -1,6 +1,6 @@
 ---
-title: "DCommon.falsy | référence API Common"
-description: "DCommon.falsy : teste si une valeur est considérée comme fausse par JavaScript."
+title: "DCommon.falsy - Référence API Common"
+description: "DCommon.falsy teste si une valeur est considérée comme fausse par JavaScript."
 outline: [2, 3]
 pageClass: docs-layout-api
 prev:

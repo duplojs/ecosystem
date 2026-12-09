@@ -1,5 +1,5 @@
 ---
-title: "DObject.deepOverride | référence API Object"
+title: "DObject.deepOverride - Référence API Object"
 description: "DObject.deepOverride remplace récursivement des valeurs dans un objet en conservant les propriétés imbriquées non fournies."
 outline: [2, 3]
 pageClass: docs-layout-api

@@ -1,5 +1,5 @@
 ---
-title: "DString.first | référence API String"
+title: "DString.first - Référence API String"
 description: "DString.first lit la première unité de code d’une chaîne."
 outline: [2, 3]
 pageClass: docs-layout-api

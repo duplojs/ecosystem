@@ -1,5 +1,5 @@
 ---
-title: "DArray.shift | retirer le premier élément"
+title: "DArray.shift - Référence API Array"
 description: "DArray.shift retire le premier élément du tableau."
 outline: [2, 3]
 pageClass: docs-layout-api

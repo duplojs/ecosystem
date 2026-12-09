@@ -1,5 +1,5 @@
 ---
-title: "DChrono.lessThanOrEqualTime | référence API Chrono"
+title: "DChrono.lessThanOrEqualTime - Référence API Chrono"
 description: "DChrono.lessThanOrEqualTime vérifie si une durée est inférieure ou égale à une durée de référence."
 outline: [2, 3]
 pageClass: docs-layout-api

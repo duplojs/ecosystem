@@ -1,5 +1,5 @@
 ---
-title: "DObject.isSimple | référence API Object"
+title: "DObject.isSimple - Référence API Object"
 description: "DObject.isSimple vérifie si un objet est simple d’un objet."
 outline: [2, 3]
 pageClass: docs-layout-api

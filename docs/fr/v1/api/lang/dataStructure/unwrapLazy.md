@@ -1,6 +1,6 @@
 ---
-title: "DDataStructure.unwrapLazy | référence API DataStructure"
-description: "DDataStructure.unwrapLazy : résout une structure différée et retourne la structure qu’elle contient."
+title: "DDataStructure.unwrapLazy - Référence API DataStructure"
+description: "DDataStructure.unwrapLazy résout une structure différée et retourne la structure qu’elle contient."
 outline: [2, 3]
 pageClass: docs-layout-api
 prev:

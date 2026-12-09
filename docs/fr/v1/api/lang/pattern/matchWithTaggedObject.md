@@ -1,5 +1,5 @@
 ---
-title: "DPattern.matchWithTaggedObject | discriminer par identité"
+title: "DPattern.matchWithTaggedObject - Référence API Pattern"
 description: "DPattern.matchWithTaggedObject sélectionne des traitements pour une union de tagged objects identifiés."
 outline: [2, 3]
 pageClass: docs-layout-api

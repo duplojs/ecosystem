@@ -1,5 +1,5 @@
 ---
-title: "DCommon.toNative | référence API Common"
+title: "DCommon.toNative - Référence API Common"
 description: "DCommon.toNative applique récursivement les méthodes toNative."
 outline: [2, 3]
 pageClass: docs-layout-api

@@ -1,5 +1,5 @@
 ---
-title: "DEither.unwrapSelectionOrThrow | extraire une sélection ou lever une exception"
+title: "DEither.unwrapSelectionOrThrow - Référence API Either"
 description: "DEither.unwrapSelectionOrThrow extrait la valeur d’un résultat retenu par une sélection ou lève une exception si l’entrée ne correspond pas."
 outline: [2, 3]
 pageClass: docs-layout-api

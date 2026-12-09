@@ -1,5 +1,5 @@
 ---
-title: "DPattern.otherwise | traiter les cas restants"
+title: "DPattern.otherwise - Référence API Pattern"
 description: "Terminer un traitement avec une branche de repli grâce à DPattern.otherwise."
 outline: [2, 3]
 pageClass: docs-layout-api

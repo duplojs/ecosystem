@@ -1,5 +1,5 @@
 ---
-title: "DChrono.yesterday | crée l'instant situé 24 heures avant l'instant courant"
+title: "DChrono.yesterday - Référence API Chrono"
 description: "DChrono.yesterday crée l'instant situé 24 heures avant l'instant courant."
 outline: [2, 3]
 pageClass: docs-layout-api

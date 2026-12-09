@@ -1,5 +1,5 @@
 ---
-title: "DPath.getBaseName | extraire le nom de base"
+title: "DPath.getBaseName - Référence API Path"
 description: "DPath.getBaseName extrait le dernier segment d’un chemin, éventuellement sans sa dernière extension."
 outline: [2, 3]
 pageClass: docs-layout-api

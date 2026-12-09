@@ -1,5 +1,5 @@
 ---
-title: "DObject.entry | référence API Object"
+title: "DObject.entry - Référence API Object"
 description: "DObject.entry construit un couple clé-valeur utilisable comme entrée d’objet."
 outline: [2, 3]
 pageClass: docs-layout-api

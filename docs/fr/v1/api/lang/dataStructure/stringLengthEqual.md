@@ -1,5 +1,5 @@
 ---
-title: "DDataStructure.stringLengthEqual | référence API DataStructure"
+title: "DDataStructure.stringLengthEqual - Référence API DataStructure"
 description: "DDataStructure.stringLengthEqual construit une contrainte pour une longueur exacte."
 outline: [2, 3]
 pageClass: docs-layout-api

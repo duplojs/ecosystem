@@ -1,5 +1,5 @@
 ---
-title: "DNumber.minOf | référence API Number"
+title: "DNumber.minOf - Référence API Number"
 description: "DNumber.minOf recherche le plus petit nombre d’un tableau non vide en parcourant ses éléments."
 outline: [2, 3]
 pageClass: docs-layout-api

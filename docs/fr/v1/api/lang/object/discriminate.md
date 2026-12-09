@@ -1,5 +1,5 @@
 ---
-title: "DObject.discriminate | référence API Object"
+title: "DObject.discriminate - Référence API Object"
 description: "DObject.discriminate teste et affine une propriété d’un objet."
 outline: [2, 3]
 pageClass: docs-layout-api

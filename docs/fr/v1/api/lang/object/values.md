@@ -1,5 +1,5 @@
 ---
-title: "DObject.values | référence API Object"
+title: "DObject.values - Référence API Object"
 description: "DObject.values retourne les valeurs des propriétés propres d’un objet."
 outline: [2, 3]
 pageClass: docs-layout-api

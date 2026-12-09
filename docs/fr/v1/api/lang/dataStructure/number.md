@@ -1,5 +1,5 @@
 ---
-title: "DDataStructure.number | référence API DataStructure"
+title: "DDataStructure.number - Référence API DataStructure"
 description: "DDataStructure.number construit une structure décrivant un nombre fini."
 outline: [2, 3]
 pageClass: docs-layout-api

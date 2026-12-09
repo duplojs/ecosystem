@@ -1,6 +1,6 @@
 ---
-title: "DDataStructure.arrayLengthEqual | référence API DataStructure"
-description: "`DDataStructure."
+title: "DDataStructure.arrayLengthEqual - Référence API DataStructure"
+description: "DDataStructure.arrayLengthEqual construit une contrainte qui exige exactement le nombre d’éléments indiqué."
 outline: [2, 3]
 pageClass: docs-layout-api
 prev:

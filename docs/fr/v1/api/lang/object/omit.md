@@ -1,5 +1,5 @@
 ---
-title: "DObject.omit | référence API Object"
+title: "DObject.omit - Référence API Object"
 description: "DObject.omit retire des propriétés d’un objet."
 outline: [2, 3]
 pageClass: docs-layout-api

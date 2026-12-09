@@ -1,5 +1,5 @@
 ---
-title: "DPath.resolveFrom | résoudre depuis une origine absolue"
+title: "DPath.resolveFrom - Référence API Path"
 description: "DPath.resolveFrom permet de résoudre depuis une origine absolue."
 outline: [2, 3]
 pageClass: docs-layout-api

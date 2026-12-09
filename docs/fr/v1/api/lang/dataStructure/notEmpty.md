@@ -1,5 +1,5 @@
 ---
-title: "DDataStructure.notEmpty | référence API DataStructure"
+title: "DDataStructure.notEmpty - Référence API DataStructure"
 description: "DDataStructure.notEmpty construit une contrainte pour une chaîne non vide."
 outline: [2, 3]
 pageClass: docs-layout-api

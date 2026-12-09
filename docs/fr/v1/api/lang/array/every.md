@@ -1,5 +1,5 @@
 ---
-title: "DArray.every | référence API Array"
+title: "DArray.every - Référence API Array"
 description: "DArray.every vérifie si tous les éléments d’un tableau satisfont un prédicat."
 outline: [2, 3]
 pageClass: docs-layout-api

@@ -1,6 +1,6 @@
 ---
-title: "DEither.unwrapOr | extraire avec une valeur de repli"
-description: "DEither.unwrapOr extrait la valeur d’un `Right` ou retourne une valeur de remplacement pour toute autre entrée."
+title: "DEither.unwrapOr - Référence API Either"
+description: "DEither.unwrapOr extrait la valeur d’un Right ou retourne une valeur de remplacement pour toute autre entrée."
 outline: [2, 3]
 pageClass: docs-layout-api
 prev:

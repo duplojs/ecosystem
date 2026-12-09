@@ -1,6 +1,6 @@
 ---
-title: "DCommon.toCurriedPredicate | référence API Common"
-description: "DCommon.toCurriedPredicate : adapte un prédicat de type non générique pour faciliter son inférence dans une composition."
+title: "DCommon.toCurriedPredicate - Référence API Common"
+description: "DCommon.toCurriedPredicate adapte un prédicat de type non générique pour faciliter son inférence dans une composition."
 outline: [2, 3]
 pageClass: docs-layout-api
 prev:

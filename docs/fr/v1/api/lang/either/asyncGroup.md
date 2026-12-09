@@ -1,5 +1,5 @@
 ---
-title: "DEither.asyncGroup | regrouper des résultats asynchrones"
+title: "DEither.asyncGroup - Référence API Either"
 description: "DEither.asyncGroup attend les résultats et retourne leurs valeurs ou le premier Left."
 outline: [2, 3]
 pageClass: docs-layout-api

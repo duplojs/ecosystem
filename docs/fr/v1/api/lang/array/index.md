@@ -1,5 +1,5 @@
 ---
-title: "Array | référence API Lang"
+title: "Array - Référence API de Lang"
 description: "Lire, vérifier et transformer les tableaux de @duplojs/lang avec DArray."
 outline: [2, 3]
 lastUpdated: false

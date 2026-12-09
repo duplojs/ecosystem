@@ -1,5 +1,5 @@
 ---
-title: "DString.isUrl | référence API String"
+title: "DString.isUrl - Référence API String"
 description: "DString.isUrl vérifie qu’une chaîne peut être analysée comme URL absolue."
 outline: [2, 3]
 pageClass: docs-layout-api

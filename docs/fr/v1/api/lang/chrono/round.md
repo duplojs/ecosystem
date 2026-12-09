@@ -1,5 +1,5 @@
 ---
-title: "DChrono.round | référence API Chrono"
+title: "DChrono.round - Référence API Chrono"
 description: "DChrono.round ramène une date au début d’une unité calendaire UTC."
 outline: [2, 3]
 pageClass: docs-layout-api

@@ -1,6 +1,6 @@
 ---
-title: "DCommon.justExec | référence API Common"
-description: "DCommon.justExec : exécute immédiatement une fonction sans argument."
+title: "DCommon.justExec - Référence API Common"
+description: "DCommon.justExec exécute immédiatement une fonction sans argument."
 outline: [2, 3]
 pageClass: docs-layout-api
 prev:

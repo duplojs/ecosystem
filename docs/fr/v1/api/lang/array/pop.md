@@ -1,5 +1,5 @@
 ---
-title: "DArray.pop | retirer le dernier élément"
+title: "DArray.pop - Référence API Array"
 description: "DArray.pop retire le dernier élément du tableau."
 outline: [2, 3]
 pageClass: docs-layout-api

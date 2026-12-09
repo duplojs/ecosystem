@@ -1,5 +1,5 @@
 ---
-title: "DString.trim | référence API String"
+title: "DString.trim - Référence API String"
 description: "DString.trim supprime les espaces blancs aux deux extrémités d’une chaîne."
 outline: [2, 3]
 pageClass: docs-layout-api

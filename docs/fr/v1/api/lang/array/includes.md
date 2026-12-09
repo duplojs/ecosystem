@@ -1,5 +1,5 @@
 ---
-title: "DArray.includes | référence API Array"
+title: "DArray.includes - Référence API Array"
 description: "DArray.includes vérifie si un tableau contient une valeur."
 outline: [2, 3]
 pageClass: docs-layout-api

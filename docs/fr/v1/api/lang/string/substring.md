@@ -1,5 +1,5 @@
 ---
-title: "DString.substring | référence API String"
+title: "DString.substring - Référence API String"
 description: "DString.substring extrait une portion entre deux index ou jusqu’à la fin de la chaîne."
 outline: [2, 3]
 pageClass: docs-layout-api

@@ -1,5 +1,5 @@
 ---
-title: "DNumber.greaterThan | référence API Number"
+title: "DNumber.greaterThan - Référence API Number"
 description: "DNumber.greaterThan vérifie qu’un nombre est strictement supérieur à une borne."
 outline: [2, 3]
 pageClass: docs-layout-api

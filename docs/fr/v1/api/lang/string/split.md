@@ -1,5 +1,5 @@
 ---
-title: "DString.split | référence API String"
+title: "DString.split - Référence API String"
 description: "DString.split découpe une chaîne à partir d’un séparateur et retourne les portions obtenues."
 outline: [2, 3]
 pageClass: docs-layout-api

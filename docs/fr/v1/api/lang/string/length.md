@@ -1,5 +1,5 @@
 ---
-title: "DString.length | référence API String"
+title: "DString.length - Référence API String"
 description: "DString.length retourne la longueur d’une chaîne en unités de code UTF-16."
 outline: [2, 3]
 pageClass: docs-layout-api

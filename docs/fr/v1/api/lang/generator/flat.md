@@ -1,5 +1,5 @@
 ---
-title: "DGenerator.flat | aplatir les itérables imbriqués"
+title: "DGenerator.flat - Référence API Generator"
 description: "DGenerator.flat aplatit les objets itérables imbriqués dans une séquence synchrone."
 outline: [2, 3]
 pageClass: docs-layout-api

@@ -1,6 +1,6 @@
 ---
-title: "DCommon.forward | référence API Common"
-description: "DCommon.forward : transmet une valeur inchangée."
+title: "DCommon.forward - Référence API Common"
+description: "DCommon.forward transmet une valeur inchangée."
 outline: [2, 3]
 pageClass: docs-layout-api
 prev:

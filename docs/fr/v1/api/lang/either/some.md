@@ -1,5 +1,5 @@
 ---
-title: "DEither.some | représenter une valeur présente"
+title: "DEither.some - Référence API Either"
 description: "DEither.some crée un Right qui représente une valeur présente dans un Maybe."
 outline: [2, 3]
 pageClass: docs-layout-api

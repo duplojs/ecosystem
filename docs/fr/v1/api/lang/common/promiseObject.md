@@ -1,5 +1,5 @@
 ---
-title: "DCommon.promiseObject | référence API Common"
+title: "DCommon.promiseObject - Référence API Common"
 description: "DCommon.promiseObject attend les propriétés d’un objet et reconstruit un objet contenant leurs valeurs résolues."
 outline: [2, 3]
 pageClass: docs-layout-api

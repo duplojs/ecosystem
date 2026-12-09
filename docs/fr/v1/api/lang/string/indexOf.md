@@ -1,5 +1,5 @@
 ---
-title: "DString.indexOf | référence API String"
+title: "DString.indexOf - Référence API String"
 description: "DString.indexOf recherche la première occurrence d’une sous-chaîne."
 outline: [2, 3]
 pageClass: docs-layout-api

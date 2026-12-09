@@ -1,6 +1,6 @@
 ---
-title: "DCommon.createConstraintFactory | référence API Common"
-description: "DCommon.createConstraintFactory crée une fonction de déclaration pour un type cible fixé. Chaque appel vérifie statiquement que son entrée prouve les contraintes de cette cible, puis conserve dans le résultat le type de l'entrée et le type cible."
+title: "DCommon.createConstraintFactory - Référence API Common"
+description: "DCommon.createConstraintFactory crée une fonction de déclaration qui vérifie statiquement les contraintes d’un type cible."
 outline: [2, 3]
 pageClass: docs-layout-api
 prev:

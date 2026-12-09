@@ -1,6 +1,6 @@
 ---
-title: "DChrono.sortDates | référence API Chrono"
-description: "`DChrono.sortDates` trie des dates par ordre croissant ou décroissant."
+title: "DChrono.sortDates - Référence API Chrono"
+description: "DChrono.sortDates trie des dates par ordre croissant ou décroissant."
 outline: [2, 3]
 pageClass: docs-layout-api
 prev:

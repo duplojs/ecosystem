@@ -1,6 +1,6 @@
 ---
-title: "DCommon.isType | référence API Common"
-description: "DCommon.isType : teste une catégorie de valeur et affine son type dans la branche positive."
+title: "DCommon.isType - Référence API Common"
+description: "DCommon.isType teste une catégorie de valeur et affine son type dans la branche positive."
 outline: [2, 3]
 pageClass: docs-layout-api
 prev:

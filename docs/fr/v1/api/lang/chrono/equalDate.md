@@ -1,5 +1,5 @@
 ---
-title: "DChrono.equalDate | référence API Chrono"
+title: "DChrono.equalDate - Référence API Chrono"
 description: "DChrono.equalDate vérifie si deux dates représentent le même instant."
 outline: [2, 3]
 pageClass: docs-layout-api

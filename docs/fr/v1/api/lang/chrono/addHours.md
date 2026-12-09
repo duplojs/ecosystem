@@ -1,6 +1,6 @@
 ---
-title: "DChrono.addHours | référence API Chrono"
-description: "DChrono.addHours ajoute un nombre de heures à une date."
+title: "DChrono.addHours - Référence API Chrono"
+description: "DChrono.addHours ajoute un nombre d’heures à une date."
 outline: [2, 3]
 pageClass: docs-layout-api
 prev:

@@ -1,5 +1,5 @@
 ---
-title: "DDataStructure.allowedCharacters | référence API DataStructure"
+title: "DDataStructure.allowedCharacters - Référence API DataStructure"
 description: "DDataStructure.allowedCharacters construit une contrainte pour des plages de caractères autorisés."
 outline: [2, 3]
 pageClass: docs-layout-api

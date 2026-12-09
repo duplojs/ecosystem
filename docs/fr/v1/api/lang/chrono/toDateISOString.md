@@ -1,5 +1,5 @@
 ---
-title: "DChrono.toDateISOString | référence API Chrono"
+title: "DChrono.toDateISOString - Référence API Chrono"
 description: "DChrono.toDateISOString convertit une date Chrono en chaîne ISO UTC."
 outline: [2, 3]
 pageClass: docs-layout-api

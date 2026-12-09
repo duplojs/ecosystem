@@ -1,5 +1,5 @@
 ---
-title: "DChrono.getLastDayOfWeek | référence API Chrono"
+title: "DChrono.getLastDayOfWeek - Référence API Chrono"
 description: "DChrono.getLastDayOfWeek retourne la fin de la semaine UTC d’une date."
 outline: [2, 3]
 pageClass: docs-layout-api

@@ -1,6 +1,6 @@
 ---
-title: "DCommon.and | référence API Common"
-description: "DCommon.and : combine au moins deux prédicats qui doivent tous accepter la même valeur."
+title: "DCommon.and - Référence API Common"
+description: "DCommon.and combine au moins deux prédicats qui doivent tous accepter la même valeur."
 outline: [2, 3]
 pageClass: docs-layout-api
 prev:

@@ -1,5 +1,5 @@
 ---
-title: "DEither.asyncSafeCallback | capturer les exceptions asynchrones"
+title: "DEither.asyncSafeCallback - Référence API Either"
 description: "DEither.asyncSafeCallback adapte une callback ou une promesse en promesse de résultat explicite."
 outline: [2, 3]
 pageClass: docs-layout-api

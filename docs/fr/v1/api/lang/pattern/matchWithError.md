@@ -1,5 +1,5 @@
 ---
-title: "DPattern.matchWithError | discriminer par identité"
+title: "DPattern.matchWithError - Référence API Pattern"
 description: "DPattern.matchWithError sélectionne des traitements pour une union d’erreurs DuploJS identifiées."
 outline: [2, 3]
 pageClass: docs-layout-api

@@ -1,5 +1,5 @@
 ---
-title: "DString.shift | référence API String"
+title: "DString.shift - Référence API String"
 description: "DString.shift retire la première unité de code d’une chaîne."
 outline: [2, 3]
 pageClass: docs-layout-api

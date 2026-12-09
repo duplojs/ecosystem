@@ -1,5 +1,5 @@
 ---
-title: "DObject.countKeys | référence API Object"
+title: "DObject.countKeys - Référence API Object"
 description: "DObject.countKeys compte les propriétés propres énumérables d’un objet."
 outline: [2, 3]
 pageClass: docs-layout-api

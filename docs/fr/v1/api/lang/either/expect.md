@@ -1,5 +1,5 @@
 ---
-title: "DEither.expect | vérifier le type d’un résultat"
+title: "DEither.expect - Référence API Either"
 description: "DEither.expect vérifie la compatibilité d’un résultat avec un type Either attendu."
 outline: [2, 3]
 pageClass: docs-layout-api

@@ -1,6 +1,6 @@
 ---
-title: "DGenerator.loopAccumulator | produire une séquence avec état"
-description: "Découvrez le fonctionnement et les usages de DGenerator.loopAccumulator."
+title: "DGenerator.loopAccumulator - Référence API Generator"
+description: "DGenerator.loopAccumulator produit une séquence synchrone en conservant un état entre les tours."
 outline: [2, 3]
 pageClass: docs-layout-api
 prev:

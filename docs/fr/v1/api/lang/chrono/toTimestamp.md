@@ -1,5 +1,5 @@
 ---
-title: "DChrono.toTimestamp | référence API Chrono"
+title: "DChrono.toTimestamp - Référence API Chrono"
 description: "DChrono.toTimestamp lit le timestamp Unix d’une date Chrono."
 outline: [2, 3]
 pageClass: docs-layout-api

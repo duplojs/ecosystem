@@ -1,5 +1,5 @@
 ---
-title: "DPattern.matchWithStringOtherwise | traiter certains littéraux"
+title: "DPattern.matchWithStringOtherwise - Référence API Pattern"
 description: "DPattern.matchWithStringOtherwise permet de traiter certains littéraux parmi des chaînes littérales."
 outline: [2, 3]
 pageClass: docs-layout-api

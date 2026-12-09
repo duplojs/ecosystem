@@ -1,5 +1,5 @@
 ---
-title: "DCommon.transformer | référence API Common"
+title: "DCommon.transformer - Référence API Common"
 description: "DCommon.transformer applique une méthode nommée dans une structure imbriquée."
 outline: [2, 3]
 pageClass: docs-layout-api

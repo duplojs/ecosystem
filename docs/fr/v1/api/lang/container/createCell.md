@@ -1,5 +1,5 @@
 ---
-title: "DContainer.createCell | conserver une valeur remplaçable"
+title: "DContainer.createCell - Référence API Container"
 description: "DContainer.createCell permet de conserver une valeur remplaçable."
 outline: [2, 3]
 pageClass: docs-layout-api

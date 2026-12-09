@@ -1,5 +1,5 @@
 ---
-title: "DDataStructure.safe | référence API DataStructure"
+title: "DDataStructure.safe - Référence API DataStructure"
 description: "DDataStructure.safe construit une contrainte pour un nombre fini strictement compris entre les bornes de précision sûre."
 outline: [2, 3]
 pageClass: docs-layout-api

@@ -1,6 +1,6 @@
 ---
-title: "DPrinter.colorized | colorer du texte"
-description: "`DPrinter.colorized` entoure une chaîne de codes ANSI pour demander son affichage dans une couleur donnée."
+title: "DPrinter.colorized - Référence API Printer"
+description: "DPrinter.colorized entoure une chaîne de codes ANSI pour demander son affichage dans une couleur donnée."
 outline: [2, 3]
 pageClass: docs-layout-api
 prev:

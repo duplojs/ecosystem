@@ -1,5 +1,5 @@
 ---
-title: "DChrono.addMilliseconds | référence API Chrono"
+title: "DChrono.addMilliseconds - Référence API Chrono"
 description: "DChrono.addMilliseconds ajoute un nombre de millisecondes à une date."
 outline: [2, 3]
 pageClass: docs-layout-api

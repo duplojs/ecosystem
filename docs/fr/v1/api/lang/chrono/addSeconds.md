@@ -1,5 +1,5 @@
 ---
-title: "DChrono.addSeconds | référence API Chrono"
+title: "DChrono.addSeconds - Référence API Chrono"
 description: "DChrono.addSeconds ajoute un nombre de secondes à une date."
 outline: [2, 3]
 pageClass: docs-layout-api

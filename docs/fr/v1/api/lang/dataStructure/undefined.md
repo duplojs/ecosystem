@@ -1,6 +1,6 @@
 ---
-title: "DDataStructure.undefined | référence API DataStructure"
-description: "DDataStructure.undefined construit une structure décrivant la valeur `undefined`."
+title: "DDataStructure.undefined - Référence API DataStructure"
+description: "DDataStructure.undefined construit une structure décrivant la valeur undefined."
 outline: [2, 3]
 pageClass: docs-layout-api
 prev:

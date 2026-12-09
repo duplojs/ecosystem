@@ -1,5 +1,5 @@
 ---
-title: "DString.isTrimmed | référence API String"
+title: "DString.isTrimmed - Référence API String"
 description: "DString.isTrimmed vérifie qu’une chaîne ne possède aucun blanc à ses extrémités."
 outline: [2, 3]
 pageClass: docs-layout-api

@@ -1,5 +1,5 @@
 ---
-title: "DChrono.isDate | reconnaît une date Chrono"
+title: "DChrono.isDate - Référence API Chrono"
 description: "DChrono.isDate reconnaît une date Chrono."
 outline: [2, 3]
 pageClass: docs-layout-api

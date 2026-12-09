@@ -1,5 +1,5 @@
 ---
-title: "DDataStructure.typeIdentifier | référence API DataStructure"
+title: "DDataStructure.typeIdentifier - Référence API DataStructure"
 description: "Identifier un type DataStructure par son kind avec DDataStructure.typeIdentifier."
 outline: [2, 3]
 pageClass: docs-layout-api

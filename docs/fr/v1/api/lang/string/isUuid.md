@@ -1,5 +1,5 @@
 ---
-title: "DString.isUuid | référence API String"
+title: "DString.isUuid - Référence API String"
 description: "DString.isUuid vérifie qu’une chaîne respecte le format UUID pris en charge."
 outline: [2, 3]
 pageClass: docs-layout-api

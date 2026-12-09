@@ -1,5 +1,5 @@
 ---
-title: "DCommon.promiseAll | référence API Common"
+title: "DCommon.promiseAll - Référence API Common"
 description: "DCommon.promiseAll attend les valeurs d’un tuple ou d’un itérable et conserve les types de chaque position d’un tuple."
 outline: [2, 3]
 pageClass: docs-layout-api

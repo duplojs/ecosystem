@@ -1,5 +1,5 @@
 ---
-title: "DNumber.max | référence API Number"
+title: "DNumber.max - Référence API Number"
 description: "DNumber.max retourne le plus grand nombre d’un tableau non vide avec Math.max."
 outline: [2, 3]
 pageClass: docs-layout-api

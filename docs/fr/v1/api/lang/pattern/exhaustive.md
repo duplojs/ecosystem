@@ -1,5 +1,5 @@
 ---
-title: "DPattern.exhaustive | terminer un traitement exhaustif"
+title: "DPattern.exhaustive - Référence API Pattern"
 description: "Vérifier la couverture de tous les cas et extraire le résultat avec DPattern.exhaustive."
 outline: [2, 3]
 pageClass: docs-layout-api

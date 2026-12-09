@@ -1,5 +1,5 @@
 ---
-title: "DString.isKeyof | référence API String"
+title: "DString.isKeyof - Référence API String"
 description: "DString.isKeyof vérifie qu’une clé est présente dans un objet."
 outline: [2, 3]
 pageClass: docs-layout-api

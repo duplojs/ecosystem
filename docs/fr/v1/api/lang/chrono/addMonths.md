@@ -1,5 +1,5 @@
 ---
-title: "DChrono.addMonths | référence API Chrono"
+title: "DChrono.addMonths - Référence API Chrono"
 description: "DChrono.addMonths ajoute un nombre de mois à une date."
 outline: [2, 3]
 pageClass: docs-layout-api

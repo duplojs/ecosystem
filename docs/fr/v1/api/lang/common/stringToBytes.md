@@ -1,5 +1,5 @@
 ---
-title: "DCommon.stringToBytes | référence API Common"
+title: "DCommon.stringToBytes - Référence API Common"
 description: "DCommon.stringToBytes convertit une quantité textuelle en octets."
 outline: [2, 3]
 pageClass: docs-layout-api

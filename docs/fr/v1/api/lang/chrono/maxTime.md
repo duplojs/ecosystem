@@ -1,6 +1,6 @@
 ---
-title: "DChrono.maxTime | référence API Chrono"
-description: "`DChrono.maxTime` retourne la durée la plus longue d’un tableau."
+title: "DChrono.maxTime - Référence API Chrono"
+description: "DChrono.maxTime retourne la durée la plus longue d’un tableau."
 outline: [2, 3]
 pageClass: docs-layout-api
 prev:

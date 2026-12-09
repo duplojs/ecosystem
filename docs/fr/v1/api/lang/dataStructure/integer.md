@@ -1,5 +1,5 @@
 ---
-title: "DDataStructure.integer | référence API DataStructure"
+title: "DDataStructure.integer - Référence API DataStructure"
 description: "DDataStructure.integer construit une contrainte pour un nombre entier."
 outline: [2, 3]
 pageClass: docs-layout-api

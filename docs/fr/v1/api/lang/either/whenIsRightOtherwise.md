@@ -1,6 +1,6 @@
 ---
-title: "DEither.whenIsRightOtherwise | traiter un Right ou une autre entrée"
-description: "DEither.whenIsRightOtherwise applique une callback à la valeur d’un `Right` ou une callback de repli à l’entrée entière."
+title: "DEither.whenIsRightOtherwise - Référence API Either"
+description: "DEither.whenIsRightOtherwise applique une callback à la valeur d’un Right ou une callback de repli à l’entrée entière."
 outline: [2, 3]
 pageClass: docs-layout-api
 prev:

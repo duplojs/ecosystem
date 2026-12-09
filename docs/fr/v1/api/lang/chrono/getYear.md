@@ -1,5 +1,5 @@
 ---
-title: "DChrono.getYear | référence API Chrono"
+title: "DChrono.getYear - Référence API Chrono"
 description: "DChrono.getYear lit l’année d’une date."
 outline: [2, 3]
 pageClass: docs-layout-api

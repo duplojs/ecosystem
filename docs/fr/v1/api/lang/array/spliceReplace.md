@@ -1,5 +1,5 @@
 ---
-title: "DArray.spliceReplace | remplace une portion à partir d’un index"
+title: "DArray.spliceReplace - Référence API Array"
 description: "DArray.spliceReplace remplace une portion à partir d’un index."
 outline: [2, 3]
 pageClass: docs-layout-api

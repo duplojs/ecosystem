@@ -1,5 +1,5 @@
 ---
-title: "DEither.hasInformation | tester les informations d’un résultat"
+title: "DEither.hasInformation - Référence API Either"
 description: "DEither.hasInformation teste si un résultat porte l’une des informations indiquées et affine son type."
 outline: [2, 3]
 pageClass: docs-layout-api

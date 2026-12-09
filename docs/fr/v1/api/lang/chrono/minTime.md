@@ -1,6 +1,6 @@
 ---
-title: "DChrono.minTime | référence API Chrono"
-description: "`DChrono.minTime` retourne la durée la plus courte d’un tableau."
+title: "DChrono.minTime - Référence API Chrono"
+description: "DChrono.minTime retourne la durée la plus courte d’un tableau."
 outline: [2, 3]
 pageClass: docs-layout-api
 prev:

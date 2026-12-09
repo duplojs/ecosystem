@@ -1,5 +1,5 @@
 ---
-title: "DChrono.getDayOfYear | référence API Chrono"
+title: "DChrono.getDayOfYear - Référence API Chrono"
 description: "DChrono.getDayOfYear lit le numéro du jour dans l’année."
 outline: [2, 3]
 pageClass: docs-layout-api

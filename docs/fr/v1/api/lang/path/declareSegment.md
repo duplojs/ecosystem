@@ -1,5 +1,5 @@
 ---
-title: "DPath.declareSegment | déclarer un segment connu"
+title: "DPath.declareSegment - Référence API Path"
 description: "DPath.declareSegment déclare un littéral valide comme segment unique."
 outline: [2, 3]
 pageClass: docs-layout-api

@@ -1,6 +1,6 @@
 ---
-title: "DCommon.cast | référence API Common"
-description: "DCommon.cast adapte une valeur au type attendu lorsque sa valeur littérale ou ses contraintes existantes permettent à TypeScript de démontrer la compatibilité. Il utilise notamment les implications entre contraintes que TypeScript ne déduit pas seul."
+title: "DCommon.cast - Référence API Common"
+description: "DCommon.cast adapte une valeur au type attendu lorsque ses contraintes permettent de démontrer sa compatibilité."
 outline: [2, 3]
 pageClass: docs-layout-api
 prev:

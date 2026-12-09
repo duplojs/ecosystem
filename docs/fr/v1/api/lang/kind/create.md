@@ -1,6 +1,6 @@
 ---
-title: "DKind.create | Créer un gestionnaire pour associer un kind et sa valeur à un objet"
-description: "Créer un gestionnaire pour associer un kind et sa valeur à un objet."
+title: "DKind.create - Référence API Kind"
+description: "DKind.create crée un gestionnaire pour associer un kind et sa valeur à un objet."
 outline: [2, 3]
 pageClass: docs-layout-api
 prev:

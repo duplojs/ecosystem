@@ -1,5 +1,5 @@
 ---
-title: "Step : suspendre et reprendre un traitement | Invocation"
+title: "Step - Référence API Invocation"
 description: "Confier une donnée et une continuation à une couche appelante avec DInvocation.createStep."
 outline: [2, 3]
 pageClass: docs-layout-api

@@ -1,6 +1,6 @@
 ---
-title: "DPrinter.renderLine | assembler des éléments sur une ligne"
-description: "`DPrinter.renderLine` assemble des valeurs avec un séparateur configurable et peut indenter le début du texte."
+title: "DPrinter.renderLine - Référence API Printer"
+description: "DPrinter.renderLine assemble des valeurs avec un séparateur configurable et peut indenter le début du texte."
 outline: [2, 3]
 pageClass: docs-layout-api
 prev:

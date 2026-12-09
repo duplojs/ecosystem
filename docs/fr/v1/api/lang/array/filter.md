@@ -1,5 +1,5 @@
 ---
-title: "DArray.filter | référence API Array"
+title: "DArray.filter - Référence API Array"
 description: "DArray.filter filtre les éléments selon un prédicat."
 outline: [2, 3]
 pageClass: docs-layout-api

@@ -1,6 +1,6 @@
 ---
-title: "DDataStructure.required | référence API DataStructure"
-description: "DDataStructure.required : Construit une structure objet dont les propriétés immédiates ne sont plus optionnelles lorsque leur structure propose une alternative `undefined`."
+title: "DDataStructure.required - Référence API DataStructure"
+description: "DDataStructure.required construit une structure objet dont les propriétés immédiates ne sont plus optionnelles lorsque leur structure propose une alternative undefined."
 outline: [2, 3]
 pageClass: docs-layout-api
 prev:

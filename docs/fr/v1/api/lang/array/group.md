@@ -1,5 +1,5 @@
 ---
-title: "DArray.group | regrouper les valeurs d’un tableau"
+title: "DArray.group - Référence API Array"
 description: "DArray.group répartit les valeurs d’un tableau dans des groupes nommés."
 outline: [2, 3]
 pageClass: docs-layout-api

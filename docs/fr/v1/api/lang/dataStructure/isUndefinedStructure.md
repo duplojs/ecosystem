@@ -1,6 +1,6 @@
 ---
-title: "DDataStructure.isUndefinedStructure | référence API DataStructure"
-description: "DDataStructure.isUndefinedStructure : Détecte une structure de type dont le type est `undefined`."
+title: "DDataStructure.isUndefinedStructure - Référence API DataStructure"
+description: "DDataStructure.isUndefinedStructure détecte une structure de type dont le type est undefined."
 outline: [2, 3]
 pageClass: docs-layout-api
 prev:

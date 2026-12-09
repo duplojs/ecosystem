@@ -1,5 +1,5 @@
 ---
-title: "DChrono.isTime | reconnaît une durée Chrono"
+title: "DChrono.isTime - Référence API Chrono"
 description: "DChrono.isTime reconnaît une durée Chrono."
 outline: [2, 3]
 pageClass: docs-layout-api

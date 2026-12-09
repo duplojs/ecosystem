@@ -1,5 +1,5 @@
 ---
-title: "DArray.findAndSpliceDelete | supprime une portion à partir du premier élément qui satisfait un prédicat"
+title: "DArray.findAndSpliceDelete - Référence API Array"
 description: "DArray.findAndSpliceDelete supprime une portion à partir du premier élément qui satisfait un prédicat."
 outline: [2, 3]
 pageClass: docs-layout-api

@@ -1,5 +1,5 @@
 ---
-title: "DString.toLowerCase | référence API String"
+title: "DString.toLowerCase - Référence API String"
 description: "DString.toLowerCase convertit toute la chaîne en minuscules."
 outline: [2, 3]
 pageClass: docs-layout-api

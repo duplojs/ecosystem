@@ -1,5 +1,5 @@
 ---
-title: "DString.uncapitalize | référence API String"
+title: "DString.uncapitalize - Référence API String"
 description: "DString.uncapitalize met en minuscule le premier caractère."
 outline: [2, 3]
 pageClass: docs-layout-api

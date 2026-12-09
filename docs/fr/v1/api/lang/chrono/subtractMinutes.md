@@ -1,5 +1,5 @@
 ---
-title: "DChrono.subtractMinutes | référence API Chrono"
+title: "DChrono.subtractMinutes - Référence API Chrono"
 description: "DChrono.subtractMinutes soustrait un nombre de minutes à une date."
 outline: [2, 3]
 pageClass: docs-layout-api

@@ -1,5 +1,5 @@
 ---
-title: "DChrono.toNative | référence API Chrono"
+title: "DChrono.toNative - Référence API Chrono"
 description: "DChrono.toNative convertit une valeur Chrono vers une représentation JavaScript native."
 outline: [2, 3]
 pageClass: docs-layout-api

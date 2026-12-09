@@ -1,5 +1,5 @@
 ---
-title: "DEither.rightAsyncPipe | enchaîner des traitements asynchrones"
+title: "DEither.rightAsyncPipe - Référence API Either"
 description: "DEither.rightAsyncPipe attend chaque étape et propage le premier Left."
 outline: [2, 3]
 pageClass: docs-layout-api

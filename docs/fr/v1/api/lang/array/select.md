@@ -1,5 +1,5 @@
 ---
-title: "DArray.select | référence API Array"
+title: "DArray.select - Référence API Array"
 description: "DArray.select sélectionne et transforme certains éléments en une seule passe."
 outline: [2, 3]
 pageClass: docs-layout-api

@@ -1,6 +1,6 @@
 ---
-title: "DGenerator.asyncLoop | produire une séquence asynchrone"
-description: "Découvrez le fonctionnement et les usages de DGenerator.asyncLoop."
+title: "DGenerator.asyncLoop - Référence API Generator"
+description: "DGenerator.asyncLoop crée une séquence asynchrone à la demande."
 outline: [2, 3]
 pageClass: docs-layout-api
 prev:

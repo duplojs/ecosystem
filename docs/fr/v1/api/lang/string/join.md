@@ -1,5 +1,5 @@
 ---
-title: "DString.join | référence API String"
+title: "DString.join - Référence API String"
 description: "DString.join assemble les chaînes d’un tableau en insérant un séparateur entre chaque paire d’éléments."
 outline: [2, 3]
 pageClass: docs-layout-api

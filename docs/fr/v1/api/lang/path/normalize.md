@@ -1,5 +1,5 @@
 ---
-title: "DPath.normalize | normaliser une représentation de chemin"
+title: "DPath.normalize - Référence API Path"
 description: "DPath.normalize normalise une chaîne en chemin Unix, sans accéder au système de fichiers."
 outline: [2, 3]
 pageClass: docs-layout-api

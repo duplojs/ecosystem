@@ -1,6 +1,6 @@
 ---
-title: "DGenerator.createExternalAsyncGenerator | attendre une valeur externe"
-description: "Découvrez le fonctionnement et les usages de DGenerator.createExternalAsyncGenerator."
+title: "DGenerator.createExternalAsyncGenerator - Référence API Generator"
+description: "DGenerator.createExternalAsyncGenerator crée un générateur asynchrone qui attend une valeur ou un signal de fin fourni par un producteur extérieur."
 outline: [2, 3]
 pageClass: docs-layout-api
 prev:

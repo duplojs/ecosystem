@@ -1,5 +1,5 @@
 ---
-title: "DArray.some | référence API Array"
+title: "DArray.some - Référence API Array"
 description: "DArray.some vérifie si au moins un élément d’un tableau satisfait un prédicat."
 outline: [2, 3]
 pageClass: docs-layout-api

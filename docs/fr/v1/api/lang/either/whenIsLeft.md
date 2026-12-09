@@ -1,6 +1,6 @@
 ---
-title: "DEither.whenIsLeft | traiter un Left"
-description: "DEither.whenIsLeft applique une callback à la valeur d’un `Left` et transmet les autres entrées inchangées."
+title: "DEither.whenIsLeft - Référence API Either"
+description: "DEither.whenIsLeft applique une callback à la valeur d’un Left et transmet les autres entrées inchangées."
 outline: [2, 3]
 pageClass: docs-layout-api
 prev:

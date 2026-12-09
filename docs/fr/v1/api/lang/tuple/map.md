@@ -1,5 +1,5 @@
 ---
-title: "DTuple.map | transformer un tuple"
+title: "DTuple.map - Référence API Tuple"
 description: "DTuple.map transforme les éléments d’un tuple non vide en conservant sa structure."
 outline: [2, 3]
 pageClass: docs-layout-api

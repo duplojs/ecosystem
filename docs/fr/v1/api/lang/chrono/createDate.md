@@ -1,5 +1,5 @@
 ---
-title: "DChrono.createDate | crée une date"
+title: "DChrono.createDate - Référence API Chrono"
 description: "DChrono.createDate crée une date."
 outline: [2, 3]
 pageClass: docs-layout-api

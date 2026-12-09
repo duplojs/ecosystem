@@ -1,5 +1,5 @@
 ---
-title: "DString.lastIndexOf | référence API String"
+title: "DString.lastIndexOf - Référence API String"
 description: "DString.lastIndexOf recherche la dernière occurrence d’une sous-chaîne."
 outline: [2, 3]
 pageClass: docs-layout-api

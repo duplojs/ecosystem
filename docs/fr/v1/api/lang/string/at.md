@@ -1,5 +1,5 @@
 ---
-title: "DString.at | référence API String"
+title: "DString.at - Référence API String"
 description: "DString.at lit l’unité de code située à un index dans une chaîne."
 outline: [2, 3]
 pageClass: docs-layout-api

@@ -1,5 +1,5 @@
 ---
-title: "DObject.getDeepProperty | référence API Object"
+title: "DObject.getDeepProperty - Référence API Object"
 description: "DObject.getDeepProperty lit une propriété à partir d’un chemin typé."
 outline: [2, 3]
 pageClass: docs-layout-api

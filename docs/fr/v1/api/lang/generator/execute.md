@@ -1,5 +1,5 @@
 ---
-title: "DGenerator.execute | consommer une séquence"
+title: "DGenerator.execute - Référence API Generator"
 description: "DGenerator.execute consomme un itérable sans conserver ses valeurs."
 outline: [2, 3]
 pageClass: docs-layout-api

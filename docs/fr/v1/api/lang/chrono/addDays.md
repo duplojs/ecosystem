@@ -1,5 +1,5 @@
 ---
-title: "DChrono.addDays | référence API Chrono"
+title: "DChrono.addDays - Référence API Chrono"
 description: "DChrono.addDays ajoute un nombre de jours à une date."
 outline: [2, 3]
 pageClass: docs-layout-api

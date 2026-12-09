@@ -1,6 +1,6 @@
 ---
-title: "DCommon.asyncLoop | référence API Common"
-description: "DCommon.asyncLoop : Répète une fonction asynchrone jusqu’à son signal de sortie."
+title: "DCommon.asyncLoop - Référence API Common"
+description: "DCommon.asyncLoop répète une fonction asynchrone jusqu’à son signal de sortie."
 outline: [2, 3]
 pageClass: docs-layout-api
 prev:

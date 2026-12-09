@@ -1,5 +1,5 @@
 ---
-title: "DObject.getProperty | référence API Object"
+title: "DObject.getProperty - Référence API Object"
 description: "DObject.getProperty lit une propriété directe d’un objet."
 outline: [2, 3]
 pageClass: docs-layout-api

@@ -1,5 +1,5 @@
 ---
-title: "DEither.matchInformationCombinationOtherwise | traiter des combinaisons avec un repli"
+title: "DEither.matchInformationCombinationOtherwise - Référence API Either"
 description: "DEither.matchInformationCombinationOtherwise choisit une callback pour certaines combinaisons d’informations et applique un traitement de repli aux autres."
 outline: [2, 3]
 pageClass: docs-layout-api

@@ -1,5 +1,5 @@
 ---
-title: "DPath.createSegment | créer un chemin à partir d’un segment"
+title: "DPath.createSegment - Référence API Path"
 description: "DPath.createSegment normalise une chaîne et crée un chemin constitué d’un seul segment."
 outline: [2, 3]
 pageClass: docs-layout-api

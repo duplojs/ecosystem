@@ -1,5 +1,5 @@
 ---
-title: "DArray.find | référence API Array"
+title: "DArray.find - Référence API Array"
 description: "DArray.find recherche le premier élément qui satisfait un prédicat."
 outline: [2, 3]
 pageClass: docs-layout-api

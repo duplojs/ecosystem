@@ -1,5 +1,5 @@
 ---
-title: "DPattern.matchWithString | traiter chaque littéral"
+title: "DPattern.matchWithString - Référence API Pattern"
 description: "DPattern.matchWithString permet de traiter chaque littéral parmi des chaînes littérales."
 outline: [2, 3]
 pageClass: docs-layout-api

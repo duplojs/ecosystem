@@ -1,5 +1,5 @@
 ---
-title: "DArray.lastIndexOf | référence API Array"
+title: "DArray.lastIndexOf - Référence API Array"
 description: "DArray.lastIndexOf recherche le index de la dernière occurrence d’une valeur."
 outline: [2, 3]
 pageClass: docs-layout-api

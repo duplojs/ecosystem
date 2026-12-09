@@ -1,5 +1,5 @@
 ---
-title: "DCommon.callThen | référence API Common"
+title: "DCommon.callThen - Référence API Common"
 description: "DCommon.callThen applique une transformation à une valeur immédiate ou à une promesse, avec une gestion optionnelle des erreurs."
 outline: [2, 3]
 pageClass: docs-layout-api

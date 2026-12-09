@@ -1,5 +1,5 @@
 ---
-title: "DString.extractAll | référence API String"
+title: "DString.extractAll - Référence API String"
 description: "DString.extractAll produit les correspondances d’une expression régulière globale."
 outline: [2, 3]
 pageClass: docs-layout-api

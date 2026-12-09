@@ -1,5 +1,5 @@
 ---
-title: "DString.startsWith | référence API String"
+title: "DString.startsWith - Référence API String"
 description: "DString.startsWith vérifie si une chaîne commence par une sous-chaîne."
 outline: [2, 3]
 pageClass: docs-layout-api

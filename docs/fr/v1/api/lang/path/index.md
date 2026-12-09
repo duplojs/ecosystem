@@ -1,5 +1,5 @@
 ---
-title: "Path | référence API Lang"
+title: "Path - Référence API de Lang"
 description: "Créer, vérifier et manipuler des chemins Unix typés avec DPath."
 outline: [2, 3]
 lastUpdated: false

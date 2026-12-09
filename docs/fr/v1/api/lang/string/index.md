@@ -1,5 +1,5 @@
 ---
-title: "String | référence API Lang"
+title: "String - Référence API de Lang"
 description: "Lire, vérifier et transformer les chaînes de caractères de @duplojs/lang avec DString."
 outline: [2, 3]
 lastUpdated: false

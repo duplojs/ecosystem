@@ -1,5 +1,5 @@
 ---
-title: "DPath.computeRelative | calculer un chemin relatif"
+title: "DPath.computeRelative - Référence API Path"
 description: "DPath.computeRelative permet de calculer un chemin relatif."
 outline: [2, 3]
 pageClass: docs-layout-api

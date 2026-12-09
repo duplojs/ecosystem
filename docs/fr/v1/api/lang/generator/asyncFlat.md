@@ -1,5 +1,5 @@
 ---
-title: "DGenerator.asyncFlat | aplatir les itérables asynchrones"
+title: "DGenerator.asyncFlat - Référence API Generator"
 description: "DGenerator.asyncFlat aplatit les objets itérables synchrones ou asynchrones imbriqués."
 outline: [2, 3]
 pageClass: docs-layout-api

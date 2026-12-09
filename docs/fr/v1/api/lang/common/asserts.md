@@ -1,6 +1,6 @@
 ---
-title: "DCommon.asserts | référence API Common"
-description: "DCommon.asserts : vérifie une valeur avec un prédicat de type et affine son type pour la suite du traitement."
+title: "DCommon.asserts - Référence API Common"
+description: "DCommon.asserts vérifie une valeur avec un prédicat de type et affine son type pour la suite du traitement."
 outline: [2, 3]
 pageClass: docs-layout-api
 prev:

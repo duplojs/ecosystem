@@ -1,5 +1,5 @@
 ---
-title: "DArray.concat | ajouter des tableaux à la fin"
+title: "DArray.concat - Référence API Array"
 description: "DArray.concat ajoute à la fin du tableau source les éléments d’un ou plusieurs tableaux."
 outline: [2, 3]
 pageClass: docs-layout-api

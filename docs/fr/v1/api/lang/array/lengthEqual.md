@@ -1,5 +1,5 @@
 ---
-title: "DArray.lengthEqual | référence API Array"
+title: "DArray.lengthEqual - Référence API Array"
 description: "DArray.lengthEqual vérifie la longueur exacte d’un tableau."
 outline: [2, 3]
 pageClass: docs-layout-api

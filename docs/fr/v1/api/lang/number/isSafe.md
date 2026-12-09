@@ -1,5 +1,5 @@
 ---
-title: "DNumber.isSafe | référence API Number"
+title: "DNumber.isSafe - Référence API Number"
 description: "DNumber.isSafe vérifie qu’un nombre est fini et compris strictement entre les bornes de précision sûre."
 outline: [2, 3]
 pageClass: docs-layout-api

@@ -1,5 +1,5 @@
 ---
-title: "TaggedObject | identifier et discriminer des objets"
+title: "TaggedObject - Référence API Modeling"
 description: "Définir, construire et discriminer des objets identifiés avec DModeling."
 outline: [2, 3]
 pageClass: docs-layout-api

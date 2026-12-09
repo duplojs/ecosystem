@@ -1,5 +1,5 @@
 ---
-title: "DChrono.getDayOfWeek | référence API Chrono"
+title: "DChrono.getDayOfWeek - Référence API Chrono"
 description: "DChrono.getDayOfWeek lit le jour de la semaine d’une date."
 outline: [2, 3]
 pageClass: docs-layout-api

@@ -1,6 +1,6 @@
 ---
-title: "Evidence : exprimer une provenance | Invocation"
-description: "Evidence : exprimer une provenance avec DInvocation."
+title: "Evidence - Référence API Invocation"
+description: "Une Evidence exprime dans le type d’une valeur une garantie liée à sa provenance."
 outline: [2, 3]
 pageClass: docs-layout-api
 prev:

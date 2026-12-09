@@ -1,5 +1,5 @@
 ---
-title: "DEither.toMaybe | adapter une valeur nullable"
+title: "DEither.toMaybe - Référence API Either"
 description: "DEither.toMaybe transforme une valeur nullable en Some ou None et conserve les Either existants."
 outline: [2, 3]
 pageClass: docs-layout-api

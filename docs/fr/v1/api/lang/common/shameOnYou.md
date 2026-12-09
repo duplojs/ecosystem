@@ -1,6 +1,6 @@
 ---
-title: "DCommon.shameOnYou | référence API Common"
-description: "DCommon.shameOnYou présente une valeur sous un type contraint sans démontrer que ses contraintes sont satisfaites. Il permet de franchir explicitement une limite du typage lorsqu'une garantie a été établie par un mécanisme externe que TypeScript ne sait pas représenter."
+title: "DCommon.shameOnYou - Référence API Common"
+description: "DCommon.shameOnYou présente une valeur sous un type contraint sans démontrer que ses contraintes sont satisfaites."
 outline: [2, 3]
 pageClass: docs-layout-api
 prev:

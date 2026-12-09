@@ -1,5 +1,5 @@
 ---
-title: "DPath.isAbsolute | vérifier un chemin absolu"
+title: "DPath.isAbsolute - Référence API Path"
 description: "DPath.isAbsolute vérifie si une chaîne est un chemin Unix absolu et normalisé."
 outline: [2, 3]
 pageClass: docs-layout-api

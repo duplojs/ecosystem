@@ -1,6 +1,6 @@
 ---
-title: "DCommon.removeConstraint | référence API Common"
-description: "DCommon.removeConstraint retire les contraintes de typage DuploJS du type d'une valeur. Il permet de retrouver sa forme sous-jacente lorsque les garanties ne sont plus nécessaires dans le contrat."
+title: "DCommon.removeConstraint - Référence API Common"
+description: "DCommon.removeConstraint retire les contraintes de typage DuploJS du type d’une valeur."
 outline: [2, 3]
 pageClass: docs-layout-api
 prev:

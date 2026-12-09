@@ -1,5 +1,5 @@
 ---
-title: "Either | référence API Lang"
+title: "Either - Référence API de Lang"
 description: "Construire, sélectionner et composer les résultats explicites de @duplojs/lang avec DEither."
 outline: [2, 3]
 lastUpdated: false

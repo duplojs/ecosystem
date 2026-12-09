@@ -1,5 +1,5 @@
 ---
-title: "DPath.isSegment | vérifier un segment"
+title: "DPath.isSegment - Référence API Path"
 description: "DPath.isSegment vérifie si une chaîne représente un segment unique de chemin."
 outline: [2, 3]
 pageClass: docs-layout-api

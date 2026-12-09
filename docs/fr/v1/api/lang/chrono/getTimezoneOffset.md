@@ -1,5 +1,5 @@
 ---
-title: "DChrono.getTimezoneOffset | référence API Chrono"
+title: "DChrono.getTimezoneOffset - Référence API Chrono"
 description: "DChrono.getTimezoneOffset calcule le décalage d’un fuseau pour un instant donné."
 outline: [2, 3]
 pageClass: docs-layout-api

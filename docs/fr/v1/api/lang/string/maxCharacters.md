@@ -1,5 +1,5 @@
 ---
-title: "DString.maxCharacters | référence API String"
+title: "DString.maxCharacters - Référence API String"
 description: "DString.maxCharacters vérifie qu’une chaîne ne dépasse pas une longueur maximale."
 outline: [2, 3]
 pageClass: docs-layout-api

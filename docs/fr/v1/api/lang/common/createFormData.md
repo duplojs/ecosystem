@@ -1,5 +1,5 @@
 ---
-title: "DCommon.createFormData | référence API Common"
+title: "DCommon.createFormData - Référence API Common"
 description: "DCommon.createFormData construit une FormData à partir de valeurs structurées."
 outline: [2, 3]
 pageClass: docs-layout-api

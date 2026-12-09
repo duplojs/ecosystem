@@ -1,5 +1,5 @@
 ---
-title: "DContainer.createStack | gérer une pile de valeurs"
+title: "DContainer.createStack - Référence API Container"
 description: "DContainer.createStack permet de gérer une pile de valeurs."
 outline: [2, 3]
 pageClass: docs-layout-api

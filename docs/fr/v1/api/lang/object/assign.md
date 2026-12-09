@@ -1,5 +1,5 @@
 ---
-title: "DObject.assign | référence API Object"
+title: "DObject.assign - Référence API Object"
 description: "DObject.assign fusionne les propriétés propres énumérables de deux objets dans un nouvel objet."
 outline: [2, 3]
 pageClass: docs-layout-api

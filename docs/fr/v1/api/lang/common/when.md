@@ -1,6 +1,6 @@
 ---
-title: "DCommon.when | référence API Common"
-description: "DCommon.when : applique une transformation lorsque le prédicat accepte la valeur."
+title: "DCommon.when - Référence API Common"
+description: "DCommon.when applique une transformation lorsque le prédicat accepte la valeur."
 outline: [2, 3]
 pageClass: docs-layout-api
 prev:

@@ -1,5 +1,5 @@
 ---
-title: "DChrono.serialize | référence API Chrono"
+title: "DChrono.serialize - Référence API Chrono"
 description: "DChrono.serialize sérialise une date ou une durée pour la transmettre ou la stocker."
 outline: [2, 3]
 pageClass: docs-layout-api

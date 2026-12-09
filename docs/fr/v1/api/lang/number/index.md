@@ -1,5 +1,5 @@
 ---
-title: "Number | référence API Lang"
+title: "Number - Référence API de Lang"
 description: "Comparer, vérifier et manipuler les nombres de @duplojs/lang avec DNumber."
 outline: [2, 3]
 lastUpdated: false

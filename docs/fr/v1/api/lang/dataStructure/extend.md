@@ -1,6 +1,6 @@
 ---
-title: "DDataStructure.extend | référence API DataStructure"
-description: "DDataStructure.extend : Construit une structure objet à partir d’une structure existante en ajoutant ou remplaçant des propriétés."
+title: "DDataStructure.extend - Référence API DataStructure"
+description: "DDataStructure.extend construit une structure objet à partir d’une structure existante en ajoutant ou remplaçant des propriétés."
 outline: [2, 3]
 pageClass: docs-layout-api
 prev:

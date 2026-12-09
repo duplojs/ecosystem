@@ -1,5 +1,5 @@
 ---
-title: "DObject.pick | référence API Object"
+title: "DObject.pick - Référence API Object"
 description: "DObject.pick sélectionne des propriétés d’un objet."
 outline: [2, 3]
 pageClass: docs-layout-api

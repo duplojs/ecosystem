@@ -1,6 +1,6 @@
 ---
-title: "DArray.insert | ajouter une valeur à la fin"
-description: "DArray.insert ajoute une valeur à la fin du tableau fourni. La valeur précède le tableau dans l’appel direct."
+title: "DArray.insert - Référence API Array"
+description: "DArray.insert ajoute une valeur à la fin du tableau fourni."
 outline: [2, 3]
 pageClass: docs-layout-api
 prev:

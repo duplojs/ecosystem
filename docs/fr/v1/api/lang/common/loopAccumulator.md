@@ -1,6 +1,6 @@
 ---
-title: "DCommon.loopAccumulator | référence API Common"
-description: "DCommon.loopAccumulator : Répète une fonction synchrone en transmettant un accumulateur."
+title: "DCommon.loopAccumulator - Référence API Common"
+description: "DCommon.loopAccumulator répète une fonction synchrone en transmettant un accumulateur."
 outline: [2, 3]
 pageClass: docs-layout-api
 prev:

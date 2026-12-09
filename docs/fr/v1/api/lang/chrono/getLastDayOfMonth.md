@@ -1,5 +1,5 @@
 ---
-title: "DChrono.getLastDayOfMonth | référence API Chrono"
+title: "DChrono.getLastDayOfMonth - Référence API Chrono"
 description: "DChrono.getLastDayOfMonth retourne la fin du mois UTC d’une date."
 outline: [2, 3]
 pageClass: docs-layout-api

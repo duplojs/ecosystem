@@ -1,5 +1,5 @@
 ---
-title: "DDataStructure.time | référence API DataStructure"
+title: "DDataStructure.time - Référence API DataStructure"
 description: "DDataStructure.time construit une structure décrivant une durée Chrono."
 outline: [2, 3]
 pageClass: docs-layout-api

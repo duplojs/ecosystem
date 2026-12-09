@@ -1,5 +1,5 @@
 ---
-title: "DChrono.getSecond | référence API Chrono"
+title: "DChrono.getSecond - Référence API Chrono"
 description: "DChrono.getSecond lit les secondes d’une date."
 outline: [2, 3]
 pageClass: docs-layout-api

@@ -1,5 +1,5 @@
 ---
-title: "DChrono.betweenThanDate | référence API Chrono"
+title: "DChrono.betweenThanDate - Référence API Chrono"
 description: "DChrono.betweenThanDate vérifie si une date est comprise entre deux bornes exclues."
 outline: [2, 3]
 pageClass: docs-layout-api

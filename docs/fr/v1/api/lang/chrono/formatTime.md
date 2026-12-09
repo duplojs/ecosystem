@@ -1,5 +1,5 @@
 ---
-title: "DChrono.formatTime | référence API Chrono"
+title: "DChrono.formatTime - Référence API Chrono"
 description: "DChrono.formatTime formate une durée à partir de ses composantes."
 outline: [2, 3]
 pageClass: docs-layout-api

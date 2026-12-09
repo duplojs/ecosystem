@@ -1,5 +1,5 @@
 ---
-title: "DDataStructure.email | référence API DataStructure"
+title: "DDataStructure.email - Référence API DataStructure"
 description: "DDataStructure.email construit une contrainte pour une adresse e-mail au format reconnu."
 outline: [2, 3]
 pageClass: docs-layout-api

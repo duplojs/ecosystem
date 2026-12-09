@@ -1,6 +1,6 @@
 ---
-title: "DCommon.whenElse | référence API Common"
-description: "DCommon.whenElse : choisit une transformation selon le résultat d’un prédicat."
+title: "DCommon.whenElse - Référence API Common"
+description: "DCommon.whenElse choisit une transformation selon le résultat d’un prédicat."
 outline: [2, 3]
 pageClass: docs-layout-api
 prev:

@@ -1,5 +1,5 @@
 ---
-title: "DChrono.createTime | crée une durée"
+title: "DChrono.createTime - Référence API Chrono"
 description: "DChrono.createTime crée une durée."
 outline: [2, 3]
 pageClass: docs-layout-api

@@ -1,5 +1,5 @@
 ---
-title: "DDataStructure.fundamentalTypeIdentifier | référence API DataStructure"
+title: "DDataStructure.fundamentalTypeIdentifier - Référence API DataStructure"
 description: "Identifier un type fondamental DataStructure par son kind avec DDataStructure.fundamentalTypeIdentifier."
 outline: [2, 3]
 pageClass: docs-layout-api

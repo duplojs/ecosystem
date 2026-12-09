@@ -1,5 +1,5 @@
 ---
-title: "DPath.getParentFolderPath | extraire le chemin parent"
+title: "DPath.getParentFolderPath - Référence API Path"
 description: "DPath.getParentFolderPath extrait le chemin du dossier parent d’un chemin."
 outline: [2, 3]
 pageClass: docs-layout-api

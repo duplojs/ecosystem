@@ -1,5 +1,5 @@
 ---
-title: "DArray.fill | remplace une plage par une même valeur"
+title: "DArray.fill - Référence API Array"
 description: "DArray.fill remplace une plage par une même valeur."
 outline: [2, 3]
 pageClass: docs-layout-api

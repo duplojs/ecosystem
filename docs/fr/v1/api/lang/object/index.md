@@ -1,5 +1,5 @@
 ---
-title: "Object | référence API Lang"
+title: "Object - Référence API de Lang"
 description: "Lire, vérifier et transformer les objets de @duplojs/lang avec DObject."
 outline: [2, 3]
 lastUpdated: false

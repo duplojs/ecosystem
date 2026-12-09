@@ -1,5 +1,5 @@
 ---
-title: "DArray.unshift | ajouter des valeurs au début"
+title: "DArray.unshift - Référence API Array"
 description: "DArray.unshift ajoute une ou plusieurs valeurs au début du tableau source, dans leur ordre."
 outline: [2, 3]
 pageClass: docs-layout-api

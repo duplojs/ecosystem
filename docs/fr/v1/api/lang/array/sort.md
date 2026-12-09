@@ -1,5 +1,5 @@
 ---
-title: "DArray.sort | trier un tableau"
+title: "DArray.sort - Référence API Array"
 description: "DArray.sort trie une copie du tableau avec une fonction de comparaison."
 outline: [2, 3]
 pageClass: docs-layout-api

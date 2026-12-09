@@ -1,6 +1,6 @@
 ---
-title: "DCommon.memoPromise | référence API Common"
-description: "DCommon.memoPromise diffère un calcul synchrone ou asynchrone et partage son résultat entre les accès à `value`."
+title: "DCommon.memoPromise - Référence API Common"
+description: "DCommon.memoPromise diffère un calcul synchrone ou asynchrone et partage son résultat entre les accès à value."
 outline: [2, 3]
 pageClass: docs-layout-api
 prev:

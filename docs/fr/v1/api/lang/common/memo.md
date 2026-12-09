@@ -1,6 +1,6 @@
 ---
-title: "DCommon.memo | référence API Common"
-description: "DCommon.memo diffère un calcul jusqu’au premier accès à `value`, puis conserve son résultat."
+title: "DCommon.memo - Référence API Common"
+description: "DCommon.memo diffère un calcul jusqu’au premier accès à value, puis conserve son résultat."
 outline: [2, 3]
 pageClass: docs-layout-api
 prev:

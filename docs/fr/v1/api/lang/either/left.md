@@ -1,5 +1,5 @@
 ---
-title: "DEither.left | créer un résultat Left"
+title: "DEither.left - Référence API Either"
 description: "DEither.left crée un Left à partir d’une information et d’une valeur facultative."
 outline: [2, 3]
 pageClass: docs-layout-api

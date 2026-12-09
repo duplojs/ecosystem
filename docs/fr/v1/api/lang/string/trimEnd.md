@@ -1,5 +1,5 @@
 ---
-title: "DString.trimEnd | référence API String"
+title: "DString.trimEnd - Référence API String"
 description: "DString.trimEnd supprime les espaces blancs à la fin d’une chaîne."
 outline: [2, 3]
 pageClass: docs-layout-api

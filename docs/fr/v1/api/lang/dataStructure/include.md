@@ -1,5 +1,5 @@
 ---
-title: "DDataStructure.include | référence API DataStructure"
+title: "DDataStructure.include - Référence API DataStructure"
 description: "DDataStructure.include construit une contrainte pour une sous-chaîne donnée."
 outline: [2, 3]
 pageClass: docs-layout-api

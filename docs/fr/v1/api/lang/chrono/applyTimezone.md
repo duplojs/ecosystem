@@ -1,5 +1,5 @@
 ---
-title: "DChrono.applyTimezone | référence API Chrono"
+title: "DChrono.applyTimezone - Référence API Chrono"
 description: "DChrono.applyTimezone interprète les composantes UTC d’une date comme une heure locale dans un fuseau."
 outline: [2, 3]
 pageClass: docs-layout-api

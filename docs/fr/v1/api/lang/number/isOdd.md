@@ -1,5 +1,5 @@
 ---
-title: "DNumber.isOdd | référence API Number"
+title: "DNumber.isOdd - Référence API Number"
 description: "DNumber.isOdd vérifie qu’un nombre est de reste non nul dans la division par deux."
 outline: [2, 3]
 pageClass: docs-layout-api

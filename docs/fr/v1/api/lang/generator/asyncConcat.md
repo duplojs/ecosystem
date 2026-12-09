@@ -1,5 +1,5 @@
 ---
-title: "DGenerator.asyncConcat | enchaîner des itérables asynchrones"
+title: "DGenerator.asyncConcat - Référence API Generator"
 description: "DGenerator.asyncConcat enchaîne des itérables synchrones ou asynchrones."
 outline: [2, 3]
 pageClass: docs-layout-api

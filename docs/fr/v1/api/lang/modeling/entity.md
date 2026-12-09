@@ -1,5 +1,5 @@
 ---
-title: "Entity | représenter une entité métier"
+title: "Entity - Référence API Modeling"
 description: "Définir et manipuler une entité métier avec DModeling.createEntity."
 outline: [2, 3]
 pageClass: docs-layout-api

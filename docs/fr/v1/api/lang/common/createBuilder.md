@@ -1,5 +1,5 @@
 ---
-title: "DCommon.createBuilder | référence API Common"
+title: "DCommon.createBuilder - Référence API Common"
 description: "DCommon.createBuilder configure un builder réutilisable et typé."
 outline: [2, 3]
 pageClass: docs-layout-api

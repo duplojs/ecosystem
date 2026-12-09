@@ -1,5 +1,5 @@
 ---
-title: "DDataStructure.greaterThan | référence API DataStructure"
+title: "DDataStructure.greaterThan - Référence API DataStructure"
 description: "DDataStructure.greaterThan construit une contrainte pour un nombre strictement supérieur à un seuil."
 outline: [2, 3]
 pageClass: docs-layout-api

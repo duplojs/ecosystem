@@ -1,5 +1,5 @@
 ---
-title: "DContainer.createCircularDoublyLinkedList | manipuler une liste aux deux extrémités"
+title: "DContainer.createCircularDoublyLinkedList - Référence API Container"
 description: "DContainer.createCircularDoublyLinkedList permet de manipuler une liste aux deux extrémités."
 outline: [2, 3]
 pageClass: docs-layout-api

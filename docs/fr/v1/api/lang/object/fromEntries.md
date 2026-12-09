@@ -1,5 +1,5 @@
 ---
-title: "DObject.fromEntries | référence API Object"
+title: "DObject.fromEntries - Référence API Object"
 description: "DObject.fromEntries construit un objet à partir d’un itérable de couples clé-valeur."
 outline: [2, 3]
 pageClass: docs-layout-api

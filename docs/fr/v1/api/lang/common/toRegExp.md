@@ -1,5 +1,5 @@
 ---
-title: "DCommon.toRegExp | référence API Common"
+title: "DCommon.toRegExp - Référence API Common"
 description: "DCommon.toRegExp construit une expression régulière de correspondance exacte."
 outline: [2, 3]
 pageClass: docs-layout-api

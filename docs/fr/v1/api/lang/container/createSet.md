@@ -1,5 +1,5 @@
 ---
-title: "DContainer.createSet | conserver des valeurs uniques"
+title: "DContainer.createSet - Référence API Container"
 description: "DContainer.createSet permet de conserver des valeurs uniques."
 outline: [2, 3]
 pageClass: docs-layout-api

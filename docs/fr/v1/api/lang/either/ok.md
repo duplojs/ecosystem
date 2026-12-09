@@ -1,5 +1,5 @@
 ---
-title: "DEither.ok | créer une réussite sans valeur"
+title: "DEither.ok - Référence API Either"
 description: "DEither.ok crée un Right standardisé qui représente une réussite sans valeur."
 outline: [2, 3]
 pageClass: docs-layout-api

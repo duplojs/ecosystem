@@ -1,6 +1,6 @@
 ---
-title: "DEither.whenIsRight | traiter un Right"
-description: "DEither.whenIsRight applique une callback à la valeur d’un `Right` et transmet les autres entrées inchangées."
+title: "DEither.whenIsRight - Référence API Either"
+description: "DEither.whenIsRight applique une callback à la valeur d’un Right et transmet les autres entrées inchangées."
 outline: [2, 3]
 pageClass: docs-layout-api
 prev:

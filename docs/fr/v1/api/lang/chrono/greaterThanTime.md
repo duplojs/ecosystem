@@ -1,5 +1,5 @@
 ---
-title: "DChrono.greaterThanTime | référence API Chrono"
+title: "DChrono.greaterThanTime - Référence API Chrono"
 description: "DChrono.greaterThanTime vérifie si une durée est supérieure à une durée de référence."
 outline: [2, 3]
 pageClass: docs-layout-api

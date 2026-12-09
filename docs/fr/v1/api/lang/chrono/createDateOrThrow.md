@@ -1,5 +1,5 @@
 ---
-title: "DChrono.createDateOrThrow | crée une date ou lève une erreur"
+title: "DChrono.createDateOrThrow - Référence API Chrono"
 description: "DChrono.createDateOrThrow crée une date ou lève une erreur."
 outline: [2, 3]
 pageClass: docs-layout-api

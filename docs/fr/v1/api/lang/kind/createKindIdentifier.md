@@ -1,6 +1,6 @@
 ---
-title: "DKind.createKindIdentifier | Créer un prédicat adapté à une famille de types et à ses variantes"
-description: "Créer un prédicat adapté à une famille de types et à ses variantes."
+title: "DKind.createKindIdentifier - Référence API Kind"
+description: "DKind.createKindIdentifier crée un prédicat adapté à une famille de types et à ses variantes."
 outline: [2, 3]
 pageClass: docs-layout-api
 prev:

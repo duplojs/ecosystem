@@ -1,6 +1,6 @@
 ---
-title: "DEither.unwrapOtherwise | extraire avec un repli calculé"
-description: "DEither.unwrapOtherwise extrait la valeur d’un `Right` ou calcule une valeur de remplacement pour toute autre entrée."
+title: "DEither.unwrapOtherwise - Référence API Either"
+description: "DEither.unwrapOtherwise extrait la valeur d’un Right ou calcule une valeur de remplacement pour toute autre entrée."
 outline: [2, 3]
 pageClass: docs-layout-api
 prev:

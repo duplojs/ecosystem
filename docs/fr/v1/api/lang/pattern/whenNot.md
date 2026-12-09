@@ -1,5 +1,5 @@
 ---
-title: "DPattern.whenNot | sélectionner les valeurs refusées par un prédicat"
+title: "DPattern.whenNot - Référence API Pattern"
 description: "Sélectionner les valeurs refusées par un prédicat avec DPattern.whenNot."
 outline: [2, 3]
 pageClass: docs-layout-api

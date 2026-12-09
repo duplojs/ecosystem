@@ -1,5 +1,5 @@
 ---
-title: "DArray.flatMap | référence API Array"
+title: "DArray.flatMap - Référence API Array"
 description: "DArray.flatMap transforme chaque élément puis aplatit sur un niveau les tableaux produits."
 outline: [2, 3]
 pageClass: docs-layout-api

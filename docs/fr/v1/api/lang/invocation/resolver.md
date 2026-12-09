@@ -1,5 +1,5 @@
 ---
-title: "Resolver : exécuter des actions avant restitution | Invocation"
+title: "Resolver - Référence API Invocation"
 description: "Associer une valeur à des actions requises et traiter leurs refus avec DInvocation.createResolver."
 outline: [2, 3]
 pageClass: docs-layout-api

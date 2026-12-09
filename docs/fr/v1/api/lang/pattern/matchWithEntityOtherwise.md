@@ -1,5 +1,5 @@
 ---
-title: "DPattern.matchWithEntityOtherwise | discriminer par identité"
+title: "DPattern.matchWithEntityOtherwise - Référence API Pattern"
 description: "DPattern.matchWithEntityOtherwise sélectionne des traitements pour une union d’entités identifiées."
 outline: [2, 3]
 pageClass: docs-layout-api

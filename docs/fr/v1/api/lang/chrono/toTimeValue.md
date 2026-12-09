@@ -1,5 +1,5 @@
 ---
-title: "DChrono.toTimeValue | référence API Chrono"
+title: "DChrono.toTimeValue - Référence API Chrono"
 description: "DChrono.toTimeValue lit la valeur numérique d’une durée Chrono."
 outline: [2, 3]
 pageClass: docs-layout-api

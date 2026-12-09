@@ -1,5 +1,5 @@
 ---
-title: "DChrono.getHour | référence API Chrono"
+title: "DChrono.getHour - Référence API Chrono"
 description: "DChrono.getHour lit l’heure d’une date."
 outline: [2, 3]
 pageClass: docs-layout-api

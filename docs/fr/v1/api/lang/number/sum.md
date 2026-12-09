@@ -1,5 +1,5 @@
 ---
-title: "DNumber.sum | référence API Number"
+title: "DNumber.sum - Référence API Number"
 description: "DNumber.sum additionne les nombres d’un tableau."
 outline: [2, 3]
 pageClass: docs-layout-api

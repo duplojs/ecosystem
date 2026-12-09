@@ -1,5 +1,5 @@
 ---
-title: "DEither.matchInformation | traiter chaque information"
+title: "DEither.matchInformation - Référence API Either"
 description: "DEither.matchInformation choisit une callback selon l’information du résultat, avec un traitement pour chaque information possible."
 outline: [2, 3]
 pageClass: docs-layout-api

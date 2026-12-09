@@ -1,5 +1,5 @@
 ---
-title: "DArray.reduceRight | réduire un tableau de droite à gauche"
+title: "DArray.reduceRight - Référence API Array"
 description: "DArray.reduceRight construit un résultat en parcourant un tableau de droite à gauche."
 outline: [2, 3]
 pageClass: docs-layout-api

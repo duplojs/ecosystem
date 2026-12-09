@@ -1,5 +1,5 @@
 ---
-title: "DArray.isLastIndex | référence API Array"
+title: "DArray.isLastIndex - Référence API Array"
 description: "DArray.isLastIndex vérifie si un index correspond au dernier index d’un tableau."
 outline: [2, 3]
 pageClass: docs-layout-api

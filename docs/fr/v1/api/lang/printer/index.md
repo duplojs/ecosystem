@@ -1,5 +1,5 @@
 ---
-title: "Printer | référence API Lang"
+title: "Printer - Référence API de Lang"
 description: "Assembler et mettre en forme du texte avec DPrinter."
 outline: [2, 3]
 lastUpdated: false

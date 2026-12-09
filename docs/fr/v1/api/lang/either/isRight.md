@@ -1,6 +1,6 @@
 ---
-title: "DEither.isRight | reconnaître un Right"
-description: "DEither.isRight vérifie si une valeur est un `Right` et affine son type dans la branche correspondante."
+title: "DEither.isRight - Référence API Either"
+description: "DEither.isRight vérifie si une valeur est un Right et affine son type dans la branche correspondante."
 outline: [2, 3]
 pageClass: docs-layout-api
 prev:

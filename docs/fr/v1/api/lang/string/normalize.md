@@ -1,5 +1,5 @@
 ---
-title: "DString.normalize | référence API String"
+title: "DString.normalize - Référence API String"
 description: "DString.normalize normalise une chaîne selon une forme Unicode choisie."
 outline: [2, 3]
 pageClass: docs-layout-api

@@ -1,6 +1,6 @@
 ---
-title: "DCommon.loopAccumulatorFrom | référence API Common"
-description: "DCommon.loopAccumulatorFrom : Prépare le type et la valeur initiale d’un accumulateur."
+title: "DCommon.loopAccumulatorFrom - Référence API Common"
+description: "DCommon.loopAccumulatorFrom prépare le type et la valeur initiale d’un accumulateur."
 outline: [2, 3]
 pageClass: docs-layout-api
 prev:

@@ -1,5 +1,5 @@
 ---
-title: "DDataStructure.constraintIdentifier | référence API DataStructure"
+title: "DDataStructure.constraintIdentifier - Référence API DataStructure"
 description: "Identifier une contrainte DataStructure par son kind avec DDataStructure.constraintIdentifier."
 outline: [2, 3]
 pageClass: docs-layout-api

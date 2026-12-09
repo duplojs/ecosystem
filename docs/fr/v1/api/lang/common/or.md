@@ -1,6 +1,6 @@
 ---
-title: "DCommon.or | référence API Common"
-description: "DCommon.or : combine au moins deux prédicats dont un seul doit accepter la valeur."
+title: "DCommon.or - Référence API Common"
+description: "DCommon.or combine au moins deux prédicats dont un seul doit accepter la valeur."
 outline: [2, 3]
 pageClass: docs-layout-api
 prev:

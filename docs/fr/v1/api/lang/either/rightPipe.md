@@ -1,5 +1,5 @@
 ---
-title: "DEither.rightPipe | enchaîner des traitements sur les réussites"
+title: "DEither.rightPipe - Référence API Either"
 description: "DEither.rightPipe enchaîne des étapes synchrones et propage le premier Left."
 outline: [2, 3]
 pageClass: docs-layout-api

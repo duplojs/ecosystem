@@ -1,5 +1,5 @@
 ---
-title: "DDataStructure.literal | référence API DataStructure"
+title: "DDataStructure.literal - Référence API DataStructure"
 description: "DDataStructure.literal décrit une ou plusieurs valeurs précises."
 outline: [2, 3]
 pageClass: docs-layout-api

@@ -1,5 +1,5 @@
 ---
-title: "DArray.notIncludes | référence API Array"
+title: "DArray.notIncludes - Référence API Array"
 description: "DArray.notIncludes vérifie si une valeur est absente d’un tableau."
 outline: [2, 3]
 pageClass: docs-layout-api

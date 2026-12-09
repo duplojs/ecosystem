@@ -1,5 +1,5 @@
 ---
-title: "DCommon.detachObjectMethod | référence API Common"
+title: "DCommon.detachObjectMethod - Référence API Common"
 description: "DCommon.detachObjectMethod lie une méthode à son objet pour la transmettre."
 outline: [2, 3]
 pageClass: docs-layout-api

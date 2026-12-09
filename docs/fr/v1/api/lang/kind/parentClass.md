@@ -1,6 +1,6 @@
 ---
-title: "DKind.parentClass | Créer une classe parente dont les instances portent un kind"
-description: "Créer une classe parente dont les instances portent un kind."
+title: "DKind.parentClass - Référence API Kind"
+description: "DKind.parentClass crée une classe parente dont les instances portent un kind."
 outline: [2, 3]
 pageClass: docs-layout-api
 prev:

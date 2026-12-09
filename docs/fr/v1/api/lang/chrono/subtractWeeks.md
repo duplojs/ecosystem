@@ -1,5 +1,5 @@
 ---
-title: "DChrono.subtractWeeks | référence API Chrono"
+title: "DChrono.subtractWeeks - Référence API Chrono"
 description: "DChrono.subtractWeeks soustrait un nombre de semaines à une date."
 outline: [2, 3]
 pageClass: docs-layout-api

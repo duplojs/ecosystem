@@ -1,5 +1,5 @@
 ---
-title: "DArray.slice | référence API Array"
+title: "DArray.slice - Référence API Array"
 description: "DArray.slice extrait une portion du tableau."
 outline: [2, 3]
 pageClass: docs-layout-api

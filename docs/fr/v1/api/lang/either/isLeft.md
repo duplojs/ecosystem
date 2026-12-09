@@ -1,6 +1,6 @@
 ---
-title: "DEither.isLeft | reconnaître un Left"
-description: "DEither.isLeft vérifie si une valeur est un `Left` et affine son type dans la branche correspondante."
+title: "DEither.isLeft - Référence API Either"
+description: "DEither.isLeft vérifie si une valeur est un Left et affine son type dans la branche correspondante."
 outline: [2, 3]
 pageClass: docs-layout-api
 prev:

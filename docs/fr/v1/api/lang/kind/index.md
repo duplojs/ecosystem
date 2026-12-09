@@ -1,5 +1,5 @@
 ---
-title: "Kind | référence API Lang"
+title: "Kind - Référence API de Lang"
 description: "Identifier et distinguer des objets avec les kinds de @duplojs/lang."
 outline: [2, 3]
 lastUpdated: false

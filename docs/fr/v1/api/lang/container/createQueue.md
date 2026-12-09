@@ -1,5 +1,5 @@
 ---
-title: "DContainer.createQueue | limiter les tâches simultanées"
+title: "DContainer.createQueue - Référence API Container"
 description: "DContainer.createQueue permet de limiter les tâches simultanées."
 outline: [2, 3]
 pageClass: docs-layout-api

@@ -1,6 +1,6 @@
 ---
-title: "DDataStructure.createErrorInterpreter | référence API DataStructure"
-description: "`DDataStructure."
+title: "DDataStructure.createErrorInterpreter - Référence API DataStructure"
+description: "DDataStructure.createErrorInterpreter crée une fonction qui enrichit les issues d’une erreur de validation ou de conversion avec des messages."
 outline: [2, 3]
 pageClass: docs-layout-api
 prev:

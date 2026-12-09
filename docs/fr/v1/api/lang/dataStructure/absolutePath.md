@@ -1,5 +1,5 @@
 ---
-title: "DDataStructure.absolutePath | référence API DataStructure"
+title: "DDataStructure.absolutePath - Référence API DataStructure"
 description: "DDataStructure.absolutePath construit une contrainte pour un chemin Unix absolu normalisé."
 outline: [2, 3]
 pageClass: docs-layout-api

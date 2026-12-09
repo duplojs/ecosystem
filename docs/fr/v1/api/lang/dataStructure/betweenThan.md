@@ -1,5 +1,5 @@
 ---
-title: "DDataStructure.betweenThan | référence API DataStructure"
+title: "DDataStructure.betweenThan - Référence API DataStructure"
 description: "DDataStructure.betweenThan construit une contrainte pour un nombre strictement compris entre deux bornes."
 outline: [2, 3]
 pageClass: docs-layout-api

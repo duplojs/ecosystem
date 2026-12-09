@@ -1,5 +1,5 @@
 ---
-title: "DString.isNotEmpty | référence API String"
+title: "DString.isNotEmpty - Référence API String"
 description: "DString.isNotEmpty vérifie qu’une chaîne contient au moins une unité de code UTF-16."
 outline: [2, 3]
 pageClass: docs-layout-api

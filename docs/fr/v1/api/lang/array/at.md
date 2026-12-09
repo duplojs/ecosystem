@@ -1,5 +1,5 @@
 ---
-title: "DArray.at | référence API Array"
+title: "DArray.at - Référence API Array"
 description: "DArray.at lit un élément à un index donné."
 outline: [2, 3]
 pageClass: docs-layout-api

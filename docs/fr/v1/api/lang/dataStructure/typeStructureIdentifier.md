@@ -1,6 +1,6 @@
 ---
-title: "DDataStructure.typeStructureIdentifier | référence API DataStructure"
-description: "DDataStructure.typeStructureIdentifier : Identifie une structure de type à partir du kind de son type et affine son type TypeScript."
+title: "DDataStructure.typeStructureIdentifier - Référence API DataStructure"
+description: "DDataStructure.typeStructureIdentifier identifie une structure de type à partir du kind de son type et affine son type TypeScript."
 outline: [2, 3]
 pageClass: docs-layout-api
 prev:

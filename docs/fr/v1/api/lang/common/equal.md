@@ -1,6 +1,6 @@
 ---
-title: "DCommon.equal | référence API Common"
-description: "DCommon.equal : compare une valeur à une valeur primitive ou à une liste de valeurs primitives."
+title: "DCommon.equal - Référence API Common"
+description: "DCommon.equal compare une valeur à une valeur primitive ou à une liste de valeurs primitives."
 outline: [2, 3]
 pageClass: docs-layout-api
 prev:

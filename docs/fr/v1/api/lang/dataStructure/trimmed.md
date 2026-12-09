@@ -1,5 +1,5 @@
 ---
-title: "DDataStructure.trimmed | référence API DataStructure"
+title: "DDataStructure.trimmed - Référence API DataStructure"
 description: "DDataStructure.trimmed construit une contrainte pour une chaîne sans espaces périphériques."
 outline: [2, 3]
 pageClass: docs-layout-api

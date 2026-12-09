@@ -1,6 +1,6 @@
 ---
-title: "DDataStructure.isOptional | référence API DataStructure"
-description: "DDataStructure.isOptional : Détecte une structure `undefined` ou une union contenant une telle structure."
+title: "DDataStructure.isOptional - Référence API DataStructure"
+description: "DDataStructure.isOptional détecte une structure undefined ou une union contenant une telle structure."
 outline: [2, 3]
 pageClass: docs-layout-api
 prev:

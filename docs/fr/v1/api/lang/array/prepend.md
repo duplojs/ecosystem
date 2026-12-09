@@ -1,5 +1,5 @@
 ---
-title: "DArray.prepend | ajouter des tableaux au début"
+title: "DArray.prepend - Référence API Array"
 description: "DArray.prepend ajoute au début du tableau source les éléments d’un ou plusieurs tableaux, dans leur ordre."
 outline: [2, 3]
 pageClass: docs-layout-api

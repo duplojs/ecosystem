@@ -1,6 +1,6 @@
 ---
-title: "DKind.has | Vérifier la présence de tous les kinds demandés"
-description: "Vérifier la présence de tous les kinds demandés."
+title: "DKind.has - Référence API Kind"
+description: "DKind.has vérifie la présence de tous les kinds demandés."
 outline: [2, 3]
 pageClass: docs-layout-api
 prev:

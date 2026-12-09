@@ -1,5 +1,5 @@
 ---
-title: "DCommon.memoObject | référence API Common"
+title: "DCommon.memoObject - Référence API Common"
 description: "DCommon.memoObject expose un objet dont la construction est différée jusqu’à son utilisation."
 outline: [2, 3]
 pageClass: docs-layout-api

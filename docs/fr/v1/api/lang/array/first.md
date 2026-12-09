@@ -1,5 +1,5 @@
 ---
-title: "DArray.first | référence API Array"
+title: "DArray.first - Référence API Array"
 description: "DArray.first lit le premier élément d’un tableau."
 outline: [2, 3]
 pageClass: docs-layout-api

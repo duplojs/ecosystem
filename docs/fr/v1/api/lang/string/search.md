@@ -1,5 +1,5 @@
 ---
-title: "DString.search | référence API String"
+title: "DString.search - Référence API String"
 description: "DString.search recherche la première correspondance d’un motif."
 outline: [2, 3]
 pageClass: docs-layout-api

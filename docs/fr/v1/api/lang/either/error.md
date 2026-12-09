@@ -1,5 +1,5 @@
 ---
-title: "DEither.error | créer un échec avec une valeur"
+title: "DEither.error - Référence API Either"
 description: "DEither.error crée un Left standardisé qui représente un échec et contient une valeur."
 outline: [2, 3]
 pageClass: docs-layout-api

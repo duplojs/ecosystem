@@ -1,5 +1,5 @@
 ---
-title: "DEither.keepAsRightByInformation | reclasser selon les informations"
+title: "DEither.keepAsRightByInformation - Référence API Either"
 description: "DEither.keepAsRightByInformation permet de reclasser selon les informations."
 outline: [2, 3]
 pageClass: docs-layout-api

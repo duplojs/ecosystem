@@ -1,5 +1,5 @@
 ---
-title: "DCommon.timeout | référence API Common"
+title: "DCommon.timeout - Référence API Common"
 description: "DCommon.timeout crée une promesse résolue par un minuteur après un délai demandé."
 outline: [2, 3]
 pageClass: docs-layout-api

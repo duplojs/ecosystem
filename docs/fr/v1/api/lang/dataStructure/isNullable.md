@@ -1,6 +1,6 @@
 ---
-title: "DDataStructure.isNullable | référence API DataStructure"
-description: "DDataStructure.isNullable : Détecte une structure `null` ou une union contenant une telle structure."
+title: "DDataStructure.isNullable - Référence API DataStructure"
+description: "DDataStructure.isNullable détecte une structure null ou une union contenant une telle structure."
 outline: [2, 3]
 pageClass: docs-layout-api
 prev:

@@ -1,5 +1,5 @@
 ---
-title: "DEither.unwrapByInformation | extraire selon une information"
+title: "DEither.unwrapByInformation - Référence API Either"
 description: "DEither.unwrapByInformation extrait la valeur des résultats portant une information ciblée et transmet les autres entrées inchangées."
 outline: [2, 3]
 pageClass: docs-layout-api

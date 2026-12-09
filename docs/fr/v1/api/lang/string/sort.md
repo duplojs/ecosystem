@@ -1,5 +1,5 @@
 ---
-title: "DString.sort | référence API String"
+title: "DString.sort - Référence API String"
 description: "Documentation de DString.sort pour les chaînes de caractères."
 outline: [2, 3]
 pageClass: docs-layout-api

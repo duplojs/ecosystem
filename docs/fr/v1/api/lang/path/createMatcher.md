@@ -1,5 +1,5 @@
 ---
-title: "DPath.createMatcher | sélectionner des chemins par motif"
+title: "DPath.createMatcher - Référence API Path"
 description: "DPath.createMatcher permet de sélectionner des chemins par motif."
 outline: [2, 3]
 pageClass: docs-layout-api

@@ -1,6 +1,6 @@
 ---
-title: "DDataStructure.nullable | référence API DataStructure"
-description: "DDataStructure.nullable : ajoute `null` aux valeurs acceptées par une structure."
+title: "DDataStructure.nullable - Référence API DataStructure"
+description: "DDataStructure.nullable ajoute null aux valeurs acceptées par une structure."
 outline: [2, 3]
 pageClass: docs-layout-api
 prev:

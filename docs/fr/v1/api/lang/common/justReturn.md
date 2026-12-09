@@ -1,6 +1,6 @@
 ---
-title: "DCommon.justReturn | référence API Common"
-description: "DCommon.justReturn : retourne une valeur prédéfinie en ignorant l’entrée."
+title: "DCommon.justReturn - Référence API Common"
+description: "DCommon.justReturn retourne une valeur prédéfinie en ignorant l’entrée."
 outline: [2, 3]
 pageClass: docs-layout-api
 prev:

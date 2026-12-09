@@ -1,6 +1,6 @@
 ---
-title: "DDataStructure.bigint | référence API DataStructure"
-description: "DDataStructure.bigint construit une structure décrivant un entier de type `bigint`."
+title: "DDataStructure.bigint - Référence API DataStructure"
+description: "DDataStructure.bigint construit une structure décrivant un entier de type bigint."
 outline: [2, 3]
 pageClass: docs-layout-api
 prev:

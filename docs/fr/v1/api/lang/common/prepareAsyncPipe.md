@@ -1,6 +1,6 @@
 ---
-title: "DCommon.prepareAsyncPipe | référence API Common"
-description: "DCommon.prepareAsyncPipe : prépare une fabrique de compositions asynchrones typées."
+title: "DCommon.prepareAsyncPipe - Référence API Common"
+description: "DCommon.prepareAsyncPipe prépare une fabrique de compositions asynchrones typées."
 outline: [2, 3]
 pageClass: docs-layout-api
 prev:

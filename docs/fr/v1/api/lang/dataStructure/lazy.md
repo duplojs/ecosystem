@@ -1,6 +1,6 @@
 ---
-title: "DDataStructure.lazy | référence API DataStructure"
-description: "DDataStructure.lazy : diffère la résolution d’une structure à l’aide d’une fonction."
+title: "DDataStructure.lazy - Référence API DataStructure"
+description: "DDataStructure.lazy diffère la résolution d’une structure à l’aide d’une fonction."
 outline: [2, 3]
 pageClass: docs-layout-api
 prev:

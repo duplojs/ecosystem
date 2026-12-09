@@ -1,5 +1,5 @@
 ---
-title: "DString.charAt | référence API String"
+title: "DString.charAt - Référence API String"
 description: "DString.charAt lit l’unité de code située à un index entier positif ou nul."
 outline: [2, 3]
 pageClass: docs-layout-api

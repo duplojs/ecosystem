@@ -1,5 +1,5 @@
 ---
-title: "DEither.rewriteInformation | renommer les informations"
+title: "DEither.rewriteInformation - Référence API Either"
 description: "DEither.rewriteInformation permet de renommer les informations."
 outline: [2, 3]
 pageClass: docs-layout-api

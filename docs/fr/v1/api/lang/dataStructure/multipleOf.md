@@ -1,5 +1,5 @@
 ---
-title: "DDataStructure.multipleOf | référence API DataStructure"
+title: "DDataStructure.multipleOf - Référence API DataStructure"
 description: "DDataStructure.multipleOf construit une contrainte pour un nombre dont le reste de la division par un diviseur est nul."
 outline: [2, 3]
 pageClass: docs-layout-api

@@ -1,5 +1,5 @@
 ---
-title: "DGenerator.concat | enchaîner des itérables"
+title: "DGenerator.concat - Référence API Generator"
 description: "DGenerator.concat enchaîne les valeurs de plusieurs itérables synchrones."
 outline: [2, 3]
 pageClass: docs-layout-api

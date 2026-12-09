@@ -1,5 +1,5 @@
 ---
-title: "DCommon.createEnum | référence API Common"
+title: "DCommon.createEnum - Référence API Common"
 description: "DCommon.createEnum construit une énumération de chaînes littérales."
 outline: [2, 3]
 pageClass: docs-layout-api

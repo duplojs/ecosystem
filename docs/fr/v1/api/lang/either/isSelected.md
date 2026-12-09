@@ -1,5 +1,5 @@
 ---
-title: "DEither.isSelected | tester une sélection d’informations"
+title: "DEither.isSelected - Référence API Either"
 description: "DEither.isSelected teste si l’information d’un résultat est retenue par une sélection et affine son type."
 outline: [2, 3]
 pageClass: docs-layout-api

@@ -1,5 +1,5 @@
 ---
-title: "DPattern.isMatch | vérifier un motif"
+title: "DPattern.isMatch - Référence API Pattern"
 description: "Vérifier une valeur avec un motif et affiner son type grâce à DPattern.isMatch."
 outline: [2, 3]
 pageClass: docs-layout-api

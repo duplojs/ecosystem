@@ -1,5 +1,5 @@
 ---
-title: "DString.padStart | référence API String"
+title: "DString.padStart - Référence API String"
 description: "DString.padStart complète le début d’une chaîne avec un motif jusqu’à atteindre une longueur cible."
 outline: [2, 3]
 pageClass: docs-layout-api

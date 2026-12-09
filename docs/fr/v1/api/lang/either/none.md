@@ -1,5 +1,5 @@
 ---
-title: "DEither.none | représenter une absence"
+title: "DEither.none - Référence API Either"
 description: "DEither.none crée un Left qui représente une absence dans un Maybe."
 outline: [2, 3]
 pageClass: docs-layout-api

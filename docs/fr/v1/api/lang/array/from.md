@@ -1,5 +1,5 @@
 ---
-title: "DArray.from | construire un tableau depuis une source"
+title: "DArray.from - Référence API Array"
 description: "DArray.from convertit une source itérable, de type tableau ou asynchrone en tableau."
 outline: [2, 3]
 pageClass: docs-layout-api

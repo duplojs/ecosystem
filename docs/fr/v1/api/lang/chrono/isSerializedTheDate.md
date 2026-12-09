@@ -1,5 +1,5 @@
 ---
-title: "DChrono.isSerializedTheDate | référence API Chrono"
+title: "DChrono.isSerializedTheDate - Référence API Chrono"
 description: "DChrono.isSerializedTheDate vérifie une chaîne de date sérialisée reçue au runtime."
 outline: [2, 3]
 pageClass: docs-layout-api

@@ -1,5 +1,5 @@
 ---
-title: "DArray.findLastIndex | référence API Array"
+title: "DArray.findLastIndex - Référence API Array"
 description: "DArray.findLastIndex recherche le index du dernier élément qui satisfait un prédicat."
 outline: [2, 3]
 pageClass: docs-layout-api

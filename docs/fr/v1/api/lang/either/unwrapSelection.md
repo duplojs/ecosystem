@@ -1,6 +1,6 @@
 ---
-title: "DEither.unwrapSelection | extraire une sélection"
-description: "DEither.unwrapSelection extrait la valeur des variantes dont l’information est associée à `true` dans une sélection et transmet les autres entrées inchangées."
+title: "DEither.unwrapSelection - Référence API Either"
+description: "DEither.unwrapSelection extrait la valeur des variantes dont l’information est associée à true dans une sélection et transmet les autres entrées inchangées."
 outline: [2, 3]
 pageClass: docs-layout-api
 prev:

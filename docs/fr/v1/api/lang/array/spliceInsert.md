@@ -1,5 +1,5 @@
 ---
-title: "DArray.spliceInsert | insère des éléments avant un index"
+title: "DArray.spliceInsert - Référence API Array"
 description: "DArray.spliceInsert insère des éléments avant un index."
 outline: [2, 3]
 pageClass: docs-layout-api

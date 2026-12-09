@@ -1,5 +1,5 @@
 ---
-title: "DArray.spliceDelete | supprime une portion à partir d’un index"
+title: "DArray.spliceDelete - Référence API Array"
 description: "DArray.spliceDelete supprime une portion à partir d’un index."
 outline: [2, 3]
 pageClass: docs-layout-api

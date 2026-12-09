@@ -1,5 +1,5 @@
 ---
-title: "DArray.findAndSpliceReplace | remplace une portion à partir du premier élément qui satisfait un prédicat"
+title: "DArray.findAndSpliceReplace - Référence API Array"
 description: "DArray.findAndSpliceReplace remplace une portion à partir du premier élément qui satisfait un prédicat."
 outline: [2, 3]
 pageClass: docs-layout-api

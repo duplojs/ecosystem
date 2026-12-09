@@ -1,5 +1,5 @@
 ---
-title: "DDataStructure.negative | référence API DataStructure"
+title: "DDataStructure.negative - Référence API DataStructure"
 description: "DDataStructure.negative construit une contrainte pour un nombre négatif ou nul."
 outline: [2, 3]
 pageClass: docs-layout-api

@@ -1,6 +1,6 @@
 ---
-title: "DDataStructure.maxElements | référence API DataStructure"
-description: "`DDataStructure."
+title: "DDataStructure.maxElements - Référence API DataStructure"
+description: "DDataStructure.maxElements construit une contrainte qui exige au plus le nombre d’éléments indiqué."
 outline: [2, 3]
 pageClass: docs-layout-api
 prev:

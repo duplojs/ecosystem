@@ -1,5 +1,5 @@
 ---
-title: "DEither.whenHasInformation | traiter certaines informations"
+title: "DEither.whenHasInformation - Référence API Either"
 description: "DEither.whenHasInformation applique une callback à la valeur des résultats portant une information choisie et transmet les autres entrées inchangées."
 outline: [2, 3]
 pageClass: docs-layout-api

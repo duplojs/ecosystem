@@ -1,6 +1,6 @@
 ---
-title: "DCommon.asyncInnerPipe | référence API Common"
-description: "DCommon.asyncInnerPipe : compose des transformations asynchrones dans une fonction."
+title: "DCommon.asyncInnerPipe - Référence API Common"
+description: "DCommon.asyncInnerPipe compose des transformations asynchrones dans une fonction."
 outline: [2, 3]
 pageClass: docs-layout-api
 prev:

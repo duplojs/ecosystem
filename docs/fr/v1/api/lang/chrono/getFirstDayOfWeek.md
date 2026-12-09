@@ -1,5 +1,5 @@
 ---
-title: "DChrono.getFirstDayOfWeek | référence API Chrono"
+title: "DChrono.getFirstDayOfWeek - Référence API Chrono"
 description: "DChrono.getFirstDayOfWeek retourne le début de la semaine UTC d’une date."
 outline: [2, 3]
 pageClass: docs-layout-api

@@ -1,5 +1,5 @@
 ---
-title: "DPath.is | vérifier un chemin"
+title: "DPath.is - Référence API Path"
 description: "DPath.is vérifie si une chaîne respecte la syntaxe normalisée d’un chemin Unix, relatif ou absolu."
 outline: [2, 3]
 pageClass: docs-layout-api

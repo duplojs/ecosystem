@@ -1,5 +1,5 @@
 ---
-title: "DDataStructure.endsWith | référence API DataStructure"
+title: "DDataStructure.endsWith - Référence API DataStructure"
 description: "DDataStructure.endsWith construit une contrainte pour un suffixe donné."
 outline: [2, 3]
 pageClass: docs-layout-api

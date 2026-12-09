@@ -1,5 +1,5 @@
 ---
-title: "DArray.copyWithin | copie une plage vers une autre position du tableau"
+title: "DArray.copyWithin - Référence API Array"
 description: "DArray.copyWithin copie une plage vers une autre position du tableau."
 outline: [2, 3]
 pageClass: docs-layout-api

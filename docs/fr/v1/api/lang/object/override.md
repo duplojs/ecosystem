@@ -1,5 +1,5 @@
 ---
-title: "DObject.override | référence API Object"
+title: "DObject.override - Référence API Object"
 description: "DObject.override remplace certaines propriétés d’un objet par des valeurs compatibles avec son type."
 outline: [2, 3]
 pageClass: docs-layout-api

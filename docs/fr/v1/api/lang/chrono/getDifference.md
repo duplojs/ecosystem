@@ -1,5 +1,5 @@
 ---
-title: "DChrono.getDifference | référence API Chrono"
+title: "DChrono.getDifference - Référence API Chrono"
 description: "DChrono.getDifference calcule la durée signée entre une date et une date de référence."
 outline: [2, 3]
 pageClass: docs-layout-api

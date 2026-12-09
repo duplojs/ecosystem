@@ -1,6 +1,6 @@
 ---
-title: "DGenerator.asyncLoopAccumulator | produire une séquence asynchrone avec état"
-description: "Découvrez le fonctionnement et les usages de DGenerator.asyncLoopAccumulator."
+title: "DGenerator.asyncLoopAccumulator - Référence API Generator"
+description: "DGenerator.asyncLoopAccumulator produit une séquence asynchrone en conservant un état entre les tours."
 outline: [2, 3]
 pageClass: docs-layout-api
 prev:

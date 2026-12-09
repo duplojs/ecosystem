@@ -1,5 +1,5 @@
 ---
-title: "DObject.hasKeys | référence API Object"
+title: "DObject.hasKeys - Référence API Object"
 description: "DObject.hasKeys vérifie que des propriétés sont définies d’un objet."
 outline: [2, 3]
 pageClass: docs-layout-api

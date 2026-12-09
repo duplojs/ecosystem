@@ -1,5 +1,5 @@
 ---
-title: "DArray.findAndReplace | remplace le premier élément qui satisfait un prédicat"
+title: "DArray.findAndReplace - Référence API Array"
 description: "DArray.findAndReplace remplace le premier élément qui satisfait un prédicat."
 outline: [2, 3]
 pageClass: docs-layout-api

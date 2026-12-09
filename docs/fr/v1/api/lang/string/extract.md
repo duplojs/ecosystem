@@ -1,5 +1,5 @@
 ---
-title: "DString.extract | référence API String"
+title: "DString.extract - Référence API String"
 description: "DString.extract extrait une correspondance et ses groupes."
 outline: [2, 3]
 pageClass: docs-layout-api

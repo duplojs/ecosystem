@@ -1,5 +1,5 @@
 ---
-title: "DArray.length | référence API Array"
+title: "DArray.length - Référence API Array"
 description: "DArray.length retourne la longueur d’un tableau."
 outline: [2, 3]
 pageClass: docs-layout-api

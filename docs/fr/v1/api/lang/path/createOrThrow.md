@@ -1,5 +1,5 @@
 ---
-title: "DPath.createOrThrow | créer un chemin normalisé"
+title: "DPath.createOrThrow - Référence API Path"
 description: "DPath.createOrThrow normalise une chaîne et crée un chemin relatif ou absolu."
 outline: [2, 3]
 pageClass: docs-layout-api

@@ -1,5 +1,5 @@
 ---
-title: "DNumber.sort | référence API Number"
+title: "DNumber.sort - Référence API Number"
 description: "DNumber.sort trie les nombres d’un tableau dans une nouvelle collection."
 outline: [2, 3]
 pageClass: docs-layout-api

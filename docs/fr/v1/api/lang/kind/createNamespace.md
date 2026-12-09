@@ -1,6 +1,6 @@
 ---
-title: "DKind.createNamespace | Créer des kinds regroupés dans un espace de noms"
-description: "Créer des kinds regroupés dans un espace de noms."
+title: "DKind.createNamespace - Référence API Kind"
+description: "DKind.createNamespace crée des kinds regroupés dans un espace de noms."
 outline: [2, 3]
 pageClass: docs-layout-api
 prev:

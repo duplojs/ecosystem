@@ -1,5 +1,5 @@
 ---
-title: "DPattern.matchWithNumberOtherwise | traiter certains littéraux"
+title: "DPattern.matchWithNumberOtherwise - Référence API Pattern"
 description: "DPattern.matchWithNumberOtherwise permet de traiter certains littéraux parmi des nombres littéraux."
 outline: [2, 3]
 pageClass: docs-layout-api

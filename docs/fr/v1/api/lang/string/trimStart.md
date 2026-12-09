@@ -1,5 +1,5 @@
 ---
-title: "DString.trimStart | référence API String"
+title: "DString.trimStart - Référence API String"
 description: "DString.trimStart supprime les espaces blancs au début d’une chaîne."
 outline: [2, 3]
 pageClass: docs-layout-api

@@ -1,6 +1,6 @@
 ---
-title: "DDataStructure.createCodec | référence API DataStructure"
-description: "`DDataStructure."
+title: "DDataStructure.createCodec - Référence API DataStructure"
+description: "DDataStructure.createCodec définit la conversion d’une famille de valeurs entre sa représentation interne et une représentation externe."
 outline: [2, 3]
 pageClass: docs-layout-api
 prev:

@@ -1,5 +1,5 @@
 ---
-title: "DArray.fillAll | remplace tous les éléments par une même valeur"
+title: "DArray.fillAll - Référence API Array"
 description: "DArray.fillAll remplace tous les éléments par une même valeur."
 outline: [2, 3]
 pageClass: docs-layout-api

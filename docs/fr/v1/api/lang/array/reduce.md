@@ -1,5 +1,5 @@
 ---
-title: "DArray.reduce | réduire un tableau"
+title: "DArray.reduce - Référence API Array"
 description: "DArray.reduce parcourt un tableau avec un accumulateur et permet une sortie anticipée."
 outline: [2, 3]
 pageClass: docs-layout-api

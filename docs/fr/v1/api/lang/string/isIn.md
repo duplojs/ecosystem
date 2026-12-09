@@ -1,5 +1,5 @@
 ---
-title: "DString.isIn | référence API String"
+title: "DString.isIn - Référence API String"
 description: "DString.isIn vérifie qu’une chaîne appartient à une collection de valeurs autorisées."
 outline: [2, 3]
 pageClass: docs-layout-api

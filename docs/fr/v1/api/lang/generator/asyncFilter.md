@@ -1,5 +1,5 @@
 ---
-title: "DGenerator.asyncFilter | sélectionner des valeurs asynchrones"
+title: "DGenerator.asyncFilter - Référence API Generator"
 description: "DGenerator.asyncFilter sélectionne les valeurs d’un itérable synchrone ou asynchrone."
 outline: [2, 3]
 pageClass: docs-layout-api

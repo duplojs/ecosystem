@@ -1,5 +1,5 @@
 ---
-title: "DChrono.addYears | référence API Chrono"
+title: "DChrono.addYears - Référence API Chrono"
 description: "DChrono.addYears ajoute un nombre de années à une date."
 outline: [2, 3]
 pageClass: docs-layout-api

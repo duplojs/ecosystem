@@ -1,5 +1,5 @@
 ---
-title: "DNumber.min | référence API Number"
+title: "DNumber.min - Référence API Number"
 description: "DNumber.min retourne le plus petit nombre d’un tableau non vide avec Math.min."
 outline: [2, 3]
 pageClass: docs-layout-api

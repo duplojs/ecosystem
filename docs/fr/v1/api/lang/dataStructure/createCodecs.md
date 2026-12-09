@@ -1,6 +1,6 @@
 ---
-title: "DDataStructure.createCodecs | référence API DataStructure"
-description: "`DDataStructure."
+title: "DDataStructure.createCodecs - Référence API DataStructure"
+description: "DDataStructure.createCodecs regroupe plusieurs codecs dans un contexte réutilisable par les structures."
 outline: [2, 3]
 pageClass: docs-layout-api
 prev:

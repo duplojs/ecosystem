@@ -1,6 +1,6 @@
 ---
-title: "DCommon.pipe | référence API Common"
-description: "DCommon.pipe : enchaîne des transformations sur une valeur."
+title: "DCommon.pipe - Référence API Common"
+description: "DCommon.pipe enchaîne des transformations sur une valeur."
 outline: [2, 3]
 pageClass: docs-layout-api
 prev:

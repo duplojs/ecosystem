@@ -1,5 +1,5 @@
 ---
-title: "DArray.flat | référence API Array"
+title: "DArray.flat - Référence API Array"
 description: "DArray.flat aplatit les tableaux imbriqués selon la profondeur indiquée."
 outline: [2, 3]
 pageClass: docs-layout-api

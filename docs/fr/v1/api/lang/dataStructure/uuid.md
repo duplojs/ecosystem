@@ -1,5 +1,5 @@
 ---
-title: "DDataStructure.uuid | référence API DataStructure"
+title: "DDataStructure.uuid - Référence API DataStructure"
 description: "DDataStructure.uuid construit une contrainte pour un UUID au format reconnu."
 outline: [2, 3]
 pageClass: docs-layout-api

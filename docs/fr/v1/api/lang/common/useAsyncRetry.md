@@ -1,5 +1,5 @@
 ---
-title: "DCommon.useAsyncRetry | référence API Common"
+title: "DCommon.useAsyncRetry - Référence API Common"
 description: "DCommon.useAsyncRetry répète une opération asynchrone tant que son résultat demande une nouvelle tentative et que la limite n’est pas atteinte."
 outline: [2, 3]
 pageClass: docs-layout-api

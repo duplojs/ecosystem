@@ -1,5 +1,5 @@
 ---
-title: "DObject.keys | référence API Object"
+title: "DObject.keys - Référence API Object"
 description: "DObject.keys retourne les clés énumérables d’un objet avec leur type."
 outline: [2, 3]
 pageClass: docs-layout-api

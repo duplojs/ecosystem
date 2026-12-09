@@ -1,5 +1,5 @@
 ---
-title: "DString.last | référence API String"
+title: "DString.last - Référence API String"
 description: "DString.last lit la dernière unité de code d’une chaîne."
 outline: [2, 3]
 pageClass: docs-layout-api

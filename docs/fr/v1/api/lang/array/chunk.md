@@ -1,5 +1,5 @@
 ---
-title: "DArray.chunk | référence API Array"
+title: "DArray.chunk - Référence API Array"
 description: "DArray.chunk découpe le tableau en sous-tableaux de taille limitée."
 outline: [2, 3]
 pageClass: docs-layout-api

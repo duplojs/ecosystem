@@ -1,5 +1,5 @@
 ---
-title: "DDataStructure.maxCharacters | référence API DataStructure"
+title: "DDataStructure.maxCharacters - Référence API DataStructure"
 description: "DDataStructure.maxCharacters construit une contrainte pour une longueur maximale."
 outline: [2, 3]
 pageClass: docs-layout-api

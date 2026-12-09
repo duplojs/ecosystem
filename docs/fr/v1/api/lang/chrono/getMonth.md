@@ -1,5 +1,5 @@
 ---
-title: "DChrono.getMonth | référence API Chrono"
+title: "DChrono.getMonth - Référence API Chrono"
 description: "DChrono.getMonth lit le numéro du mois d’une date."
 outline: [2, 3]
 pageClass: docs-layout-api

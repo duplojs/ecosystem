@@ -1,6 +1,6 @@
 ---
-title: "Port : déclarer une capacité | Invocation"
-description: "Port : déclarer une capacité avec DInvocation."
+title: "Port - Référence API Invocation"
+description: "Un Port représente une capacité attendue sans imposer sa technologie."
 outline: [2, 3]
 pageClass: docs-layout-api
 prev:

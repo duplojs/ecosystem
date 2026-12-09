@@ -1,6 +1,6 @@
 ---
-title: "DString.prepend | référence API String"
-description: "DString.prepend ajoute une ou plusieurs chaînes avant une chaîne initiale. Les éléments ajoutés gardent l’ordre dans lequel ils sont fournis, sans séparateur."
+title: "DString.prepend - Référence API String"
+description: "DString.prepend ajoute une ou plusieurs chaînes avant une chaîne initiale en conservant leur ordre."
 outline: [2, 3]
 pageClass: docs-layout-api
 prev:

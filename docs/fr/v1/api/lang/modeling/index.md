@@ -1,5 +1,5 @@
 ---
-title: "Modeling | référence API Lang"
+title: "Modeling - Référence API de Lang"
 description: "Exprimer des modèles métier et leurs règles avec DModeling."
 outline: [2, 3]
 lastUpdated: false

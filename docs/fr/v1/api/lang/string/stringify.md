@@ -1,5 +1,5 @@
 ---
-title: "DString.stringify | référence API String"
+title: "DString.stringify - Référence API String"
 description: "Documentation de DString.stringify pour les chaînes de caractères."
 outline: [2, 3]
 pageClass: docs-layout-api

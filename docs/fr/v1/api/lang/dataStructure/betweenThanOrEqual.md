@@ -1,5 +1,5 @@
 ---
-title: "DDataStructure.betweenThanOrEqual | référence API DataStructure"
+title: "DDataStructure.betweenThanOrEqual - Référence API DataStructure"
 description: "DDataStructure.betweenThanOrEqual construit une contrainte pour un nombre compris entre deux bornes incluses."
 outline: [2, 3]
 pageClass: docs-layout-api

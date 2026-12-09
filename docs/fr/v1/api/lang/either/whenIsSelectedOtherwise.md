@@ -1,5 +1,5 @@
 ---
-title: "DEither.whenIsSelectedOtherwise | traiter une sélection ou les autres entrées"
+title: "DEither.whenIsSelectedOtherwise - Référence API Either"
 description: "DEither.whenIsSelectedOtherwise applique une callback à la valeur des variantes retenues par une sélection ou une callback de repli à l’entrée entière."
 outline: [2, 3]
 pageClass: docs-layout-api

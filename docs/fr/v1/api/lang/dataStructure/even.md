@@ -1,5 +1,5 @@
 ---
-title: "DDataStructure.even | référence API DataStructure"
+title: "DDataStructure.even - Référence API DataStructure"
 description: "DDataStructure.even construit une contrainte pour un nombre dont le reste de la division par deux est nul."
 outline: [2, 3]
 pageClass: docs-layout-api

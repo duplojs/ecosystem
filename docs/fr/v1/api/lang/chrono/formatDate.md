@@ -1,5 +1,5 @@
 ---
-title: "DChrono.formatDate | référence API Chrono"
+title: "DChrono.formatDate - Référence API Chrono"
 description: "DChrono.formatDate formate une date dans un fuseau horaire avec les jetons pris en charge."
 outline: [2, 3]
 pageClass: docs-layout-api

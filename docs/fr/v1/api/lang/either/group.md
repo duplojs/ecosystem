@@ -1,5 +1,5 @@
 ---
-title: "DEither.group | regrouper des résultats"
+title: "DEither.group - Référence API Either"
 description: "DEither.group regroupe les valeurs des Right ou retourne le premier Left."
 outline: [2, 3]
 pageClass: docs-layout-api

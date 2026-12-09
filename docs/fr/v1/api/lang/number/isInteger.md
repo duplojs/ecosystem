@@ -1,5 +1,5 @@
 ---
-title: "DNumber.isInteger | référence API Number"
+title: "DNumber.isInteger - Référence API Number"
 description: "DNumber.isInteger vérifie qu’un nombre est entier."
 outline: [2, 3]
 pageClass: docs-layout-api

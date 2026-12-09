@@ -1,6 +1,6 @@
 ---
-title: "DCommon.whenNot | référence API Common"
-description: "DCommon.whenNot : applique une transformation lorsque le prédicat refuse la valeur."
+title: "DCommon.whenNot - Référence API Common"
+description: "DCommon.whenNot applique une transformation lorsque le prédicat refuse la valeur."
 outline: [2, 3]
 pageClass: docs-layout-api
 prev:

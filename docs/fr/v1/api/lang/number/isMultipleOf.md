@@ -1,5 +1,5 @@
 ---
-title: "DNumber.isMultipleOf | référence API Number"
+title: "DNumber.isMultipleOf - Référence API Number"
 description: "DNumber.isMultipleOf vérifie qu’un nombre est un multiple d’une valeur donnée."
 outline: [2, 3]
 pageClass: docs-layout-api

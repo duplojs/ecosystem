@@ -1,5 +1,5 @@
 ---
-title: "DCommon.toJSON | référence API Common"
+title: "DCommon.toJSON - Référence API Common"
 description: "DCommon.toJSON applique récursivement les méthodes toJSON."
 outline: [2, 3]
 pageClass: docs-layout-api

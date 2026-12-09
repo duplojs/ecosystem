@@ -1,5 +1,5 @@
 ---
-title: "DChrono.addTime | référence API Chrono"
+title: "DChrono.addTime - Référence API Chrono"
 description: "DChrono.addTime ajoute une durée à une date ou à une autre durée."
 outline: [2, 3]
 pageClass: docs-layout-api

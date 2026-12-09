@@ -1,5 +1,5 @@
 ---
-title: "DGenerator.filter | sélectionner les valeurs"
+title: "DGenerator.filter - Référence API Generator"
 description: "DGenerator.filter conserve les valeurs d’un itérable synchrone qui satisfont un prédicat."
 outline: [2, 3]
 pageClass: docs-layout-api

@@ -1,5 +1,5 @@
 ---
-title: "DGenerator.asyncChunk | découper une séquence asynchrone"
+title: "DGenerator.asyncChunk - Référence API Generator"
 description: "DGenerator.asyncChunk découpe un itérable synchrone ou asynchrone en groupes successifs."
 outline: [2, 3]
 pageClass: docs-layout-api

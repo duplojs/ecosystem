@@ -1,6 +1,6 @@
 ---
-title: "DCommon.forwardLog | référence API Common"
-description: "DCommon.forwardLog : affiche une valeur avec console.log et la retourne."
+title: "DCommon.forwardLog - Référence API Common"
+description: "DCommon.forwardLog affiche une valeur avec console.log et la retourne."
 outline: [2, 3]
 pageClass: docs-layout-api
 prev:

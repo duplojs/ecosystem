@@ -1,5 +1,5 @@
 ---
-title: "DChrono.subtractYears | référence API Chrono"
+title: "DChrono.subtractYears - Référence API Chrono"
 description: "DChrono.subtractYears soustrait un nombre de années à une date."
 outline: [2, 3]
 pageClass: docs-layout-api

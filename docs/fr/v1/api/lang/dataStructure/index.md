@@ -1,5 +1,5 @@
 ---
-title: "DataStructure | référence API Lang"
+title: "DataStructure - Référence API de Lang"
 description: "Décrire, valider et convertir des données avec DDataStructure."
 outline: [2, 3]
 lastUpdated: false

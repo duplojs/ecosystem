@@ -1,5 +1,5 @@
 ---
-title: "DPattern.matchWithEntity | discriminer par identité"
+title: "DPattern.matchWithEntity - Référence API Pattern"
 description: "DPattern.matchWithEntity sélectionne des traitements pour une union d’entités identifiées."
 outline: [2, 3]
 pageClass: docs-layout-api

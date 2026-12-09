@@ -1,5 +1,5 @@
 ---
-title: "DString.sortCompare | référence API String"
+title: "DString.sortCompare - Référence API String"
 description: "Documentation de DString.sortCompare pour les chaînes de caractères."
 outline: [2, 3]
 pageClass: docs-layout-api

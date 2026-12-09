@@ -1,5 +1,5 @@
 ---
-title: "DEither.extractErrorInLeft | extraire des erreurs d’un Left"
+title: "DEither.extractErrorInLeft - Référence API Either"
 description: "DEither.extractErrorInLeft permet de extraire des erreurs d’un Left."
 outline: [2, 3]
 pageClass: docs-layout-api

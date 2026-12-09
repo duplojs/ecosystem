@@ -1,5 +1,5 @@
 ---
-title: "DObject.to | référence API Object"
+title: "DObject.to - Référence API Object"
 description: "DObject.to construit un objet en appliquant plusieurs fonctions à une même entrée."
 outline: [2, 3]
 pageClass: docs-layout-api

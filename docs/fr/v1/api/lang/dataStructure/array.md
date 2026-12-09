@@ -1,6 +1,6 @@
 ---
-title: "DDataStructure.array | référence API DataStructure"
-description: "DDataStructure.array : décrit un tableau dont chaque élément respecte une même structure."
+title: "DDataStructure.array - Référence API DataStructure"
+description: "DDataStructure.array décrit un tableau dont chaque élément respecte une même structure."
 outline: [2, 3]
 pageClass: docs-layout-api
 prev:

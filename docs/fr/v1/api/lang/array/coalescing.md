@@ -1,5 +1,5 @@
 ---
-title: "DArray.coalescing | normaliser une valeur en tableau"
+title: "DArray.coalescing - Référence API Array"
 description: "DArray.coalescing place une valeur dans un tableau ou conserve le tableau fourni."
 outline: [2, 3]
 pageClass: docs-layout-api

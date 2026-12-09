@@ -1,5 +1,5 @@
 ---
-title: "DObject.discriminateEntryValue | référence API Object"
+title: "DObject.discriminateEntryValue - Référence API Object"
 description: "DObject.discriminateEntryValue teste la valeur d’une entrée avec un prédicat."
 outline: [2, 3]
 pageClass: docs-layout-api

@@ -1,5 +1,5 @@
 ---
-title: "DArray.indexOf | référence API Array"
+title: "DArray.indexOf - Référence API Array"
 description: "DArray.indexOf recherche le index de la première occurrence d’une valeur."
 outline: [2, 3]
 pageClass: docs-layout-api

@@ -1,6 +1,6 @@
 ---
-title: "withAdditionalResult : étendre un résultat | Invocation"
-description: "withAdditionalResult : étendre un résultat avec DInvocation."
+title: "DInvocation.withAdditionalResult - Référence API Invocation"
+description: "DInvocation.withAdditionalResult permet d’étendre le contrat de résultat d’une fonction avec des issues supplémentaires."
 outline: [2, 3]
 pageClass: docs-layout-api
 prev:

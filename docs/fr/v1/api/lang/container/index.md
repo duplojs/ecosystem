@@ -1,5 +1,5 @@
 ---
-title: "Container | référence API Lang"
+title: "Container - Référence API de Lang"
 description: "Organiser des valeurs et contrôler l'exécution de tâches avec DContainer."
 outline: [2, 3]
 lastUpdated: false

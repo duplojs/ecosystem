@@ -1,5 +1,5 @@
 ---
-title: "DEither.success | créer une réussite avec une valeur"
+title: "DEither.success - Référence API Either"
 description: "DEither.success crée un Right standardisé qui représente une réussite et contient une valeur."
 outline: [2, 3]
 pageClass: docs-layout-api

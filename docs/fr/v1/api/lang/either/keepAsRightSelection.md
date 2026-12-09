@@ -1,5 +1,5 @@
 ---
-title: "DEither.keepAsRightSelection | reclasser avec une sélection"
+title: "DEither.keepAsRightSelection - Référence API Either"
 description: "DEither.keepAsRightSelection permet de reclasser avec une sélection."
 outline: [2, 3]
 pageClass: docs-layout-api

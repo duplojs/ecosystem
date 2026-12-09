@@ -1,5 +1,5 @@
 ---
-title: "DArray.set | remplace un élément à partir de son index"
+title: "DArray.set - Référence API Array"
 description: "DArray.set remplace un élément à partir de son index."
 outline: [2, 3]
 pageClass: docs-layout-api

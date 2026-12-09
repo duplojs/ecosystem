@@ -1,5 +1,5 @@
 ---
-title: "DString.pop | référence API String"
+title: "DString.pop - Référence API String"
 description: "DString.pop retire la dernière unité de code d’une chaîne."
 outline: [2, 3]
 pageClass: docs-layout-api

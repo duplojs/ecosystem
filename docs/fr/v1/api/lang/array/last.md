@@ -1,5 +1,5 @@
 ---
-title: "DArray.last | référence API Array"
+title: "DArray.last - Référence API Array"
 description: "DArray.last lit le dernier élément d’un tableau."
 outline: [2, 3]
 pageClass: docs-layout-api

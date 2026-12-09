@@ -1,6 +1,6 @@
 ---
-title: "DCommon.infer | référence API Common"
-description: "DCommon.infer déduit des contraintes compatibles avec une valeur littérale et le type attendu, tout en conservant le type littéral dans le résultat. Il est utile notamment pour une propriété transmise à une fonction générique, lorsque sa valeur exacte doit rester visible dans le type obtenu."
+title: "DCommon.infer - Référence API Common"
+description: "DCommon.infer déduit des contraintes compatibles avec une valeur littérale et le type attendu en conservant son type littéral."
 outline: [2, 3]
 pageClass: docs-layout-api
 prev:

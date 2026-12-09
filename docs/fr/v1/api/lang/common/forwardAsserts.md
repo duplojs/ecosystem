@@ -1,6 +1,6 @@
 ---
-title: "DCommon.forwardAsserts | référence API Common"
-description: "DCommon.forwardAsserts : vérifie une valeur et la retourne si le prédicat réussit."
+title: "DCommon.forwardAsserts - Référence API Common"
+description: "DCommon.forwardAsserts vérifie une valeur et la retourne si le prédicat réussit."
 outline: [2, 3]
 pageClass: docs-layout-api
 prev:

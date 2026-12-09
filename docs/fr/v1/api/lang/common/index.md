@@ -1,5 +1,5 @@
 ---
-title: "Common | référence API Lang"
+title: "Common - Référence API de Lang"
 description: "Composer des traitements et manipuler des valeurs avec les utilitaires Common de @duplojs/lang."
 outline: [2, 3]
 lastUpdated: false

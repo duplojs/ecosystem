@@ -1,6 +1,6 @@
 ---
-title: "DPath.concatSegment | assembler des segments"
-description: "DPath.concatSegment permet de assembler des segments."
+title: "DPath.concatSegment - Référence API Path"
+description: "DPath.concatSegment permet d’assembler des segments."
 outline: [2, 3]
 pageClass: docs-layout-api
 prev:

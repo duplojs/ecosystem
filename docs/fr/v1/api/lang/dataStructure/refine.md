@@ -1,6 +1,6 @@
 ---
-title: "DDataStructure.refine | référence API DataStructure"
-description: "`DDataStructure."
+title: "DDataStructure.refine - Référence API DataStructure"
+description: "DDataStructure.refine crée une contrainte à partir d’une condition personnalisée."
 outline: [2, 3]
 pageClass: docs-layout-api
 prev:

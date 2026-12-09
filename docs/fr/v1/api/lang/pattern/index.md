@@ -1,5 +1,5 @@
 ---
-title: "Pattern | référence API Lang"
+title: "Pattern - Référence API de Lang"
 description: "Discriminer et traiter des valeurs avec DPattern."
 outline: [2, 3]
 lastUpdated: false

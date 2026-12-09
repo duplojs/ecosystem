@@ -1,5 +1,5 @@
 ---
-title: "DArray.minElements | référence API Array"
+title: "DArray.minElements - Référence API Array"
 description: "DArray.minElements vérifie le nombre minimal d’éléments d’un tableau."
 outline: [2, 3]
 pageClass: docs-layout-api

@@ -1,5 +1,5 @@
 ---
-title: "DString.lengthEqual | référence API String"
+title: "DString.lengthEqual - Référence API String"
 description: "DString.lengthEqual vérifie qu’une chaîne possède exactement la longueur demandée."
 outline: [2, 3]
 pageClass: docs-layout-api

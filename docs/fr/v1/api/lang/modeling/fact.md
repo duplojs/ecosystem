@@ -1,5 +1,5 @@
 ---
-title: "Fact | représenter un changement métier"
+title: "Fact - Référence API Modeling"
 description: "Définir et appliquer un changement métier à une entité avec DModeling.createFact."
 outline: [2, 3]
 pageClass: docs-layout-api

@@ -1,5 +1,5 @@
 ---
-title: "DString.replaceAll | référence API String"
+title: "DString.replaceAll - Référence API String"
 description: "DString.replaceAll remplace toutes les correspondances d’un motif par du texte."
 outline: [2, 3]
 pageClass: docs-layout-api

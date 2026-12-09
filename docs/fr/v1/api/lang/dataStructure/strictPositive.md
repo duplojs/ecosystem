@@ -1,5 +1,5 @@
 ---
-title: "DDataStructure.strictPositive | référence API DataStructure"
+title: "DDataStructure.strictPositive - Référence API DataStructure"
 description: "DDataStructure.strictPositive construit une contrainte pour un nombre strictement positif."
 outline: [2, 3]
 pageClass: docs-layout-api

@@ -1,5 +1,5 @@
 ---
-title: "DArray.map | référence API Array"
+title: "DArray.map - Référence API Array"
 description: "DArray.map transforme chaque élément du tableau."
 outline: [2, 3]
 pageClass: docs-layout-api

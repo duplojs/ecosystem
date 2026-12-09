@@ -1,5 +1,5 @@
 ---
-title: "DContainer.createMap | associer des clés à des valeurs"
+title: "DContainer.createMap - Référence API Container"
 description: "DContainer.createMap permet de associer des clés à des valeurs."
 outline: [2, 3]
 pageClass: docs-layout-api

@@ -1,5 +1,5 @@
 ---
-title: "DDataStructure.odd | référence API DataStructure"
+title: "DDataStructure.odd - Référence API DataStructure"
 description: "DDataStructure.odd construit une contrainte pour un nombre dont le reste de la division par deux est non nul."
 outline: [2, 3]
 pageClass: docs-layout-api

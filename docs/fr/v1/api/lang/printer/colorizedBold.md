@@ -1,6 +1,6 @@
 ---
-title: "DPrinter.colorizedBold | colorer du texte en gras"
-description: "`DPrinter.colorizedBold` combine une couleur ANSI et le gras pour mettre une chaîne en valeur."
+title: "DPrinter.colorizedBold - Référence API Printer"
+description: "DPrinter.colorizedBold combine une couleur ANSI et le gras pour mettre une chaîne en valeur."
 outline: [2, 3]
 pageClass: docs-layout-api
 prev:

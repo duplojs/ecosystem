@@ -1,6 +1,6 @@
 ---
-title: "DCommon.print | référence API Common"
-description: "DCommon.print : affiche une valeur et la retourne."
+title: "DCommon.print - Référence API Common"
+description: "DCommon.print affiche une valeur et la retourne."
 outline: [2, 3]
 pageClass: docs-layout-api
 prev:

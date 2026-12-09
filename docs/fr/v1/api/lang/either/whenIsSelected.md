@@ -1,5 +1,5 @@
 ---
-title: "DEither.whenIsSelected | traiter une sélection"
+title: "DEither.whenIsSelected - Référence API Either"
 description: "DEither.whenIsSelected applique une callback à la valeur des variantes retenues par une sélection et transmet les autres entrées inchangées."
 outline: [2, 3]
 pageClass: docs-layout-api

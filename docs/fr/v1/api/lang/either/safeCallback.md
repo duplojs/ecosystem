@@ -1,5 +1,5 @@
 ---
-title: "DEither.safeCallback | capturer les exceptions d’une callback"
+title: "DEither.safeCallback - Référence API Either"
 description: "DEither.safeCallback transforme le retour ou l’exception d’une callback en résultat explicite."
 outline: [2, 3]
 pageClass: docs-layout-api

@@ -1,6 +1,6 @@
 ---
-title: "DChrono.minDate | référence API Chrono"
-description: "`DChrono.minDate` retourne la date la plus ancienne d’un tableau."
+title: "DChrono.minDate - Référence API Chrono"
+description: "DChrono.minDate retourne la date la plus ancienne d’un tableau."
 outline: [2, 3]
 pageClass: docs-layout-api
 prev:

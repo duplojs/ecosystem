@@ -1,5 +1,5 @@
 ---
-title: "DChrono.computeTime | référence API Chrono"
+title: "DChrono.computeTime - Référence API Chrono"
 description: "DChrono.computeTime exprime une durée dans l’unité demandée."
 outline: [2, 3]
 pageClass: docs-layout-api

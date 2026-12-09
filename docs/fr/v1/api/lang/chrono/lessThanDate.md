@@ -1,5 +1,5 @@
 ---
-title: "DChrono.lessThanDate | référence API Chrono"
+title: "DChrono.lessThanDate - Référence API Chrono"
 description: "DChrono.lessThanDate vérifie si une date est antérieure à une date de référence."
 outline: [2, 3]
 pageClass: docs-layout-api

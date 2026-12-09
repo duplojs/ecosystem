@@ -1,5 +1,5 @@
 ---
-title: "DGenerator.asyncMap | transformer des valeurs asynchrones"
+title: "DGenerator.asyncMap - Référence API Generator"
 description: "DGenerator.asyncMap transforme les valeurs d’un itérable synchrone ou asynchrone."
 outline: [2, 3]
 pageClass: docs-layout-api

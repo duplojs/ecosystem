@@ -1,6 +1,6 @@
 ---
-title: "DCommon.asyncPipe | référence API Common"
-description: "DCommon.asyncPipe : enchaîne des transformations en attendant leurs résultats."
+title: "DCommon.asyncPipe - Référence API Common"
+description: "DCommon.asyncPipe enchaîne des transformations en attendant leurs résultats."
 outline: [2, 3]
 pageClass: docs-layout-api
 prev:

@@ -1,5 +1,5 @@
 ---
-title: "DDataStructure.startsWith | référence API DataStructure"
+title: "DDataStructure.startsWith - Référence API DataStructure"
 description: "DDataStructure.startsWith construit une contrainte pour un préfixe donné."
 outline: [2, 3]
 pageClass: docs-layout-api

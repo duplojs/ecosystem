@@ -1,5 +1,5 @@
 ---
-title: "DDataStructure.boolean | référence API DataStructure"
+title: "DDataStructure.boolean - Référence API DataStructure"
 description: "DDataStructure.boolean construit une structure décrivant un booléen."
 outline: [2, 3]
 pageClass: docs-layout-api

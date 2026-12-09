@@ -1,5 +1,5 @@
 ---
-title: "DString.isComposedOf | référence API String"
+title: "DString.isComposedOf - Référence API String"
 description: "DString.isComposedOf vérifie que tous les caractères d’une chaîne appartiennent aux plages indiquées."
 outline: [2, 3]
 pageClass: docs-layout-api

@@ -1,5 +1,5 @@
 ---
-title: "DArray.findDuplicates | référence API Array"
+title: "DArray.findDuplicates - Référence API Array"
 description: "DArray.findDuplicates recherche les valeurs répétées dans un tableau."
 outline: [2, 3]
 pageClass: docs-layout-api

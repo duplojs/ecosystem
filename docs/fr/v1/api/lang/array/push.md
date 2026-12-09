@@ -1,5 +1,5 @@
 ---
-title: "DArray.push | ajouter des valeurs à la fin"
+title: "DArray.push - Référence API Array"
 description: "DArray.push ajoute une ou plusieurs valeurs à la fin du tableau source."
 outline: [2, 3]
 pageClass: docs-layout-api

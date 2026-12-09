@@ -1,6 +1,6 @@
 ---
-title: "DGenerator.loop | produire une séquence"
-description: "Découvrez le fonctionnement et les usages de DGenerator.loop."
+title: "DGenerator.loop - Référence API Generator"
+description: "DGenerator.loop crée une séquence synchrone en répétant une opération à la demande."
 outline: [2, 3]
 pageClass: docs-layout-api
 prev:

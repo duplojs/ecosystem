@@ -1,6 +1,6 @@
 ---
-title: "DChrono.subtractHours | référence API Chrono"
-description: "DChrono.subtractHours soustrait un nombre de heures à une date."
+title: "DChrono.subtractHours - Référence API Chrono"
+description: "DChrono.subtractHours soustrait un nombre d’heures à une date."
 outline: [2, 3]
 pageClass: docs-layout-api
 prev:

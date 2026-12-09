@@ -1,5 +1,5 @@
 ---
-title: "DPath.declarePath | déclarer un chemin connu"
+title: "DPath.declarePath - Référence API Path"
 description: "DPath.declarePath déclare un littéral valide comme chemin relatif ou absolu."
 outline: [2, 3]
 pageClass: docs-layout-api

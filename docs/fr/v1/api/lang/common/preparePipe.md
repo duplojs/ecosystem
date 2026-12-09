@@ -1,6 +1,6 @@
 ---
-title: "DCommon.preparePipe | référence API Common"
-description: "DCommon.preparePipe : prépare une fabrique de compositions typées."
+title: "DCommon.preparePipe - Référence API Common"
+description: "DCommon.preparePipe prépare une fabrique de compositions typées."
 outline: [2, 3]
 pageClass: docs-layout-api
 prev:

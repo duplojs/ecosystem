@@ -1,5 +1,5 @@
 ---
-title: "DString.minCharacters | référence API String"
+title: "DString.minCharacters - Référence API String"
 description: "DString.minCharacters vérifie qu’une chaîne atteint une longueur minimale."
 outline: [2, 3]
 pageClass: docs-layout-api

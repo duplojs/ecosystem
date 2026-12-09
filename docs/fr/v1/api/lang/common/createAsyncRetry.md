@@ -1,5 +1,5 @@
 ---
-title: "DCommon.createAsyncRetry | référence API Common"
+title: "DCommon.createAsyncRetry - Référence API Common"
 description: "DCommon.createAsyncRetry crée une fonction asynchrone réutilisable qui répète une opération selon son résultat."
 outline: [2, 3]
 pageClass: docs-layout-api

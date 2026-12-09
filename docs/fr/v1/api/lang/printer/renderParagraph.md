@@ -1,6 +1,6 @@
 ---
-title: "DPrinter.renderParagraph | assembler un paragraphe"
-description: "`DPrinter.renderParagraph` assemble des valeurs en les séparant par des fins de ligne et peut indenter chaque ligne du résultat."
+title: "DPrinter.renderParagraph - Référence API Printer"
+description: "DPrinter.renderParagraph assemble des valeurs en les séparant par des fins de ligne et peut indenter chaque ligne du résultat."
 outline: [2, 3]
 pageClass: docs-layout-api
 prev:

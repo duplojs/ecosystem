@@ -1,5 +1,5 @@
 ---
-title: "DGenerator.asyncGroup | regrouper une séquence asynchrone"
+title: "DGenerator.asyncGroup - Référence API Generator"
 description: "DGenerator.asyncGroup répartit les valeurs d’un itérable dans des groupes nommés."
 outline: [2, 3]
 pageClass: docs-layout-api

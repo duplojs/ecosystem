@@ -1,5 +1,5 @@
 ---
-title: "DString.padEnd | référence API String"
+title: "DString.padEnd - Référence API String"
 description: "DString.padEnd complète la fin d’une chaîne avec un motif jusqu’à atteindre une longueur cible."
 outline: [2, 3]
 pageClass: docs-layout-api

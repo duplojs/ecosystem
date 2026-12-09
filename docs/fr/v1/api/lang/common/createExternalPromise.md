@@ -1,5 +1,5 @@
 ---
-title: "DCommon.createExternalPromise | référence API Common"
+title: "DCommon.createExternalPromise - Référence API Common"
 description: "DCommon.createExternalPromise crée une promesse et expose ses fonctions de résolution et de rejet pour les utiliser depuis un autre contexte."
 outline: [2, 3]
 pageClass: docs-layout-api

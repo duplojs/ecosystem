@@ -1,6 +1,6 @@
 ---
-title: "DCommon.truthy | référence API Common"
-description: "DCommon.truthy : teste si une valeur est considérée comme vraie par JavaScript."
+title: "DCommon.truthy - Référence API Common"
+description: "DCommon.truthy teste si une valeur est considérée comme vraie par JavaScript."
 outline: [2, 3]
 pageClass: docs-layout-api
 prev:

@@ -1,5 +1,5 @@
 ---
-title: "Constantes Printer | référence API Lang"
+title: "Constantes Printer - Référence API Printer"
 description: "Constantes d’indentation, de fin de ligne et de tiret de DPrinter."
 outline: 2
 pageClass: docs-layout-api

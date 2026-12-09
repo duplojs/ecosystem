@@ -1,5 +1,5 @@
 ---
-title: "DPattern.when | sélectionner les valeurs acceptées par un prédicat"
+title: "DPattern.when - Référence API Pattern"
 description: "Sélectionner les valeurs acceptées par un prédicat avec DPattern.when."
 outline: [2, 3]
 pageClass: docs-layout-api

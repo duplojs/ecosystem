@@ -1,6 +1,6 @@
 ---
-title: "DCommon.tap | référence API Common"
-description: "DCommon.tap : exécute un traitement secondaire et conserve la valeur."
+title: "DCommon.tap - Référence API Common"
+description: "DCommon.tap exécute un traitement secondaire et conserve la valeur."
 outline: [2, 3]
 pageClass: docs-layout-api
 prev:

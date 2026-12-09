@@ -1,6 +1,6 @@
 ---
-title: "DCommon.instanceOf | référence API Common"
-description: "DCommon.instanceOf : vérifie si une valeur est une instance d’un constructeur ou de l’un des constructeurs fournis."
+title: "DCommon.instanceOf - Référence API Common"
+description: "DCommon.instanceOf vérifie si une valeur est une instance d’un constructeur ou de l’un des constructeurs fournis."
 outline: [2, 3]
 pageClass: docs-layout-api
 prev:

@@ -1,6 +1,6 @@
 ---
-title: "DChrono.sortTimes | référence API Chrono"
-description: "`DChrono.sortTimes` trie des durées par ordre croissant ou décroissant."
+title: "DChrono.sortTimes - Référence API Chrono"
+description: "DChrono.sortTimes trie des durées par ordre croissant ou décroissant."
 outline: [2, 3]
 pageClass: docs-layout-api
 prev:

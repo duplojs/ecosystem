@@ -1,5 +1,5 @@
 ---
-title: "DChrono.subtractMonths | référence API Chrono"
+title: "DChrono.subtractMonths - Référence API Chrono"
 description: "DChrono.subtractMonths soustrait un nombre de mois à une date."
 outline: [2, 3]
 pageClass: docs-layout-api

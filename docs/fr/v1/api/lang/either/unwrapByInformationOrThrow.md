@@ -1,5 +1,5 @@
 ---
-title: "DEither.unwrapByInformationOrThrow | extraire selon une information ou lever une exception"
+title: "DEither.unwrapByInformationOrThrow - Référence API Either"
 description: "DEither.unwrapByInformationOrThrow extrait la valeur d’un résultat portant une information ciblée ou lève une exception si l’entrée ne correspond pas."
 outline: [2, 3]
 pageClass: docs-layout-api
