@@ -59,6 +59,70 @@ export const frV1ThemeConfig = {
 				link: `${apiRoot}lang/`,
 			},
 			{
+				text: "Modeling",
+				collapsed: true,
+				items: [
+					{
+						text: "Vue d’ensemble",
+						link: `${apiRoot}lang/modeling/`,
+					},
+					{
+						text: "NewType",
+						link: `${apiRoot}lang/modeling/newType`,
+					},
+					{
+						text: "TaggedObject",
+						link: `${apiRoot}lang/modeling/taggedObject`,
+					},
+					{
+						text: "Entity",
+						link: `${apiRoot}lang/modeling/entity`,
+					},
+					{
+						text: "Flag",
+						link: `${apiRoot}lang/modeling/flag`,
+					},
+					{
+						text: "Fact",
+						link: `${apiRoot}lang/modeling/fact`,
+					},
+				],
+			},
+			{
+				text: "Container",
+				collapsed: true,
+				items: [
+					{
+						text: "Vue d’ensemble",
+						link: `${apiRoot}lang/container/`,
+					},
+					{
+						text: "createCell",
+						link: `${apiRoot}lang/container/createCell`,
+					},
+					{
+						text: "createMap",
+						link: `${apiRoot}lang/container/createMap`,
+					},
+					{
+						text: "createSet",
+						link: `${apiRoot}lang/container/createSet`,
+					},
+					{
+						text: "createStack",
+						link: `${apiRoot}lang/container/createStack`,
+					},
+					{
+						text: "createCircularDoublyLinkedList",
+						link: `${apiRoot}lang/container/createCircularDoublyLinkedList`,
+					},
+					{
+						text: "createQueue",
+						link: `${apiRoot}lang/container/createQueue`,
+					},
+				],
+			},
+			{
 				text: "Array",
 				collapsed: true,
 				items: [
@@ -1109,6 +1173,52 @@ export const frV1ThemeConfig = {
 					{
 						text: "execute",
 						link: `${apiRoot}lang/generator/execute`,
+					},
+				],
+			},
+			{
+				text: "Invocation",
+				collapsed: true,
+				items: [
+					{
+						text: "Vue d’ensemble",
+						link: `${apiRoot}lang/invocation/`,
+					},
+					{
+						text: "Port",
+						link: `${apiRoot}lang/invocation/port`,
+					},
+					{
+						text: "Reader",
+						link: `${apiRoot}lang/invocation/reader`,
+					},
+					{
+						text: "Evidence",
+						link: `${apiRoot}lang/invocation/evidence`,
+					},
+					{
+						text: "SignedFunction",
+						link: `${apiRoot}lang/invocation/signedFunction`,
+					},
+					{
+						text: "withAdditionalResult",
+						link: `${apiRoot}lang/invocation/withAdditionalResult`,
+					},
+					{
+						text: "Flow",
+						link: `${apiRoot}lang/invocation/flow`,
+					},
+					{
+						text: "Workflow",
+						link: `${apiRoot}lang/invocation/workflow`,
+					},
+					{
+						text: "Step",
+						link: `${apiRoot}lang/invocation/step`,
+					},
+					{
+						text: "Resolver",
+						link: `${apiRoot}lang/invocation/resolver`,
 					},
 				],
 			},

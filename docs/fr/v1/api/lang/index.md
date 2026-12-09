@@ -44,9 +44,17 @@ Lire, vérifier et transformer les propriétés des objets.
 
 Exploiter la structure connue des tuples et transformer leurs éléments.
 
+### [Container](/fr/v1/api/lang/container/)
+
+Organiser des valeurs mutables et contrôler l'exécution de tâches.
+
 ### [DataStructure](/fr/v1/api/lang/dataStructure/)
 
 Décrire, valider et convertir des données à partir de contrats typés.
+
+### [Modeling](/fr/v1/api/lang/modeling/)
+
+Exprimer des notions et des règles métier dans des modèles typés.
 
 ### [Either](/fr/v1/api/lang/either/)
 
@@ -59,6 +67,10 @@ Discriminer des valeurs et traiter leurs variantes selon des motifs ou des condi
 ### [Generator](/fr/v1/api/lang/generator/)
 
 Produire et traiter progressivement des séquences synchrones ou asynchrones.
+
+### [Invocation](/fr/v1/api/lang/invocation/)
+
+Composer des traitements, exprimer leurs contrats et orchestrer leurs dépendances.
 
 ### [Kind](/fr/v1/api/lang/kind/)
 
