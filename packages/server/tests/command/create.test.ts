@@ -165,6 +165,99 @@ describe("create", () => {
 		});
 	});
 
+	it("preserves new types in options", async() => {
+		setEnvironment("TEST");
+		const userName = DModeling.createNewType(
+			"UserName",
+			DDataStructure.string(),
+			[DDataStructure.minCharacters(2)],
+		);
+		const userEmail = DModeling.createNewType(
+			"UserEmail",
+			DDataStructure.string(),
+		);
+		const executeSpy = vi.fn();
+		const command = DSCommand.create(
+			"root",
+			{
+				options: [
+					DSCommand.createOption("userName", userName, { required: true }),
+					DSCommand.createOption("userEmail", userEmail, { required: true }),
+				],
+			},
+			({ options }) => {
+				type _CheckOptions = DCommon.ExpectType<
+					typeof options,
+					{
+						readonly userName: DDataStructure.StructureValue<typeof userName>;
+						readonly userEmail: DDataStructure.StructureValue<typeof userEmail>;
+					},
+					"strict"
+				>;
+
+				executeSpy(options);
+			},
+		);
+
+		await expect(
+			command.execute([
+				"--userName",
+				"Jane",
+				"--userEmail",
+				"jane@example.com",
+			], DSCommand.createError("root")),
+		).resolves.toBeUndefined();
+
+		expect(executeSpy).toHaveBeenCalledExactlyOnceWith({
+			userName: "Jane",
+			userEmail: "jane@example.com",
+		});
+	});
+
+	it("preserves new types in argument subjects", async() => {
+		setEnvironment("TEST");
+		const userId = DModeling.createNewType(
+			"UserId",
+			DDataStructure.number(),
+			[DDataStructure.greaterThanOrEqual(1)],
+		);
+		const userName = DModeling.createNewType(
+			"UserName",
+			DDataStructure.string(),
+		);
+		const executeSpy = vi.fn();
+		const command = DSCommand.create(
+			"root",
+			{
+				subjects: [
+					DSCommand.createArgument("userId", userId),
+					DSCommand.createArgument("userName", userName),
+				],
+			},
+			({ args }) => {
+				type _CheckArguments = DCommon.ExpectType<
+					typeof args,
+					{
+						readonly userId: DDataStructure.StructureValue<typeof userId>;
+						readonly userName: DDataStructure.StructureValue<typeof userName>;
+					},
+					"strict"
+				>;
+
+				executeSpy(args);
+			},
+		);
+
+		await expect(
+			command.execute(["42", "Jane"], DSCommand.createError("root")),
+		).resolves.toBeUndefined();
+
+		expect(executeSpy).toHaveBeenCalledExactlyOnceWith({
+			userId: 42,
+			userName: "Jane",
+		});
+	});
+
 	it.each([
 		{
 			args: ["--verbose", "app", "dist"],

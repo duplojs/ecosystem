@@ -5,6 +5,7 @@ import * as DString from "@duplojs/lang/string";
 import * as DPrinter from "@duplojs/lang/printer";
 import * as DPattern from "@duplojs/lang/pattern";
 import * as DDataStructure from "@duplojs/lang/dataStructure";
+import * as DModeling from "@duplojs/lang/modeling";
 import * as DSDataStructure from "@scripts/dataStructure";
 import type { Command } from "./create";
 import type { Argument } from "./argument";
@@ -398,6 +399,19 @@ function renderDataStructure(
 		return {
 			main: inner.main,
 			constraints: [...inner.constraints, ...constraints],
+		};
+	}
+
+	if (DDataStructure.structureIdentifier(dataStructure, DModeling.newTypeStructureKind)) {
+		const inner = renderDataStructure(dataStructure.definition.inner);
+
+		return {
+			main: inner.main,
+			constraints: [
+				...inner.constraints,
+				...renderConstraints(dataStructure.definition.newTypeConstraints),
+				...constraints,
+			],
 		};
 	}
 

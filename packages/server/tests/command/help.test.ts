@@ -1,6 +1,7 @@
 import { stripVTControlCharacters } from "node:util";
 import type * as DCommon from "@duplojs/lang/common";
 import * as DDataStructure from "@duplojs/lang/dataStructure";
+import * as DModeling from "@duplojs/lang/modeling";
 import * as DSCommand from "@scripts/command";
 import * as DSDataStructure from "@scripts/dataStructure";
 
@@ -282,6 +283,43 @@ describe("help", () => {
 		expect(help).toContain("true");
 		expect(help).toContain("null");
 		expect(help).toContain("undefined");
+	});
+
+	it("renders a new type using its inner type and its own constraints", () => {
+		const userName = DModeling.createNewType(
+			"UserName",
+			DDataStructure.string([DDataStructure.minCharacters(3)]),
+			[DDataStructure.maxCharacters(8)],
+		);
+		const help = DSCommand.renderArgumentsHelp([
+			DSCommand.createArgument("username", userName),
+		], 0);
+
+		expect(stripVTControlCharacters(help).split("\n")).toStrictEqual([
+			"ARGUMENTS",
+			"\tusername    string · required",
+			"\t\t↳ min length 3",
+			"\t\t↳ max length 8",
+		]);
+	});
+
+	it("renders a new type in option help using its inner type and its own constraints", () => {
+		const userName = DModeling.createNewType(
+			"UserName",
+			DDataStructure.string([DDataStructure.minCharacters(3)]),
+			[DDataStructure.maxCharacters(8)],
+		);
+		const help = DSCommand.renderOptionsHelp([
+			DSCommand.createOption("username", userName, { required: true }),
+		], 0);
+
+		expect(stripVTControlCharacters(help).split("\n")).toStrictEqual([
+			"OPTIONS",
+			"\t--username <value>",
+			"\t\tstring · required",
+			"\t\t↳ min length 3",
+			"\t\t↳ max length 8",
+		]);
 	});
 
 	it("renders string, array and number constraints", () => {
