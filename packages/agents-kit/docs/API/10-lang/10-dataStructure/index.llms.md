@@ -204,7 +204,7 @@ Rendre obligatoires les propriétés d’une structure objet qui peuvent être `
  
 ### [DDataStructure.safe](10-safe.ts)
 
-Construire une contrainte d’entier sûr JavaScript.
+Construire une contrainte de nombre sûr en JavaScript.
  
 ### [DDataStructure.segmentPath](10-segmentPath.ts)
 

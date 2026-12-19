@@ -1,7 +1,7 @@
 /**
  * @title DDataStructure.safe
  *
- * Construire une contrainte d’entier sûr JavaScript.
+ * Construire une contrainte de nombre sûr en JavaScript.
  */
 import type * as DCommon from "@duplojs/lang/common";
 import * as DDataStructure from "@duplojs/lang/dataStructure";
