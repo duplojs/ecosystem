@@ -7,7 +7,13 @@ import * as DInvocation from "@duplojs/lang/invocation";
 import type * as DCommon from "@duplojs/lang/common";
 import * as DEither from "@duplojs/lang/either";
 
-type BookId = string & DInvocation.Evidence<"existing-book">;
+type BookId = string;
+declare function checkBook(id: BookId): Promise<
+	| DInvocation.EvidenceResult<"existing-book", BookId>
+	| DInvocation.EvidenceResult<"missing-book", BookId>
+>;
+type ExistingBookId = DInvocation.GetEvidenceResult<typeof checkBook, "existing-book">;
+
 interface Book {
 	id: BookId;
 	title: string;
@@ -15,7 +21,7 @@ interface Book {
 
 // Le domaine attend un livre pour un identifiant dont l'existence a été établie.
 interface Repository {
-	findById(id: BookId): Promise<Book>;
+	findById(id: ExistingBookId): Promise<Book>;
 	name(): string;
 }
 
@@ -28,7 +34,8 @@ const RepositoryPort = DInvocation.createPort<RepositoryPort>();
 
 declare function readBook(id: BookId): Promise<Book | undefined>;
 
-// withAdditionalResult fournit l'évidence exigée par le port sans modifier la fonction.
+// withAdditionalResult marque la fonction qui accepte un résultat supplémentaire.
+// La preuve d’existence de l’identifiant provient de checkBook.
 const repository = RepositoryPort.createImplementation({
 	findById: DInvocation.withAdditionalResult(async(id) => {
 		const book = await readBook(id);
@@ -37,7 +44,7 @@ const repository = RepositoryPort.createImplementation({
 	name: () => "books",
 });
 
-async function loadBook(id: BookId) {
+async function loadBook(id: ExistingBookId) {
 	const book = await repository.findById(id);
 	type _CheckBook = DCommon.ExpectType<
 		typeof book,
@@ -57,7 +64,10 @@ const findById: FindById = DInvocation.withAdditionalResult(async(id) => {
 	return book ?? DEither.left("book-no-longer-exists", id);
 });
 
-declare const id: BookId;
+declare const book: Book;
+// @ts-expect-error L’identifiant du modèle seul ne prouve pas la vérification demandée.
+void findById(book.id);
+declare const id: ExistingBookId;
 const found = findById(id);
 type _CheckFound = DCommon.ExpectType<
 	typeof found,

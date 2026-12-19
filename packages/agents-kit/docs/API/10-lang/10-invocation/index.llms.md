@@ -8,7 +8,7 @@ Primitives pour composer des traitements, orchestrer des workflows, exprimer leu
  
 ### [DInvocation — Évidences](10-evidence.ts)
 
-Associer une preuve de provenance à une valeur et sélectionner les résultats qui la portent.
+Attester la provenance d’une donnée et sélectionner les résultats portant la preuve requise.
  
 ### [DInvocation — Ports](10-port.ts)
 

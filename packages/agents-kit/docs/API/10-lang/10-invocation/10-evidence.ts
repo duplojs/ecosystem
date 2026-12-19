@@ -1,16 +1,21 @@
 /**
  * @title DInvocation — Évidences
  *
- * Associer une preuve de provenance à une valeur et sélectionner les résultats qui la portent.
+ * Attester la provenance d’une donnée et sélectionner les résultats portant la preuve requise.
  */
 import * as DInvocation from "@duplojs/lang/invocation";
 import * as DCommon from "@duplojs/lang/common";
 import * as DEither from "@duplojs/lang/either";
 
 // Une évidence indique le passage par un traitement. Elle existe uniquement dans
-// le type : l'appelant doit établir la garantie avant de l'ajouter.
-declare const id: string;
-const generated = DInvocation.appendEvidence(id, "generated");
+// le type. Le producteur doit établir la garantie avant de l’ajouter.
+// Les appels ci-dessous illustrent les deux syntaxes après génération.
+declare function generateRawId(): string;
+const id = generateRawId();
+function generateId() {
+	return DInvocation.appendEvidence(generateRawId(), "generated");
+}
+const generated = generateId();
 type _CheckGenerated = DCommon.ExpectType<
 	typeof generated,
 	string & DInvocation.Evidence<"generated">,
@@ -26,13 +31,16 @@ type _CheckGeneratedInPipe = DCommon.ExpectType<
 	string & DInvocation.Evidence<"generated">,
 	"strict"
 >;
-// Les deux appels restituent la chaîne inchangée.
+// Chaque appel à appendEvidence restitue sa chaîne inchangée.
 
-declare function useGeneratedId(value: string & DInvocation.Evidence<"generated">): void;
+declare function useGeneratedId(
+	value: DInvocation.GetEvidenceResult<typeof generateId, "generated">,
+): void;
 useGeneratedId(generated);
 // @ts-expect-error La chaîne seule ne porte pas la preuve.
 useGeneratedId(id);
 
+// Dans cet exemple, le registre vient de confirmer la disponibilité de id.
 // evidenceResult produit un Right dont l'information et la preuve ont le même nom.
 const result = DInvocation.evidenceResult("available", id);
 type _CheckResult = DCommon.ExpectType<

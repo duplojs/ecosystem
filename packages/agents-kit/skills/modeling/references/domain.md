@@ -4,7 +4,7 @@ Les chemins `docs/` ci-dessous se résolvent depuis la racine du package `@duplo
 
 ## Dessiner le cycle de vie utile
 
-Pour une nouvelle opération, identifier les invariants permanents, les conditions d'entrée, les changements et les garanties de sortie. Une petite entité peut suffire : ajouter des états ou des preuves lorsqu'ils expriment une distinction métier requise, sans inventer un cycle de vie plus détaillé que le besoin.
+Pour une nouvelle opération, identifier les invariants permanents, les conditions d'entrée, les changements et les garanties de sortie. Une petite entité peut suffire : ajouter des états ou des flags lorsqu'ils expriment une distinction métier requise, sans inventer un cycle de vie plus détaillé que le besoin.
 
 Regrouper le modèle dans le namespace de l'entité : NewType, structures, définition commune, variantes de propriétés, flags et union des faits. La shape principale reste stable ; si certaines propriétés n'existent que dans un cas, les placer dans une variante de TaggedObject plutôt que rendre toutes les propriétés facultatives.
 

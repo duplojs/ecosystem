@@ -27,6 +27,8 @@ Une qualification observe une entité sans modifier ses propriétés métier. El
 | Certifier une combinaison de plusieurs valeurs | [Refinement](./40-refinements.md) produisant une évidence sur le contexte. |
 | Exiger une vérification extérieure ou une provenance | [Evidence](./20-aggregates.md#exiger-les-preuves-utiles-au-parcours) issue du contrat qui établit cette garantie. |
 
+`Book.Id` identifie un livre. La méthode [generateId](../fixtures/business/domains/repositories/book.ts) ajoute la preuve de génération à son résultat. [createBook](../fixtures/business/domains/aggregates/createBook.ts) l’exige sur son paramètre avec `GetEvidenceResult`. [CreateBookFact](../fixtures/business/domains/entities/book/facts/create.ts) reçoit un `Book.Id` et crée le livre dans son état initial.
+
 `Flag.append` appartient aux qualifications et aux faits qui établissent réellement sa condition. L'appelant consomme leur résultat ; il ne fabrique pas un flag pour contourner une précondition.
 
 ### Définir le contrat d'une transition

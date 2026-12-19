@@ -259,9 +259,9 @@ Identité transportable, distinction des formes d’un objet et hydratation des 
 
 États, préconditions et transitions métier représentés par des Flag et des Fact.
  
-### [Preuves de passage par une opération.](concepts/01-fundamental/06-modeling/50-evidence.ts)
+### [Preuves de provenance d’une donnée.](concepts/01-fundamental/06-modeling/50-evidence.ts)
 
-Exiger dans les types qu’une valeur soit passée par un traitement préalable.
+Attester dans les types la provenance d’une donnée et exiger cette garantie dans une opération.
  
 ### [Identité des fonctions dans les dépendances.](concepts/01-fundamental/06-modeling/60-signed-function.ts)
 

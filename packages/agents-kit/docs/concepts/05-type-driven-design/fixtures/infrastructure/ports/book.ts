@@ -6,12 +6,18 @@ import { Book } from "../../business";
 
 export const bookRepository = BookRepositoryPort.createImplementation({
 	findById: (id) => Promise.resolve(DEither.none()),
-	generateId: () => DCommon.pipe(
-		"SuperId",
+	generateId: DInvocation.withAdditionalResult(() => DCommon.pipe(
+		"550e8400-e29b-41d4-a716-446655440000",
 		Book.Id.map,
-		DEither.unwrapRightOrThrow,
-		DInvocation.appendEvidence("generated"),
-	),
+		DEither.whenIsLeftOtherwise(
+			() => DEither.left("book-id-generation-failed", "Invalid generated identifier"),
+			(result) => DCommon.pipe(
+				result,
+				DEither.unwrapRight,
+				DInvocation.appendEvidence("generated"),
+			),
+		),
+	)),
 	save: (entity) => Promise.resolve(entity),
 	rankAvailability: DInvocation.signedFunction(
 		"rankAvailability",

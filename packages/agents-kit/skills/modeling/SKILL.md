@@ -49,7 +49,7 @@ L'infrastructure peut appeler directement une opération de lecture de repositor
 
 Lorsqu'une tâche crée une couche ou modifie ses responsabilités, lire `docs/concepts/05-type-driven-design/01-architecture/10-boundaries.md`. Pour un raccordement existant, appliquer ces frontières aux contrats concernés.
 
-## Choisir les garanties du modèle
+## Choisir où déclarer chaque garantie
 
 | Besoin | Choix |
 | --- | --- |
@@ -59,7 +59,8 @@ Lorsqu'une tâche crée une couche ou modifie ses responsabilités, lire `docs/c
 | Faire varier la forme d'une propriété selon son cas | Union de `TaggedObject` dans la shape commune. |
 | Prouver une condition actuelle de l'entité | `Flag`, établi par une qualification ou par le fait qui produit cette condition. Plusieurs flags compatibles peuvent coexister. |
 | Créer une entité ou modifier ses propriétés métier | `Fact` ciblant une seule entité, même si le changement ne modifie pas son état nommé. |
-| Exiger un passage, un résultat ou une provenance | `Evidence` et `GetEvidenceResult` dans le contrat qui porte cette exigence. |
+| Attester une opération ou une relation vérifiée | Le producteur annonce `Evidence` ou `EvidenceResult` sur sa sortie et établit réellement la garantie. |
+| Exiger une issue particulière | Le consommateur utilise `GetEvidenceResult` sur le contrat du producteur dans sa signature. |
 | Exiger une opération identifiée, au-delà de sa signature d'appel | `SignedFunction`. |
 | Déclarer des effets à exécuter autour des résultats métier | `Resolver` retourné par l'agrégat, exécuté par l'application. |
 

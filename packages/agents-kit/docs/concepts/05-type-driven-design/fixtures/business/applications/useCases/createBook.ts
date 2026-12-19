@@ -15,15 +15,16 @@ export const CreateBookUseCase = DInvocation.createReader(
 			title: Book.Title;
 		},
 	) => DEither.rightAsyncPipe(
-		DCommon.asyncPipe(
-			bookRepository.titleIsAlreadyRegistered(params.title),
-			DEither.keepAsRightByInformation(
-				"title-not-registered",
+		DEither.asyncGroup({
+			title: () => DCommon.asyncPipe(
+				bookRepository.titleIsAlreadyRegistered(params.title),
+				DEither.keepAsRightByInformation("title-not-registered"),
 			),
-		),
-		(title) => DInvocation.consumeWorkflow(
+			id: () => DEither.rightPipe(bookRepository.generateId(), DEither.success),
+		}),
+		({ id, title }) => DInvocation.consumeWorkflow(
 			createBook({
-				id: bookRepository.generateId(),
+				id,
 				title,
 			}),
 			{ "commit/book": bookRepository.save },

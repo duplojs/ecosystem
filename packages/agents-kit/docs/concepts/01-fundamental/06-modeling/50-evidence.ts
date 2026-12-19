@@ -1,7 +1,7 @@
 /**
- * @title Preuves de passage par une opération.
+ * @title Preuves de provenance d’une donnée.
  *
- * Exiger dans les types qu’une valeur soit passée par un traitement préalable.
+ * Attester dans les types la provenance d’une donnée et exiger cette garantie dans une opération.
  */
 import * as DModeling from "@duplojs/lang/modeling";
 import * as DInvocation from "@duplojs/lang/invocation";
@@ -9,7 +9,9 @@ import * as DDataStructure from "@duplojs/lang/dataStructure";
 import * as DCommon from "@duplojs/lang/common";
 import * as DEither from "@duplojs/lang/either";
 
-// Certaines règles portent sur le parcours d’une valeur plutôt que sur sa seule forme.
+// Une évidence atteste dans le type la provenance d’une donnée : par exemple,
+// sa production par une opération ou une vérification effectuée sur elle.
+// Elle appartient au contrat de l’opération qui établit cette garantie.
 const Id = DModeling.createNewType(
 	"Id",
 	DDataStructure.string(),
@@ -56,6 +58,33 @@ createEntity({ id: implementation.generateId() });
 declare const idWithoutEvidence: Id;
 // @ts-expect-error Un Id seul ne prouve pas le passage par la génération attendue.
 createEntity({ id: idWithoutEvidence });
+
+// Même séparation lorsque le résultat est une entité complète.
+namespace Item {
+	const namespace = DModeling.createEntityNamespace("Item");
+	export const Entity = namespace.createEntity(() => ({ id: Id }));
+	export type Entity = DDataStructure.StructureValue<typeof Entity>;
+}
+
+interface ItemRepository {
+	load(id: Id): Promise<DInvocation.EvidenceResult<"item-loaded", Item.Entity>>;
+}
+
+declare function display(item: Item.Entity): void;
+declare function useLoadedItem(
+	item: DInvocation.GetEvidenceResult<ItemRepository["load"], "item-loaded">,
+): void;
+
+declare const item: Item.Entity;
+display(item);
+// @ts-expect-error Le modèle seul ne garantit pas la lecture demandée.
+useLoadedItem(item);
+
+async function consumeItem(repository: ItemRepository, id: Id) {
+	const loaded = DEither.unwrapRightOrThrow(await repository.load(id));
+	display(loaded);
+	useLoadedItem(loaded);
+}
 
 // Quand l'opération possède plusieurs issues, EvidenceResult associe chaque information
 // à une valeur portant l'évidence du même nom. Comme appendEvidence, cette construction

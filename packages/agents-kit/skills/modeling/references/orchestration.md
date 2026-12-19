@@ -4,7 +4,9 @@ Les chemins `docs/` ci-dessous se résolvent depuis la racine du package `@duplo
 
 ## Obtenir le résultat attendu
 
-Pour chaque paramètre d'agrégat portant une évidence, retrouver la méthode de repository et la variante demandées par `GetEvidenceResult`. Appeler cette méthode, puis discriminer son résultat avant de poursuivre. Une méthode peut produire plusieurs évidences : seule la branche exigée satisfait la précondition. Traiter ou propager les autres branches sans appeler l'agrégat.
+Pour chaque entrée exigeant une provenance, identifier le producteur et l'issue nécessaire. Le producteur peut être une méthode de repository, une fonction d'outil ou un refinement. Son contrat expose la preuve sur la sortie concernée. Son implémentation appelle `appendEvidence` ou `evidenceResult` après le traitement qui justifie la preuve. Le consommateur exige `GetEvidenceResult<Contrat["méthode"], "issue">` ou `GetEvidenceResult<typeof fonction, "issue">` dans sa signature, selon les dépendances autorisées dans sa couche.
+
+Appeler cette opération, puis discriminer son résultat avant de poursuivre. Une opération peut produire plusieurs évidences : seule la branche exigée satisfait la précondition. Traiter ou propager les autres branches sans appeler le consommateur qui exige cette précondition.
 
 Pour une preuve de provenance, lire `docs/concepts/01-fundamental/06-modeling/50-evidence.ts`. Pour préparer et composer les entrées d'un use case, lire `docs/concepts/05-type-driven-design/03-applications/10-use-case.md`, qui relie la fixture `createBook`. Les mécanismes de sélection et de regroupement des résultats y sont expliqués ; les appliquer aux branches exigées par le contrat du projet.
 

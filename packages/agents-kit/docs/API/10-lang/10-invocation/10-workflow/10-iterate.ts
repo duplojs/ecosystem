@@ -8,16 +8,19 @@ import * as DObject from "@duplojs/lang/object";
 import type * as DEither from "@duplojs/lang/either";
 import type * as DCommon from "@duplojs/lang/common";
 
-type ValidatedCollection = { id: string } & DInvocation.Evidence<"update-allowed">;
+interface Collection {
+	id: string;
+}
 interface Entry {
 	id: string;
 	enabled: boolean;
 }
 
 declare function validateCollection(id: string): Promise<
-	| DEither.Success<ValidatedCollection>
+	| DEither.Success<Collection & DInvocation.Evidence<"update-allowed">>
 	| DEither.Left<"update-forbidden", string>
 >;
+type ValidatedCollection = DInvocation.GetEvidenceResult<typeof validateCollection, "update-allowed">;
 declare function getEntries(collection: ValidatedCollection): AsyncGenerator<Entry>;
 declare function saveEntry(entry: Entry): Promise<DEither.Ok | DEither.Left<"save-failed", string>>;
 
