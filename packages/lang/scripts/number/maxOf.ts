@@ -1,7 +1,7 @@
 import type * as DArray from "@scripts/array";
 
 export function maxOf<
-	GenericValues extends readonly number[],
+	const GenericValues extends readonly number[],
 >(
 	values: GenericValues & DArray.RequireAtLeastElements<GenericValues, 1>,
 ): number {
