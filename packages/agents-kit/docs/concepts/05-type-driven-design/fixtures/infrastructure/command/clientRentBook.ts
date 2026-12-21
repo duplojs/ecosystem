@@ -2,7 +2,7 @@ import * as DSCommand from "@duplojs/server/command";
 import * as DEither from "@duplojs/lang/either";
 import * as DCommon from "@duplojs/lang/common";
 import { Book, Client } from "../../business/domains";
-import { bookRepository, clientRepository } from "../ports";
+import { bookRepository, clientRepository } from "../adapters";
 import { useCases } from "../useCases";
 
 export const clientRentBookCommand = DSCommand.create(
@@ -49,7 +49,7 @@ export const clientRentBookCommand = DSCommand.create(
 				success: false,
 			})
 		) {
-			console.error(inputResult);
+			DCommon.print(inputResult, "error");
 			return;
 		}
 

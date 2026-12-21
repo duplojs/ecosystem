@@ -521,10 +521,10 @@ Définir les capacités requises par l'application, étendre les résultats des 
 
 ## Infrastructure
 
-Réaliser les garanties des ports, résoudre les use cases et adapter leurs entrées et résultats aux systèmes concrets.
+Réaliser les garanties des ports avec des adaptateurs, résoudre les use cases et adapter leurs entrées et résultats aux systèmes concrets.
 
 ### [Infrastructure : réaliser et raccorder les contrats](concepts/05-type-driven-design/04-infrastructure/10-implementation.md)
 
-Implémenter les capacités techniques demandées par l'application, établir réellement leurs garanties et exposer les opérations aux consommateurs.
+Implémenter les ports applicatifs avec des adaptateurs, établir réellement leurs garanties et exposer les opérations aux consommateurs.
 
 

@@ -1,7 +1,7 @@
 import { createPresetChecker, useCheckerBuilder } from "@duplojs/http";
 import * as DEither from "@duplojs/lang/either";
 import { type Book } from "../../../business/domains";
-import { bookRepository } from "../../ports";
+import { bookRepository } from "../../adapters";
 
 export const bookExist = useCheckerBuilder()
 	.handler(async(id: Book.Id, { output }) => {

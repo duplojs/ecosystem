@@ -1,6 +1,6 @@
 ### Infrastructure : réaliser et raccorder les contrats
 
-Implémenter les capacités techniques demandées par l'application, établir réellement leurs garanties et exposer les opérations aux consommateurs.
+Implémenter les ports applicatifs avec des adaptateurs, établir réellement leurs garanties et exposer les opérations aux consommateurs.
 
 ---
 
@@ -10,7 +10,7 @@ L'infrastructure réalise le stockage, la génération d'identifiants, le transp
 
 ### Implémenter les garanties des ports
 
-Le [chapitre des ports](../03-applications/20-ports.md) définit le contrat à réaliser et sa déclaration avec `createImplementation`. Les [fixtures d'implémentation](../fixtures/infrastructure/ports/index.ts) fournissent les repositories de livres, clients, courriels et inscriptions. Ce sont des squelettes de raccordement : leurs valeurs de démonstration ne constituent pas une implémentation de stockage ni de service de courriel.
+Le [chapitre des ports](../03-applications/20-ports.md) définit le contrat à réaliser. Un adaptateur est l'implémentation d'un port applicatif dans l'infrastructure, déclarée avec `createImplementation`. Les [fixtures d'adaptateurs](../fixtures/infrastructure/adapters/index.ts) fournissent les repositories de livres, clients, courriels et inscriptions. Ce sont des squelettes de raccordement : leurs valeurs de démonstration ne constituent pas une implémentation de stockage ni de service de courriel.
 
 Dans ces fixtures, le repository de livres simule la génération avec un UUID fixe et renvoie une réponse fixe pour le titre. Celui des inscriptions simule une file vide. Une implémentation réelle génère l’identifiant, consulte le catalogue et vérifie les critères de sélection avant de produire les preuves.
 
@@ -28,9 +28,9 @@ Une requête filtrée sur un état ne remplace pas la qualification du domaine. 
 
 ### Implémenter une méthode aux résultats étendus
 
-Placer `withAdditionalResult` autour de la callback dans l'objet passé à `createImplementation` pour implémenter une [méthode aux résultats étendus](../03-applications/20-ports.md#ajouter-les-résultats-propres-à-lexécution-technique). La [fixture des inscriptions](../fixtures/infrastructure/ports/waitingListEntry.ts) l'utilise sur `findAllActiveByBook` pour fournir le générateur asynchrone ou une promesse du refus `waiting-list-stream-unavailable`.
+Placer `withAdditionalResult` autour de la callback dans l'objet passé à `createImplementation` pour implémenter une [méthode aux résultats étendus](../03-applications/20-ports.md#ajouter-les-résultats-propres-à-lexécution-technique). L'[adaptateur des inscriptions](../fixtures/infrastructure/adapters/waitingListEntry.ts) l'utilise sur `findAllActiveByBook` pour fournir le générateur asynchrone ou une promesse du refus `waiting-list-stream-unavailable`.
 
-La [fixture de livres](../fixtures/infrastructure/ports/book.ts) valide l’identifiant simulé et retourne `book-id-generation-failed` en cas de refus ; seule la valeur validée reçoit l’évidence de génération.
+L'[adaptateur de livres](../fixtures/infrastructure/adapters/book.ts) valide l’identifiant simulé et retourne `book-id-generation-failed` en cas de refus ; seule la valeur validée reçoit l’évidence de génération.
 
 Le helper reconstruit une signature de travail depuis l'union : la branche sans paramètres ne rend pas les arguments métier facultatifs et les retours promis sont réunis en une promesse des différentes issues. Au runtime, il restitue la même fonction, sans exécution ni validation.
 
