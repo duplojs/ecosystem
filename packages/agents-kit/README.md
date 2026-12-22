@@ -1,82 +1,40 @@
 # @duplojs/agents-kit
 
-Skills and conceptual documentation for agents working with the DuploJS ecosystem.
+AgentKit helps coding agents work with the DuploJS ecosystem. It provides installable skills, project instructions, and documentation that guide agents toward DuploJS concepts, APIs, and conventions.
 
-Documentation sources, TypeScript examples, and fixtures are stored in [`docs/concepts`](docs/concepts) and [`docs/API`](docs/API). The build generates `docs/concepts.llms.md`, a documentation summary for core concepts, the server, clients, testing, and Type-Driven Design, an `index.llms.md` summary in each API domain directory, and [`docs/API.llms.md`](docs/API.llms.md), a compact table of contents linking to those API summaries. The summaries and their documentation are included in the published package.
-
-From a consuming project, locate the installed concepts summary with:
+## Installation
 
 ```sh
-node --input-type=module -e 'import { fileURLToPath } from "node:url"; console.log(fileURLToPath(import.meta.resolve("@duplojs/agents-kit/docs/concepts.llms.md")))'
+pnpm add -D @duplojs/agents-kit
 ```
 
-Read the relevant pages by resolving their links relative to the summary. Before the first monorepo build, consult each domain's `index.md` in `docs/concepts`.
+## Set up a project
 
-Use each API domain's `index.llms.md` to find a public function by its exported namespace and name, such as `DArray.map` in [`docs/API/10-lang/10-array/index.llms.md`](docs/API/10-lang/10-array/index.llms.md). The other current domains are [Chrono](docs/API/10-lang/10-chrono/index.llms.md), [Common](docs/API/10-lang/10-common/index.llms.md), [DataStructure](docs/API/10-lang/10-dataStructure/index.llms.md), [Either](docs/API/10-lang/10-either/index.llms.md), and [Generator](docs/API/10-lang/10-generator/index.llms.md). API sources are primarily TypeScript files combining descriptions and typed usage examples. Each summary exposes their headers and links to those files.
-
-The `skills install` command creates symbolic links to the package's skills by default.
-The boolean `--copy` option copies the skills instead.
-Each installation removes the skill's destination and replaces it with the requested copy or link. The target of any existing symbolic link is preserved.
-
-```sh
-pnpm exec duplojs-agents-kit skills install
-pnpm exec duplojs-agents-kit skills install http-server --type codex
-pnpm exec duplojs-agents-kit skills install http-client --copy
-pnpm exec duplojs-agents-kit skills install command --type codex
-pnpm exec duplojs-agents-kit skills install server --type codex
-pnpm exec duplojs-agents-kit skills install modeling --type codex
-pnpm exec duplojs-agents-kit skills install test --type codex
-```
-
-Run `skills update` to update DuploJS skills already installed in the selected agent folder. Symbolic links are recreated, including broken links, and copied directories are replaced with a fresh copy, removing obsolete files. Each skill keeps its installation mode. It only updates skills still available in the installed package. Unrelated entries and skills no longer available in the package are preserved; missing skills are not installed.
-
-```sh
-pnpm exec duplojs-agents-kit skills update
-pnpm exec duplojs-agents-kit skills update --type codex
-pnpm exec duplojs-agents-kit skills update --type claude
-```
-
-Two independently installable skills cover HTTP:
-
-- `http-server` (`duplojs-http-server`) guides server setup, routes, and reusable flows.
-- `http-client` (`duplojs-http-client`) guides typed calls to DuploJS or external APIs, response expectations, hooks, Predicted mode, SSE, and streams.
-
-The `server` skill (`duplojs-server`) guides filesystem operations, typed I/O errors, file and folder structures, environment configuration, and process capabilities through `@duplojs/server`. It prioritizes the package's runtime abstractions and distinguishes the process working directory from the module directory.
-
-The `modeling` skill (`duplojs-modeling`) guides business system modeling and implementation with Type-Driven Design: understanding the existing domain, entity lifecycles, flags, facts, evidence, aggregates, repositories, use cases, and infrastructure boundaries. It starts with architecture boundaries and the affected domain contracts, then selects conceptual reading according to the responsibility being changed, including for application or infrastructure work.
-
-The `test` skill (`duplojs-test`) guides testing DuploJS results and type contracts, selecting expected Either information, monitoring new result variants with exhaustive selectors, and isolating server dependencies through `TESTImplementation`. It also points to the concepts for organizing E2E tests with `@duplojs/playwright`.
-
-The `command` skill guides the creation of typed CLI commands with `@duplojs/server/command`, including arguments, options, subcommands, help, and executable entry points. Running `skills install` without a skill installs all supported skills. References and checked TypeScript examples are included in both copied and linked installations.
-
-The `setup` command creates `AGENTS.md` by default, or `CLAUDE.md` with `--type claude`, in the current project if needed and synchronizes a marked coding conventions block while preserving the surrounding content:
+Run these commands from your project directory to add DuploJS instructions and install all available skills:
 
 ```sh
 pnpm exec duplojs-agents-kit setup
-pnpm exec duplojs-agents-kit setup --type default
-pnpm exec duplojs-agents-kit setup --type claude
+pnpm exec duplojs-agents-kit skills install
 ```
 
-The block comes from `instructions/coding-conventions.md`, included in the published package. Every `{{packagePath}}` placeholder is replaced with the path to the installed AgentKit package relative to the directory containing the selected instructions file (the current working directory). Running `setup` again replaces the block between `<!-- duplojs-agents-kit:coding-conventions:start -->` and `<!-- duplojs-agents-kit:coding-conventions:stop -->`. Incomplete or duplicate markers cause an error before writing. The supported setup types are `default` and `claude`.
+`setup` creates or updates the DuploJS conventions block in `AGENTS.md`, preserving the rest of the file. Use `setup --type claude` for `CLAUDE.md` instead.
 
-For AgentKit development, `pnpm run llms` runs the local LLM documentation tools through `bin/index.ts`. The `generate-summary` subcommand generates a documentation summary from a source directory. It preserves introductory content and links to detailed pages and examples according to their exposure level. Index introductions precede `---` and link to any following details. Headings follow their hierarchy up to level six; deeper entries fail generation. This local CLI is not included in the published package. From the package root:
+Skills cover fundamentals, modeling, server operations, HTTP clients and servers, commands, and tests. You can install one skill or select an agent's skill directory:
 
 ```sh
-pnpm run llms generate-summary --input docs/concepts --output docs/concepts.llms.md
-pnpm run llms generate-summary --input docs/API/10-lang/10-array --output docs/API/10-lang/10-array/index.llms.md --ignore '*.llms.md'
+pnpm exec duplojs-agents-kit skills install http-server
+pnpm exec duplojs-agents-kit skills install --type codex
 ```
 
-The required `--input` option selects the source directory, and `--output` selects an output path ending in `.llms.md`. The optional `--ignore` pattern excludes matching paths; quote patterns such as `'*.llms.md'` to pass them to the command without shell expansion.
-
-The `generate-table-of-content` subcommand uses the same options to collect existing `llms.md` and `*.llms.md` files, including directories without numeric prefixes:
+Skills are linked by default; add `--copy` to copy them instead. Installation replaces the destination for each selected skill. To update already installed DuploJS skills while preserving their installation mode, run:
 
 ```sh
-pnpm run llms generate-table-of-content --input docs/API --output docs/API.llms.md
-pnpm run llms generate-table-of-content --input docs/API --output docs/API.llms.md --ignore '**/10-chrono/**'
+pnpm exec duplojs-agents-kit skills update
 ```
 
-The command includes each `index.md` introduction and links its headings to the first summary in the same directory, when present. It stops descending at an indexed summary; otherwise, it continues through child directories. Links are relative to the output, ignored directories are skipped, and the output itself is excluded.
+## Documentation
 
-In the monorepo, `pnpm --filter @duplojs/agents-kit build` builds the package, then runs `llms generate-summary` for the concepts and each configured API domain, followed by `llms generate-table-of-content` for `docs/API.llms.md`. `pnpm --filter @duplojs/agents-kit test:types` also checks examples and fixtures under `docs/` and `skills/` through `tsconfig.doc.json`, and `pnpm --filter @duplojs/agents-kit test:lint` includes them in the package's lint checks. Skill references link directly to their TypeScript examples under `references/examples/`; these files are included when the skill is copied or linked during installation.
+- [Concepts](docs/concepts.llms.md) explain the principles and patterns used across DuploJS.
+- [API reference](docs/API.llms.md) presents the packages and directs agents to their documented APIs.
 
-This package follows the configuration of server-oriented DuploJS packages and can run on Node.js, Bun, and Deno.
+Both are included in the published package and provide links to more detailed resources.
