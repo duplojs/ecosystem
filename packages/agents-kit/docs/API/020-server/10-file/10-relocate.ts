@@ -37,15 +37,17 @@ if (DEither.isLeft(result)) {
 	);
 }
 
-// Identifiants d’erreur déclarés pour cette opération :
-// file-system-relocate-not-found
-// file-system-relocate-permission-denied
-// file-system-relocate-already-exists
-// file-system-relocate-is-directory
-// file-system-relocate-not-directory
-// file-system-relocate-directory-not-empty
-// file-system-relocate-read-only
-// file-system-relocate-invalid-argument
-// file-system-relocate-busy
-// file-system-relocate-cross-device
-// file-system-relocate-error
+/*
+Identifiants d’erreur déclarés pour cette opération :
+file-system-relocate-not-found
+file-system-relocate-permission-denied
+file-system-relocate-already-exists
+file-system-relocate-is-directory
+file-system-relocate-not-directory
+file-system-relocate-directory-not-empty
+file-system-relocate-read-only
+file-system-relocate-invalid-argument
+file-system-relocate-busy
+file-system-relocate-cross-device
+file-system-relocate-error
+*/

@@ -24,9 +24,11 @@ export const articleInput = useProcessBuilder()
 	)
 	.exports(["articleRequest"]);
 
-// Les sources params, query, headers et body utilisent des DataStructures.
-// Une structure unique conserve la clé de la source ; un objet de structures
-// ajoute ses propriétés directement au floor. Ici id et query servent au cut,
-// mais seul articleRequest est exposé au flux appelant.
-// Un échec appelle otherwise, ou le refus par défaut du Hub si absent ; sa
-// réponse arrête le process et le flux appelant.
+/*
+Les sources params, query, headers et body utilisent des DataStructures.
+Une structure unique conserve la clé de la source ; un objet de structures
+ajoute ses propriétés directement au floor. Ici id et query servent au cut,
+mais seul articleRequest est exposé au flux appelant.
+Un échec appelle otherwise, ou le refus par défaut du Hub si absent ; sa
+réponse arrête le process et le flux appelant.
+*/

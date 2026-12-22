@@ -21,11 +21,13 @@ const refresh = client.get("/users", {
 		page: 1,
 	},
 	clientCache: "auto",
+	// Ignore la lecture, permet l’écriture.
 	refreshClientCache: true,
 });
 
 const bypass = client.get("/users", {
 	clientCache: () => "users",
+	// Ni lecture ni écriture.
 	bypassClientCache: true,
 });
 
@@ -36,17 +38,18 @@ const custom = client.get("/users", {
 	}) => `${path}:${String(hookParams?.userId)}`,
 });
 
-// Sans clientCache, aucun cache applicatif n'est utilisé. "auto" utilise
-// autoCreateCacheKey : méthode, chemin avec paramètres substitués, query triée
-// par clé et body sérialisés en JSON. Cette clé ignore les headers et hookParams :
-// choisir une clé personnalisée pour séparer les utilisateurs. Un générateur
-// retournant null désactive le cache pour cet appel ; auto retourne null si la
-// sérialisation échoue. Le cache est un Map propre à chaque client, initialisable
-// par clientCacheInitialValues, sans expiration automatique ni persistance.
-// Si une réponse est trouvée dans le cache, fetch n'est pas appelé et fromCache
-// vaut true. La réponse raw est reconstruite avec les headers : ce n'est pas le
-// Response réseau d'origine.
-// bypassClientCache évite lecture et écriture ; refreshClientCache ignore la
-// lecture mais permet l'écriture. Seules les réponses ordinaires 2xx sont mises
-// en cache, pas les réponses SSE ou stream. Les hooks continuent de s'exécuter.
-// cache et initParams.cache configurent RequestInit.cache, distinct de ce Map.
+/*
+Cache applicatif : Map propre au client, initialisée par clientCacheInitialValues,
+sans expiration ni persistance. Sans clientCache, aucun cache applicatif.
+"auto" appelle autoCreateCacheKey : méthode, path substitué, query triée et body JSON.
+Headers/hookParams ignorés : personnaliser la clé pour séparer les utilisateurs.
+Une sérialisation impossible donne null et désactive le cache pour cet appel.
+*/
+
+/*
+En cache : pas de fetch, fromCache=true, raw reconstruit avec les headers (pas la Response réseau).
+Seules les réponses ordinaires 2xx sont stockées, pas SSE/stream ; les hooks s'exécutent encore.
+cache/initParams.cache règle RequestInit.cache, indépendamment de ce Map.
+// Une clé null désactive aussi le cache pour cette requête.
+*/
+const uncached = client.get("/users", { clientCache: () => null });

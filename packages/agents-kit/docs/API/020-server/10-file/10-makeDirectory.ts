@@ -28,14 +28,16 @@ if (DEither.isLeft(result)) {
 	);
 }
 
-// Identifiants d’erreur déclarés pour cette opération :
-// file-system-make-directory-not-found
-// file-system-make-directory-permission-denied
-// file-system-make-directory-already-exists
-// file-system-make-directory-not-directory
-// file-system-make-directory-no-space
-// file-system-make-directory-read-only
-// file-system-make-directory-invalid-argument
-// file-system-make-directory-too-many-open-files
-// file-system-make-directory-busy
-// file-system-make-directory-error
+/*
+Identifiants d’erreur déclarés pour cette opération :
+file-system-make-directory-not-found
+file-system-make-directory-permission-denied
+file-system-make-directory-already-exists
+file-system-make-directory-not-directory
+file-system-make-directory-no-space
+file-system-make-directory-read-only
+file-system-make-directory-invalid-argument
+file-system-make-directory-too-many-open-files
+file-system-make-directory-busy
+file-system-make-directory-error
+*/

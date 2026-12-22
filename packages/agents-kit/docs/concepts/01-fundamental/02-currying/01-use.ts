@@ -7,18 +7,21 @@ import * as DCommon from "@duplojs/lang/common";
 import * as DArray from "@duplojs/lang/array";
 import * as DString from "@duplojs/lang/string";
 
-// La forme curifiée reçoit les paramètres, puis la donnée transmise par pipe.
-// Si la fonction retournée ne déclare pas ses propres génériques, ses types sont
-// fixés dès l'appel de configuration, même si la surcharge extérieure est générique.
-// Écrire alors l'appel curifié directement comme étape de pipe ou asyncPipe pour
-// fournir le contexte d'inférence attendu. Passer à un pipe une variable contenant
-// une fonction déjà préparée ne déplace pas sa configuration dans ce contexte.
-// Ne pas forcer cette préparation avec des génériques explicites, annotations ou casts.
-// Formater chaque pipe sur plusieurs lignes, un argument par ligne et la fermeture
-// sur sa propre ligne, même avec seulement une donnée et une étape.
-// Privilégier pipe dès qu’une donnée subit plusieurs transformations,
-// ou si le traitement est susceptible d’en accueillir d’autres.
-// Utiliser en priorité les fonctions fournies par l’écosystème.
+// Forme directe : donnée puis configuration.
+const directTags = DString.split("a,b", ",");
+
+// Forme curifiée : configuration dans le pipe, donnée transmise par celui-ci.
+const pipedTags = DCommon.pipe(
+	"a,b",
+	DString.split(","),
+);
+
+/*
+Si la fonction retournée n'a pas ses propres génériques, la configuration fixe ses types,
+même si la surcharge extérieure est générique.
+L'écrire dans pipe/asyncPipe fournit le contexte d'inférence ; une variable préparée
+ne le récupère pas ensuite. Ne pas compenser avec génériques, annotations ou casts.
+*/
 const normalizedTags = DCommon.pipe(
 	" TypeScript, DuploJS, Functional " as const,
 	// Configure le séparateur ; pipe fournit ensuite la chaîne.
@@ -36,3 +39,6 @@ type _CheckNormalizedTags = DCommon.ExpectType<
 // Résultat : ["typescript", "duplojs", "functional"].
 // Chaque étape reçoit la sortie précédente ; les types suivent ces transformations.
 // On peut ajouter, retirer ou réordonner les étapes sans restructurer le traitement.
+
+// Privilégier les fonctions DuploJS et pipe pour plusieurs transformations, ou un traitement amené à évoluer.
+// Un argument par ligne, même avec une seule étape ; voir aussi 30-async-pipe.ts.

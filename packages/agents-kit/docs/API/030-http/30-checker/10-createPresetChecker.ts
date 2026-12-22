@@ -23,10 +23,12 @@ export const requireUser = createPresetChecker(
 	},
 );
 
-// Chaque méthode retourne un nouveau preset sans modifier le précédent.
-// indexing nomme la valeur ajoutée au floor ; options remplace les options
-// par défaut du checker, sans fusion.
-// rewriteInput adapte l'entrée reçue par le preset vers l'entrée du checker.
+/*
+Chaque méthode retourne un nouveau preset sans modifier le précédent.
+indexing nomme la valeur ajoutée au floor ; options remplace les options
+par défaut du checker, sans fusion.
+rewriteInput adapte l'entrée reçue par le preset vers l'entrée du checker.
+*/
 export const requireUserFromSession = requireUser
 	.indexing("user")
 	.rewriteInput((session: { userId: string }) => session.userId)

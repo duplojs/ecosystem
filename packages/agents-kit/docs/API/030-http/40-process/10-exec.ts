@@ -58,15 +58,19 @@ useRouteBuilder("GET", "/nested-profile")
 		({ profile }, { response }) => response.ok("profile.visible", profile),
 	);
 
-// profileProcess importe identity, mais ne l'exporte pas. La route ne peut donc
-// importer que profile. À chaque niveau, exports définit les clés disponibles et
-// imports choisit celles à copier. Sans imports, aucune donnée n'est ajoutée.
-// Une clé importée remplace une clé de même nom dans le floor appelant. Ce floor
-// n'est pas transmis au process : seules les options peuvent utiliser ses valeurs.
-//
-// Sans options dans exec, les valeurs par défaut du process sont utilisées.
-// Des metadata applicatives peuvent suivre le paramètre de configuration.
-// Une réponse issue d'une extraction, d'un otherwise ou d'un cut est propagée
-// immédiatement, même à travers plusieurs process : les steps restantes et le
-// handler ne s'exécutent pas. Ces réponses contribuent au contrat de la route.
-// Les exceptions JavaScript ne sont pas ces réponses prévues.
+/*
+profileProcess importe identity, mais ne l'exporte pas. La route ne peut donc
+importer que profile. À chaque niveau, exports définit les clés disponibles et
+imports choisit celles à copier. Sans imports, aucune donnée n'est ajoutée.
+Une clé importée remplace une clé de même nom dans le floor appelant. Ce floor
+n'est pas transmis au process : seules les options peuvent utiliser ses valeurs.
+*/
+
+/*
+Sans options dans exec, les valeurs par défaut du process sont utilisées.
+Des metadata applicatives peuvent suivre le paramètre de configuration.
+Une réponse issue d'une extraction, d'un otherwise ou d'un cut est propagée
+immédiatement, même à travers plusieurs process : les steps restantes et le
+handler ne s'exécutent pas. Ces réponses contribuent au contrat de la route.
+Les exceptions JavaScript ne sont pas ces réponses prévues.
+*/

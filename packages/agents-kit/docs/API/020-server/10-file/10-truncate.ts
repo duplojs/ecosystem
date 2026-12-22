@@ -28,14 +28,16 @@ if (DEither.isLeft(result)) {
 	);
 }
 
-// Identifiants d’erreur déclarés pour cette opération :
-// file-system-truncate-not-found
-// file-system-truncate-permission-denied
-// file-system-truncate-is-directory
-// file-system-truncate-not-directory
-// file-system-truncate-no-space
-// file-system-truncate-read-only
-// file-system-truncate-invalid-argument
-// file-system-truncate-too-many-open-files
-// file-system-truncate-busy
-// file-system-truncate-error
+/*
+Identifiants d’erreur déclarés pour cette opération :
+file-system-truncate-not-found
+file-system-truncate-permission-denied
+file-system-truncate-is-directory
+file-system-truncate-not-directory
+file-system-truncate-no-space
+file-system-truncate-read-only
+file-system-truncate-invalid-argument
+file-system-truncate-too-many-open-files
+file-system-truncate-busy
+file-system-truncate-error
+*/

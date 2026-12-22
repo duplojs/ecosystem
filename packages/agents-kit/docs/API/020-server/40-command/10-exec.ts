@@ -43,9 +43,11 @@ if (DEither.isLeft(result)) {
 	const error = DEither.unwrapLeft(result);
 }
 
-// Pour un fichier cli.ts exécuté avec tsx :
-// tsx cli.ts ./source --format=json
-// Ici exec définit directement la commande racine : aucun nom de
-// sous-commande ne précède l'argument source.
-// Les noms d'options doivent être uniques dans la commande. subjects
-// contient soit des arguments positionnels, soit des sous-commandes.
+/*
+Pour un fichier cli.ts exécuté avec tsx :
+tsx cli.ts ./source --format=json
+Ici exec définit directement la commande racine : aucun nom de
+sous-commande ne précède l'argument source.
+Les noms d'options doivent être uniques dans la commande. subjects
+contient soit des arguments positionnels, soit des sous-commandes.
+*/

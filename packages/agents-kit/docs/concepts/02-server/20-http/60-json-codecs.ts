@@ -8,12 +8,14 @@ import { createHub, useRouteBuilder, createJsonCodec, createJsonCodecs, defaultJ
 import * as DChrono from "@duplojs/lang/chrono";
 import type * as DCommon from "@duplojs/lang/common";
 
-// Un contrat de route décrit les valeurs produites par le serveur. Le JSON
-// classique ne suffit pas à conserver toutes leurs représentations : une date
-// devient une chaîne et un bigint ne peut pas être directement sérialisé.
-// Une réponse peut donc avoir le bon contrat TypeScript sans que son transport
-// fournisse au client les valeurs correspondantes à l'exécution.
-// Les JSON codecs assurent leur encodage et leur reconstruction au parsing.
+/*
+Un contrat de route décrit les valeurs produites par le serveur. Le JSON
+classique ne suffit pas à conserver toutes leurs représentations : une date
+devient une chaîne et un bigint ne peut pas être directement sérialisé.
+Une réponse peut donc avoir le bon contrat TypeScript sans que son transport
+fournisse au client les valeurs correspondantes à l'exécution.
+Les JSON codecs assurent leur encodage et leur reconstruction au parsing.
+*/
 
 export const clockRoute = useRouteBuilder("GET", "/clock")
 	.handler(
@@ -31,22 +33,26 @@ const hub = createHub({ environment: "DEV" })
 // defaultJsonCodecs, qui prend en charge TheDate, TheTime, bigint et Date.
 // Le connecteur utilise cette configuration lors de l'envoi des réponses.
 
-// Le client annonce sa capacité avec x-duplojs-response-json-codecs: 1.
-// Cette annonce est active par défaut ; requestJsonCodecs permet de la choisir
-// pour un client ou pour une requête. Elle autorise le serveur à utiliser ses
-// codecs, sans lui imposer ce format pour toutes les réponses.
-// Le serveur indique son choix effectif avec l'option json-codecs du header
-// x-duplojs-body-options. Le client choisit son parsing d'après cette option.
-// Sans elle, il lit du JSON classique, même s'il avait annoncé sa capacité.
-// Le header predicted identifie une réponse prévue ; il ne décrit pas son
-// format de sérialisation. Les deux décisions restent indépendantes.
+/*
+Le client annonce sa capacité avec x-duplojs-response-json-codecs: 1.
+Cette annonce est active par défaut ; requestJsonCodecs permet de la choisir
+pour un client ou pour une requête. Elle autorise le serveur à utiliser ses
+codecs, sans lui imposer ce format pour toutes les réponses.
+Le serveur indique son choix effectif avec l'option json-codecs du header
+x-duplojs-body-options. Le client choisit son parsing d'après cette option.
+Sans elle, il lit du JSON classique, même s'il avait annoncé sa capacité.
+Le header predicted identifie une réponse prévue ; il ne décrit pas son
+format de sérialisation. Les deux décisions restent indépendantes.
+*/
 
-// Les données JSON des SSE suivent le même mécanisme. Les flux texte et
-// binaires conservent leur représentation. Dans un navigateur, corsPlugin
-// autorise les headers nécessaires et expose x-duplojs-body-options au client.
-// Les requêtes continuent à envoyer du JSON classique : les codecs des data
-// structures décodent leurs entrées pendant la validation côté serveur.
-// Ces codecs de schéma et les JSON codecs de transport ont des rôles distincts.
+/*
+Les données JSON des SSE suivent le même mécanisme. Les flux texte et
+binaires conservent leur représentation. Dans un navigateur, corsPlugin
+autorise les headers nécessaires et expose x-duplojs-body-options au client.
+Les requêtes continuent à envoyer du JSON classique : les codecs des data
+structures décodent leurs entrées pendant la validation côté serveur.
+Ces codecs de schéma et les JSON codecs de transport ont des rôles distincts.
+*/
 
 // Pour ajouter une représentation, associer son constructeur à un encodage
 // compatible JSON et à un décodage vers le type associé. Ici, Amount possède
@@ -87,15 +93,17 @@ type CheckRestored = DCommon.ExpectType<
 	"strict"
 >;
 
-// La stringification reconnaît le constructeur, même en présence de toJSON,
-// et remplace l'instance par une enveloppe identifiable contenant son encodage.
-// Le parsing reconnaît cette enveloppe et reconstruit un Amount avec cents: 1250.
-// Ce parcours traite aussi les valeurs imbriquées dans les objets et tableaux.
-// jsonParse retourne unknown : reconstruire des instances ne valide pas à lui
-// seul la structure complète d'un document JSON.
-// Sans codec correspondant, le parsing conserve l'enveloppe au lieu de
-// reconstruire la valeur. Les deux côtés doivent conserver des noms de
-// constructeurs et des encodages compatibles, y compris après compilation.
+/*
+La stringification reconnaît le constructeur, même en présence de toJSON,
+et remplace l'instance par une enveloppe identifiable contenant son encodage.
+Le parsing reconnaît cette enveloppe et reconstruit un Amount avec cents: 1250.
+Ce parcours traite aussi les valeurs imbriquées dans les objets et tableaux.
+jsonParse retourne unknown : reconstruire des instances ne valide pas à lui
+seul la structure complète d'un document JSON.
+Sans codec correspondant, le parsing conserve l'enveloppe au lieu de
+reconstruire la valeur. Les deux côtés doivent conserver des noms de
+constructeurs et des encodages compatibles, y compris après compilation.
+*/
 
 export const amountRoute = useRouteBuilder("GET", "/amount")
 	.handler(

@@ -36,10 +36,12 @@ const useForm = createForm(
 	gridTemplates.useTemplates(),
 );
 
-// Le champ racine porte le schéma métier du formulaire.
-// Il peut être un input simple ou une composition de layouts et d'inputs.
-// Ce champ est un `FormField` : `useForm` l’associe aux templates configurés
-// pour exposer le composant Vue, la valeur courante et les opérations du formulaire.
+/*
+Le champ racine porte le schéma métier du formulaire.
+Il peut être un input simple ou une composition de layouts et d'inputs.
+Ce champ est un `FormField` : `useForm` l’associe aux templates configurés
+pour exposer le composant Vue, la valeur courante et les opérations du formulaire.
+*/
 const { check, component: TheForm, currentValue, dispose, reset } = useForm(
 	useMultiLayout({
 		name: useTextInput({

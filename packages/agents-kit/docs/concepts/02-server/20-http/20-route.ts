@@ -4,6 +4,9 @@
  * Définir les entrées d'une route, préparer les données du traitement et produire sa réponse HTTP.
  */
 import { useRouteBuilder, controlBodyAsFormData, type RouteDeclarationToContract } from "@duplojs/http";
+import { TeamId, UserName } from "./fixtures/user";
+import type * as DModeling from "@duplojs/lang/modeling";
+import type * as DString from "@duplojs/lang/string";
 import type * as DCommon from "@duplojs/lang/common";
 import * as DDataStructure from "@duplojs/lang/dataStructure";
 import * as DSDataStructure from "@duplojs/server/dataStructure";
@@ -48,11 +51,15 @@ export const usersRoute = useRouteBuilder("GET", "/users")
 		},
 	);
 
-// `response.ok` construit une réponse 200 avec une information et un body.
-// L'information identifie le résultat de l'opération, même lorsque plusieurs
-// réponses partagent le même statut HTTP.
-// Le type de la route reprend les réponses retournées par ses étapes :
-// ici le résultat du handler et le refus d'extraction par défaut.
+/*
+`response.ok` construit une réponse 200 avec une information et un body.
+L'information identifie le résultat de l'opération, même lorsque plusieurs
+réponses partagent le même statut HTTP.
+Cette réponse est prédite, contrairement à une réponse créée par un hook de cycle de vie.
+Voir 70-predicted-responses.ts pour le contrat et le marqueur transmis au client.
+Le type de la route reprend les réponses retournées par ses étapes :
+ici le résultat du handler et le refus d'extraction par défaut.
+*/
 export type UsersRouteContract = RouteDeclarationToContract<typeof usersRoute>;
 
 type _CheckResponses = DCommon.ExpectType<
@@ -180,3 +187,37 @@ useRouteBuilder(
 			return response.noContent("documents.received");
 		},
 	);
+
+// Une extraction accepte aussi directement les NewTypes du domaine.
+// Voir ../../01-fundamental/06-modeling/10-new-type.ts.
+// POST /teams/duplo/users/preview?notify=true avec { "name": "Alice" } en JSON.
+export const previewUserRoute = useRouteBuilder("POST", "/teams/{teamId}/users/preview")
+	.extract({
+		params: { teamId: TeamId },
+		query: { notify: DDataStructure.boolean() },
+		body: DDataStructure.object({ name: UserName }),
+	})
+	.handler(({ teamId, notify, body }, { response }) => {
+		type _CheckInputs = DCommon.ExpectType<
+			[typeof teamId, typeof notify, typeof body.name],
+			[
+				string & DModeling.NewType<"TeamId", DString.MinCharacters<1>>,
+				boolean,
+				string & DModeling.NewType<"UserName", DString.MinCharacters<3>>,
+			],
+			"strict"
+		>;
+
+		return response.ok("user.preview", {
+			teamId,
+			name: body.name,
+			notify,
+		});
+	});
+
+/*
+En cas d'échec, extract appelle le refus du Hub (422 / extract-error par défaut).
+Son callback local reçoit response, floor et dataStructureError ; il remplace
+cette réponse pour l'étape. Aucun parsing manuel ni OrThrow n'est nécessaire ensuite.
+Pour préparer le floor avec cut et adapter l'application, voir 80-application.ts.
+*/

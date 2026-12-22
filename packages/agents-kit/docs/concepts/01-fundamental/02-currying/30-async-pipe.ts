@@ -25,7 +25,7 @@ type _CheckAsyncTags = DCommon.ExpectType<
 
 // `asyncInnerPipe` permet de composer plusieurs transformations synchrones
 // ou asynchrones lorsqu'une callback asynchrone est attendue.
-//
+
 // map produit ici un tableau de promesses ; asyncPipe attend chaque étape, pas chaque élément.
 const values = DCommon.asyncPipe(
 	[" TypeScript ", " DuploJS "] as const,

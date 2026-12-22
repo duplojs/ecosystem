@@ -9,12 +9,14 @@ import { TESTImplementation, setEnvironment } from "@duplojs/server";
 import * as DSCommand from "@duplojs/server/command";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-// Pour les fonctions serveur exposées via `implementFunction`, privilégier
-// ce mécanisme aux mocks de modules ou d'imports et aux spies sur les exports.
-// `setEnvironment("TEST")` sélectionne les implémentations enregistrées avec
-// `TESTImplementation.set` ; leur signature est vérifiée par TypeScript.
-// Chaque fonction serveur effectivement appelée, même indirectement, doit être
-// enregistrée : une implémentation absente lève une erreur, sans repli natif.
+/*
+Pour les fonctions serveur exposées via `implementFunction`, privilégier
+ce mécanisme aux mocks de modules ou d'imports et aux spies sur les exports.
+`setEnvironment("TEST")` sélectionne les implémentations enregistrées avec
+`TESTImplementation.set` ; leur signature est vérifiée par TypeScript.
+Chaque fonction serveur effectivement appelée, même indirectement, doit être
+enregistrée : une implémentation absente lève une erreur, sans repli natif.
+*/
 describe("command with controlled server dependencies", () => {
 	afterEach(() => {
 		// Le registre et l'environnement sont partagés. Nettoyer même si le test
@@ -51,3 +53,6 @@ describe("command with controlled server dependencies", () => {
 
 // Les autres dépendances sans ce mécanisme peuvent toujours être observées
 // ou remplacées avec les outils de mock habituels du runner de tests.
+
+// Pour les retours Either injectés, les arguments du spy et la propagation de cause : 40-server-results.ts.
+// Une intégration vérifiant les vraies I/O conserve son runtime natif et emploie des ressources temporaires.

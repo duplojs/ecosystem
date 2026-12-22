@@ -43,10 +43,12 @@ if (DEither.isRight(result)) {
 
 // Sans absolute, les chemins sont relatifs au dossier lu.
 
-// Identifiants d’erreur déclarés pour cette opération :
-// file-system-read-directory-not-found
-// file-system-read-directory-permission-denied
-// file-system-read-directory-not-directory
-// file-system-read-directory-too-many-open-files
-// file-system-read-directory-busy
-// file-system-read-directory-error
+/*
+Identifiants d’erreur déclarés pour cette opération :
+file-system-read-directory-not-found
+file-system-read-directory-permission-denied
+file-system-read-directory-not-directory
+file-system-read-directory-too-many-open-files
+file-system-read-directory-busy
+file-system-read-directory-error
+*/

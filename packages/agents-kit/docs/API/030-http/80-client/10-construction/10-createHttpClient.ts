@@ -10,6 +10,7 @@ import { defaultJsonCodecs } from "@duplojs/http";
 // spécifique à une API. Le contenu d'une réponse est notamment unknown.
 const external = createHttpClient({
 	baseUrl: "https://example.com",
+	// API sans marqueur : désactiver son exigence pour les sélections et hooks ciblés.
 	disabledPredictedMode: true,
 });
 
@@ -34,6 +35,7 @@ const client = createHttpClient<Routes>({
 	credentials: "include",
 	informationHeaderKey: "information",
 	predictedHeaderKey: "predicted",
+	disabledPredictedMode: false,
 	requestJsonCodecs: true,
 	jsonCodecs: defaultJsonCodecs,
 });
@@ -41,20 +43,24 @@ const client = createHttpClient<Routes>({
 const request = client.get(
 	"/users/{id}",
 	{
-		params: {
-			id: 1,
+		params: { id: 1 },
+		initParams: {
+			credentials: "omit",
+			cache: "no-store",
 		},
 	},
 );
 
-// baseUrl est ajoutée au début du chemin. credentials et cache définissent les
-// valeurs par défaut de RequestInit ; initParams peut les remplacer par requête.
-// hooks initialise les hooks globaux.
-// informationHeaderKey et predictedHeaderKey nomment les headers lus ; leurs
-// valeurs par défaut sont respectivement "information" et "predicted".
-// disabledPredictedMode désactive l'exigence du marqueur pour les sélections.
-// requestJsonCodecs vaut true par défaut ; jsonCodecs vaut defaultJsonCodecs.
-// Pour personnaliser les codecs, configurer aussi
-// OverrideClientResponseJsonCodecs.
-// clientCacheInitialValues initialise le cache applicatif en mémoire. Le contrat
-// ne valide pas le body reçu à l'exécution.
+/*
+baseUrl préfixe le chemin. credentials/cache donnent les valeurs RequestInit par défaut ;
+initParams les remplace par appel. hooks installe les callbacks globaux.
+clientCacheInitialValues initialise le cache mémoire ; le contrat ne valide pas le body reçu.
+*/
+
+/*
+Les valeurs ci-dessus sont les défauts de protocole : informationHeaderKey, predictedHeaderKey,
+disabledPredictedMode, requestJsonCodecs et jsonCodecs. Un hook serveur peut réutiliser
+code/information avec un autre body, sans marqueur : voir
+../../../../concepts/02-server/20-http/70-predicted-responses.ts.
+Pour des codecs personnalisés, configurer aussi OverrideClientResponseJsonCodecs.
+*/

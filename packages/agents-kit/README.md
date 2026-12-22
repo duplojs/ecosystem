@@ -34,7 +34,7 @@ pnpm exec duplojs-agents-kit skills update
 
 ## Documentation
 
-- [Concepts](docs/concepts.llms.md) explain the principles and patterns used across DuploJS.
+- [Concepts](docs/concepts.llms.md) explain DuploJS mechanisms, their guarantees, and how to compose them through typed examples.
 - [API reference](docs/API.llms.md) presents the packages and directs agents to their documented APIs.
 
 Both are included in the published package and provide links to more detailed resources.

@@ -25,13 +25,7 @@ type Entity =
 
 declare const entity: Entity;
 
-// `matchWithEntity` discrimine une union à partir du nom de chaque `Entity`.
-//
-// La sélection est exhaustive : chaque entité présente dans l'union
-// doit posséder un handler.
-//
-// Chaque callback reçoit directement le type précis correspondant
-// au nom de l'entité.
+// Sélection exhaustive par identité ; chaque callback reçoit la variante précise.
 
 const matchedEntity = DPattern.matchWithEntity(
 	entity,
@@ -53,16 +47,7 @@ type _CheckMatchedEntityLine37 = DCommon.ExpectType<
 	"strict"
 >;
 
-// La sélection exhaustive crée un point d'ancrage dans le typage.
-//
-// Si une nouvelle `Entity` est ajoutée à l'union, le matcher devra
-// également définir son traitement.
-//
-// À l'inverse, une clé ne correspondant à aucune entité de l'union
-// ne peut pas être ajoutée au matcher.
-
-// `matchWithEntity` possède également une forme curried afin d'être
-// directement utilisée dans un pipe.
+// Forme curifiée : une nouvelle variante impose son handler ; une clé étrangère est refusée.
 
 const matchedEntityInPipe = DCommon.pipe(
 	entity,
@@ -84,11 +69,7 @@ type _CheckMatchedEntityInPipeLine60 = DCommon.ExpectType<
 	"strict"
 >;
 
-// `matchWithEntityOtherwise` permet de ne sélectionner explicitement
-// qu'une partie des entités.
-//
-// `otherwise` reçoit uniquement les entités qui n'ont pas déjà
-// été prises en charge par le matcher.
+// Sélection partielle : otherwise reçoit seulement les variantes non prises en charge.
 
 const matchedEntityOtherwise = DPattern.matchWithEntityOtherwise(
 	entity,
@@ -109,10 +90,7 @@ type _CheckMatchedEntityOtherwiseLine78 = DCommon.ExpectType<
 	"strict"
 >;
 
-// La forme curried est également disponible.
-//
-// Le typage de `otherwise` évolue avec les handlers déjà déclarés.
-// Il représente toujours précisément le reste de l'union.
+// Même règle en pipe : le type de otherwise suit exactement les handlers déjà présents.
 
 const matchedEntityOtherwiseInPipe = DCommon.pipe(
 	entity,

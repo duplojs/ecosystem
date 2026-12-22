@@ -1,50 +1,35 @@
 ---
 name: duplojs-http-client
-description: "Appeler une API HTTP DuploJS ou externe avec le client typé de @duplojs/http/client : configurer son contrat, sélectionner les réponses, traiter les erreurs et consommer les flux."
+description: "Appeler une API HTTP et traiter ses réponses ou flux avec DuploJS."
 ---
 
 # Client HTTP DuploJS
 
 ## Trouver les concepts
 
-Appliquer la démarche du skill et lire les ressources indiquées lorsque leur condition est rencontrée. Pour rechercher un concept ou un mécanisme non couvert, consulter `docs/concepts.llms.md` du package `@duplojs/agents-kit`.
-
-Le setup indique ce chemin dans `AGENTS.md` ou `CLAUDE.md`, relativement à leur dossier. Les chemins `docs/` partent du package installé, même avec `--copy`. Les références du skill partent de son dossier ; les liens d'un document se résolvent depuis ce document.
-
-Si le chemin du routeur manque, le retrouver depuis le projet consommateur :
+La documentation de `@duplojs/agents-kit` fait autorité. Les chemins `docs/` ci-dessous partent du package installé, même si ce skill est copié. Le setup indique son routeur dans `AGENTS.md` ou `CLAUDE.md`. À défaut :
 
 ```sh
 node --input-type=module -e 'import { fileURLToPath } from "node:url"; console.log(fileURLToPath(import.meta.resolve("@duplojs/agents-kit/docs/concepts.llms.md")))'
 ```
 
-## Retrouver le contrat et configurer le client
+Lire uniquement les ressources correspondant à la tâche. Pour un sujet absent du tableau, chercher dans `docs/concepts.llms.md` ou `docs/API.llms.md`, puis ouvrir la page choisie.
 
-Importer les symboles nommés depuis `@duplojs/http/client`. `createHttpClient<Routes>` utilise le type des routes pour vérifier les requêtes et les réponses attendues. Le client peut appeler une API DuploJS ou un serveur externe.
+## Appeler l'API
 
-Retrouver les routes consommées et le client existant avant d'en créer un. Pour créer le client ou modifier son contrat et sa configuration, lire [Contrat et configuration](references/configuration.md). L'[exemple d'API externe](references/examples/external-client.ts) montre un contrat écrit à la main et la sélection par code.
+Retrouver le contrat des routes et le client existant. Lire les ressources utiles ci-dessous, préparer les paramètres, attacher les réactions locales puis sélectionner et traiter le résultat voulu.
 
-Le mode Predicted est actif par défaut : les attentes refusent une réponse sans header `predicted`, même si son code ou son information correspond. Pour un fournisseur sans ce marqueur, configurer **`disabledPredictedMode: true`**. Le contrat TypeScript et ce marqueur ne valident pas le body au runtime ; utiliser une data structure lorsque le traitement exige cette garantie.
-
-## Sélectionner la réponse et traiter le résultat
-
-Chaque appel produit une `PromiseRequest`, sur laquelle les réactions locales s'enregistrent avant la sélection. Une réponse **prévue** appartient au contrat de l'API ; la réponse **voulue** est celle que le traitement accepte à cet endroit. Un refus métier prévu peut donc être rejeté ici.
-
-1. Fournir les paramètres typés de l'appel et attacher les hooks ou intercepteurs locaux nécessaires.
-2. Sélectionner le cas voulu avec `iWantInformation`, ou `iWantCode` si l'API ne fournit pas d'information. Pour répartir explicitement toutes les variantes du contrat, utiliser un sélecteur exhaustif.
-3. Attendre le résultat sélectionné. Les attentes sûres renvoient un `Either` ; elles ne renvoient plus une `PromiseRequest` à configurer.
-4. Discriminer le résultat, puis utiliser la réponse voulue ou traiter et propager les autres branches. Une réponse rejetée porte `unexpect-response` ; une erreur de requête porte `request-error`.
-
-Pour écrire ou modifier une sélection, lire [Choisir et traiter les réponses](references/responses.md). L'[exemple de sélecteurs](references/examples/client-expectations.ts) distingue les résultats par information ou par code. Dans une fonction réutilisable qui transforme le résultat, conserver toutes les branches sous `Either`, y compris la nouvelle valeur de réussite.
-
-## Ajouter les comportements nécessaires
-
-| Condition rencontrée | Ressource à lire |
+| Besoin | Ressource à lire |
 | --- | --- |
-| Un comportement commun ou une réaction locale doit observer ou transformer l'échange | [Hooks et intercepteurs](references/hooks.md), avant de placer la réaction dans le cycle. |
-| La réponse contient des SSE ou des données à recevoir progressivement | [Consommation d'un flux](references/streams.md) et l'[exemple SSE et stream](references/examples/client-streams.ts), avant de lancer la lecture. |
+| Créer/configurer un client depuis les routes DuploJS | `docs/concepts/03-client/10-http/10-init.ts` |
+| Appeler une API externe, sans information ou marqueur Predicted | `docs/concepts/03-client/10-http/70-external-api.ts` |
+| Envoyer query, body ou FormData | `docs/concepts/03-client/10-http/20-request.ts` |
+| Sélectionner par information et propager les refus | `docs/concepts/03-client/10-http/50-by-information.ts` |
+| Sélectionner par code HTTP | `docs/concepts/03-client/10-http/60-by-code.ts` |
+| Ajouter hooks et intercepteurs | `docs/concepts/03-client/10-http/30-hook.ts` |
+| Consommer SSE/stream et gérer leur fermeture | `docs/concepts/03-client/10-http/80-streams.ts` |
+| Configurer les codecs JSON | `docs/concepts/03-client/10-http/40-json-codecs.ts` |
 
-Enregistrer les callbacks d'un flux ne démarre pas sa consommation. Après sélection de la réponse, parcourir son itérateur asynchrone ou appeler la méthode de consommation adaptée ; prévoir sa fermeture selon le cycle attendu.
+Pour les variantes de sélection, le cache et les options d'appel, consulter `docs/API/030-http/80-client/index.llms.md`.
 
-## Vérifier l'intégration
-
-Exécuter le typage et les vérifications du projet. Vérifier la réponse voulue et les branches de refus ou d'erreur concernées par la modification, y compris l'absence de traitement dépendant après un échec. Contrôler les headers réels du fournisseur pour le mode Predicted et valider le body lorsque le contrat exige une garantie runtime. Pour un flux, vérifier aussi le démarrage de la consommation et sa fermeture.
+Vérifier le typage et les réponses voulues/refusées, dont les erreurs de requête. Contrôler les headers réels du fournisseur et la validation runtime requise par le contrat ; pour un flux, vérifier aussi consommation et fermeture.

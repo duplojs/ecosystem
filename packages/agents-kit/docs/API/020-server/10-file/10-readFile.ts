@@ -28,11 +28,13 @@ if (DEither.isLeft(result)) {
 	);
 }
 
-// Identifiants d’erreur déclarés pour cette opération :
-// file-system-read-file-not-found
-// file-system-read-file-permission-denied
-// file-system-read-file-is-directory
-// file-system-read-file-not-directory
-// file-system-read-file-too-many-open-files
-// file-system-read-file-busy
-// file-system-read-file-error
+/*
+Identifiants d’erreur déclarés pour cette opération :
+file-system-read-file-not-found
+file-system-read-file-permission-denied
+file-system-read-file-is-directory
+file-system-read-file-not-directory
+file-system-read-file-too-many-open-files
+file-system-read-file-busy
+file-system-read-file-error
+*/

@@ -29,10 +29,12 @@ if (DEither.isLeft(result)) {
 	);
 }
 
-// Identifiants d’erreur déclarés pour cette opération :
-// file-system-set-owner-not-found
-// file-system-set-owner-permission-denied
-// file-system-set-owner-not-directory
-// file-system-set-owner-read-only
-// file-system-set-owner-invalid-argument
-// file-system-set-owner-error
+/*
+Identifiants d’erreur déclarés pour cette opération :
+file-system-set-owner-not-found
+file-system-set-owner-permission-denied
+file-system-set-owner-not-directory
+file-system-set-owner-read-only
+file-system-set-owner-invalid-argument
+file-system-set-owner-error
+*/

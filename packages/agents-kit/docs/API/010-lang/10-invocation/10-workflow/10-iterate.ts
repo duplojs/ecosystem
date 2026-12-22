@@ -104,8 +104,11 @@ type _CheckWrappedSource = DCommon.ExpectType<
 	>,
 	"strict"
 >;
-// iterate retourne void : les résultats de réussite des éléments sont ignorés.
-// Un Left d'un workflow enfant, y compris son return, interrompt l'itération
-// après la fin du lot courant ; aucun lot suivant n'est commencé.
-// Une exception peut rejeter la consommation avant la fin des autres enfants
-// déjà lancés. Ceux-ci peuvent continuer ; aucune annulation n'est implicite.
+
+/*
+iterate retourne void : les résultats de réussite des éléments sont ignorés.
+Un Left d'un workflow enfant, y compris son return, interrompt l'itération
+après la fin du lot courant ; aucun lot suivant n'est commencé.
+Une exception peut rejeter la consommation avant la fin des autres enfants
+déjà lancés. Ceux-ci peuvent continuer ; aucune annulation n'est implicite.
+*/

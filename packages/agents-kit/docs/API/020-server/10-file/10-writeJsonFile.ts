@@ -28,14 +28,16 @@ if (DEither.isLeft(result)) {
 	);
 }
 
-// Identifiants d’erreur déclarés pour cette opération :
-// file-system-write-json-file-not-found
-// file-system-write-json-file-permission-denied
-// file-system-write-json-file-is-directory
-// file-system-write-json-file-not-directory
-// file-system-write-json-file-no-space
-// file-system-write-json-file-read-only
-// file-system-write-json-file-invalid-argument
-// file-system-write-json-file-too-many-open-files
-// file-system-write-json-file-busy
-// file-system-write-json-file-error
+/*
+Identifiants d’erreur déclarés pour cette opération :
+file-system-write-json-file-not-found
+file-system-write-json-file-permission-denied
+file-system-write-json-file-is-directory
+file-system-write-json-file-not-directory
+file-system-write-json-file-no-space
+file-system-write-json-file-read-only
+file-system-write-json-file-invalid-argument
+file-system-write-json-file-too-many-open-files
+file-system-write-json-file-busy
+file-system-write-json-file-error
+*/

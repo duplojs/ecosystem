@@ -28,9 +28,11 @@ if (DEither.isLeft(result)) {
 	);
 }
 
-// Identifiants d’erreur déclarés pour cette opération :
-// file-system-exists-not-found
-// file-system-exists-permission-denied
-// file-system-exists-not-directory
-// file-system-exists-too-many-open-files
-// file-system-exists-error
+/*
+Identifiants d’erreur déclarés pour cette opération :
+file-system-exists-not-found
+file-system-exists-permission-denied
+file-system-exists-not-directory
+file-system-exists-too-many-open-files
+file-system-exists-error
+*/

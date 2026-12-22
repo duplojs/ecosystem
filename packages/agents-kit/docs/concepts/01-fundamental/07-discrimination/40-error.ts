@@ -18,10 +18,12 @@ type OperationError =
 
 declare const error: OperationError;
 
-// matchWithError exige un handler pour chaque identifiant de l'union
-// et refuse les clés étrangères à celle-ci. Ajouter une erreur au contrat
-// impose donc de compléter le matcher.
-// Chaque callback reçoit l'erreur précise, avec ses propriétés et sa cause typées.
+/*
+matchWithError exige un handler pour chaque identifiant de l'union
+et refuse les clés étrangères à celle-ci. Ajouter une erreur au contrat
+impose donc de compléter le matcher.
+Chaque callback reçoit l'erreur précise, avec ses propriétés et sa cause typées.
+*/
 
 const matchedError = DPattern.matchWithError(
 	error,

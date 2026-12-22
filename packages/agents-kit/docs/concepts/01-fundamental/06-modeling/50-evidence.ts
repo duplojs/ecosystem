@@ -42,10 +42,12 @@ const implementation: IdGenerator = {
 	),
 };
 
-// GetEvidenceResult extrait du retour d'une méthode la valeur portant l'évidence demandée.
-// createEntity exige ainsi l'Id avec la preuve "generated" du contrat de generateId.
-// Deux méthodes annonçant la même valeur et la même évidence restent compatibles :
-// pour distinguer leurs provenances, utiliser des noms d'évidence distincts.
+/*
+GetEvidenceResult extrait du retour d'une méthode la valeur portant l'évidence demandée.
+createEntity exige ainsi l'Id avec la preuve "generated" du contrat de generateId.
+Deux méthodes annonçant la même valeur et la même évidence restent compatibles :
+pour distinguer leurs provenances, utiliser des noms d'évidence distincts.
+*/
 declare function createEntity(
 	params: {
 		id: DInvocation.GetEvidenceResult<IdGenerator["generateId"], "generated">;

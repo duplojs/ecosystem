@@ -25,8 +25,10 @@ type _CheckResult = DCommon.ExpectType<
 	"strict"
 >;
 
-// Sans times, les tentatives ne sont pas limitées. Un résultat autre qu'un Left
-// arrête les tentatives ; une exception ou un rejet n'est pas réessayé.
-// Un Left brut restant après la dernière tentative continue vers l'étape suivante :
-// placer filter après retry si ce Left doit interrompre le flow. Une sortie
-// anticipée produite par un contrôleur précédent n'est pas un Left brut à réessayer.
+/*
+Sans times, les tentatives ne sont pas limitées. Un résultat autre qu'un Left
+arrête les tentatives ; une exception ou un rejet n'est pas réessayé.
+Un Left brut restant après la dernière tentative continue vers l'étape suivante :
+placer filter après retry si ce Left doit interrompre le flow. Une sortie
+anticipée produite par un contrôleur précédent n'est pas un Left brut à réessayer.
+*/

@@ -23,8 +23,10 @@ export const verifiedUser = useProcessBuilder()
 	)
 	.exports(["userId"]);
 
-// input est construit depuis le floor local. Le résultat accepté est placé sous
-// indexing ; sans indexing, il n'ajoute rien. Les autres résultats passent à
-// otherwise, dont la réponse interrompt aussi le flux appelant. user reste ici
-// interne ; userId seul est exporté. Les options et metadata suivent les
-// mêmes règles que pour check dans une route.
+/*
+input est construit depuis le floor local. Le résultat accepté est placé sous
+indexing ; sans indexing, il n'ajoute rien. Les autres résultats passent à
+otherwise, dont la réponse interrompt aussi le flux appelant. user reste ici
+interne ; userId seul est exporté. Les options et metadata suivent les
+mêmes règles que pour check dans une route.
+*/

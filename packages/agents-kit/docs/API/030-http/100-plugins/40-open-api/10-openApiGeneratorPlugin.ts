@@ -42,7 +42,9 @@ const hub = createHub({ environment: "DEV" })
 		openApiGeneratorPlugin({
 			title: "Users API",
 			version: "1.0.0",
+			// Page Swagger UI.
 			routePath: "/swagger",
+			// Fichier JSON.
 			outputFile: DPath.declarePath("openapi.json"),
 			security: {
 				type: "bearer",
@@ -51,15 +53,16 @@ const hub = createHub({ environment: "DEV" })
 		}),
 	);
 
-// En DEV ou BUILD, au moment de construire les routes, le plugin produit un
-// document OpenAPI 3.1 si routePath ou outputFile est fourni et si au moins une
-// route est retenue. outputFile écrit le JSON ; routePath ajoute une page Swagger
-// UI. Les deux sorties peuvent être activées ensemble. OPTIONS est exclu.
-// Les extractions décrivent les entrées ; les réponses viennent des metadata,
-// pas de l'inférence du handler. OpenApiEndpointContractMetadata accepte un ou
-// plusieurs contrats : réponse normale avec body, serverSentEvents avec events,
-// stream ou streamText avec flux. La metadata peut être placée sur les steps ou
-// les routes ; IgnoreByOpenApiGeneratorMetadata exclut la route ou le step.
-// defaultExtractMetadata remplace le contrat d'échec d'extraction par défaut
-// (422 / extract-error). title, version, summary, contact, license, servers,
-// security et swaggerUiVersion configurent le document et la page.
+/*
+Génération OpenAPI 3.1 à la construction, en DEV/BUILD : routePath ou outputFile requis,
+et au moins une route retenue ; OPTIONS est exclu. Sorties cumulables : fichier JSON et Swagger UI.
+Entrées : extractions. Réponses : metadata, sans inférence du handler.
+OpenApiEndpointContractMetadata accepte un ou plusieurs contrats sur route/step : body normal,
+serverSentEvents/events, stream/flux ou streamText/flux. IgnoreByOpenApiGeneratorMetadata exclut route/step.
+*/
+
+/*
+defaultExtractMetadata remplace le refus 422 / extract-error par défaut.
+title/version/summary/contact/license/servers/security configurent le document ;
+swaggerUiVersion configure la page.
+*/

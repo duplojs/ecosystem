@@ -6,6 +6,7 @@
  */
 import * as DSCommand from "@duplojs/server/command";
 import * as DDataStructure from "@duplojs/lang/dataStructure";
+import * as DCommon from "@duplojs/lang/common";
 
 const installCommand = DSCommand.create(
 	"install",
@@ -28,7 +29,7 @@ const installCommand = DSCommand.create(
 		],
 	},
 	({ options, args: { packageName } }) => {
-		console.log(
+		DCommon.print(
 			`install ${packageName}${options.yes ? " without prompt" : ""}`,
 		);
 	},
@@ -43,6 +44,6 @@ await DSCommand.exec(
 		subjects: [installCommand],
 	},
 	() => {
-		console.log("select a package command");
+		DCommon.print("select a package command");
 	},
 );

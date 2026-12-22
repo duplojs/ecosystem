@@ -60,12 +60,14 @@ const ignored = useRouteBuilder("GET", "/health", {
 
 hub.register([session, logout, ignored]);
 
-// Le hook lit le header Cookie avant l'exécution et renseigne request.cookies
-// seulement s'il existe. Une extraction cookies valide ensuite ses valeurs et
-// les place dans le floor ; sans extraction, un hook peut lire request.cookies.
-// Le parseur et le sérialiseur sont remplaçables par des fonctions de mêmes
-// signatures ; les valeurs ci-dessus sont les défauts. setCookie accepte notamment
-// maxAge, domain, path, httpOnly, secure, sameSite, expires ou expireIn.
-// dropCookie émet une valeur vide avec Max-Age=0 ; pour cibler un cookie ayant
-// un chemin ou domaine particulier, utiliser setCookie avec ces attributs et
-// maxAge: 0. IgnoreRouteCookieMetadata désactive les hooks sur la route.
+/*
+Le hook lit le header Cookie avant l'exécution et renseigne request.cookies
+seulement s'il existe. Une extraction cookies valide ensuite ses valeurs et
+les place dans le floor ; sans extraction, un hook peut lire request.cookies.
+Le parseur et le sérialiseur sont remplaçables par des fonctions de mêmes
+signatures ; les valeurs ci-dessus sont les défauts. setCookie accepte notamment
+maxAge, domain, path, httpOnly, secure, sameSite, expires ou expireIn.
+dropCookie émet une valeur vide avec Max-Age=0 ; pour cibler un cookie ayant
+un chemin ou domaine particulier, utiliser setCookie avec ces attributs et
+maxAge: 0. IgnoreRouteCookieMetadata désactive les hooks sur la route.
+*/

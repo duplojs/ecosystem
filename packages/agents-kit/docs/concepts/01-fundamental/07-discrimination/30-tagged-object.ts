@@ -25,14 +25,7 @@ type Notification =
 
 declare const notification: Notification;
 
-// `matchWithTaggedObject` discrimine une union à partir du tag
-// porté par chaque `TaggedObject`.
-//
-// La sélection est exhaustive : chaque tag présent dans l'union
-// doit posséder un handler.
-//
-// Chaque callback reçoit directement le `TaggedObject` précis
-// correspondant au tag sélectionné.
+// Sélection exhaustive par identité ; chaque callback reçoit la variante précise.
 
 const matchedNotification = DPattern.matchWithTaggedObject(
 	notification,
@@ -54,16 +47,7 @@ type _CheckMatchedNotificationLine38 = DCommon.ExpectType<
 	"strict"
 >;
 
-// La sélection exhaustive crée un point d'ancrage dans le typage.
-//
-// Si un nouveau `TaggedObject` est ajouté à l'union, le matcher devra
-// également définir son traitement.
-//
-// À l'inverse, une clé ne correspondant à aucun tag de l'union
-// ne peut pas être ajoutée au matcher.
-
-// `matchWithTaggedObject` possède également une forme curried afin d'être
-// directement utilisée dans un pipe.
+// Forme curifiée : une nouvelle variante impose son handler ; une clé étrangère est refusée.
 
 const matchedNotificationInPipe = DCommon.pipe(
 	notification,
@@ -85,11 +69,7 @@ type _CheckMatchedNotificationInPipeLine61 = DCommon.ExpectType<
 	"strict"
 >;
 
-// `matchWithTaggedObjectOtherwise` permet de ne sélectionner explicitement
-// qu'une partie des tags.
-//
-// `otherwise` reçoit uniquement les `TaggedObject` qui n'ont pas déjà
-// été pris en charge par le matcher.
+// Sélection partielle : otherwise reçoit seulement les variantes non prises en charge.
 
 const matchedNotificationOtherwise = DPattern.matchWithTaggedObjectOtherwise(
 	notification,
@@ -110,10 +90,7 @@ type _CheckMatchedNotificationOtherwiseLine79 = DCommon.ExpectType<
 	"strict"
 >;
 
-// La forme curried est également disponible.
-//
-// Le typage de `otherwise` évolue avec les handlers déjà déclarés.
-// Il représente toujours précisément le reste de l'union de `TaggedObject`.
+// Même règle en pipe : le type de otherwise suit exactement les handlers déjà présents.
 
 const matchedNotificationOtherwiseInPipe = DCommon.pipe(
 	notification,

@@ -31,9 +31,11 @@ const result = await DSCommand.exec(
 
 // La sous-commande sélectionnée exécute son callback sans exécuter celui du parent.
 
-// Exemple avec un fichier cli.ts exécuté par tsx :
-// tsx cli.ts inspect ./resources
-// « inspect » sélectionne la sous-commande, puis source reçoit ./resources.
-// Un tableau subjects contient des arguments OU des sous-commandes : ces
-// deux catégories ne peuvent pas être mélangées dans une même commande.
-// Les options du parent ne sont pas héritées par les sous-commandes.
+/*
+Exemple avec un fichier cli.ts exécuté par tsx :
+tsx cli.ts inspect ./resources
+« inspect » sélectionne la sous-commande, puis source reçoit ./resources.
+Un tableau subjects contient des arguments OU des sous-commandes : ces
+deux catégories ne peuvent pas être mélangées dans une même commande.
+Les options du parent ne sont pas héritées par les sous-commandes.
+*/

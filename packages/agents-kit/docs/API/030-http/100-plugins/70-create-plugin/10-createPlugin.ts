@@ -39,7 +39,9 @@ const hub = createHub({ environment: "DEV" })
 		healthPlugin({ path: "/health" }),
 	);
 
-// plug accepte aussi une factory recevant le Hub courant. Les hooks de route
-// fournis par le plugin s'appliquent globalement ; les hooks du Hub participent
-// à son cycle de vie. Le contrat permet aussi des extensions avancées des
-// builders et lecteurs de body.
+/*
+plug accepte aussi une factory recevant le Hub courant. Les hooks de route
+fournis par le plugin s'appliquent globalement ; les hooks du Hub participent
+à son cycle de vie. Le contrat permet aussi des extensions avancées des
+builders et lecteurs de body.
+*/

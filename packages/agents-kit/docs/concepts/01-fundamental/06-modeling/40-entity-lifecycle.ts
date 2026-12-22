@@ -82,13 +82,15 @@ export namespace User {
 	);
 	export type Entity = DDataStructure.StructureValue<typeof Entity>;
 
-	// Un `Flag` certifie une condition sur l'entité actuelle : état, capacité ou relation.
-	// Plusieurs flags compatibles peuvent coexister, indépendamment des variantes de `state`.
-	// Ici, chacun porte au runtime la payload de l'état qu'il certifie.
-	// Une fonction exigeant `User.Entity & User.AwaitingValidationFlag` reçoit ainsi
-	// une entité dont l'état d'attente est prouvé, avec son `AwaitingValidationState`.
-	// Déclarer d'abord la factory avec le nom, la payload et la structure d'entité,
-	// puis en dériver le type avec `GetFlag`.
+	/*
+	Un `Flag` certifie une condition sur l'entité actuelle : état, capacité ou relation.
+	Plusieurs flags compatibles peuvent coexister, indépendamment des variantes de `state`.
+	Ici, chacun porte au runtime la payload de l'état qu'il certifie.
+	Une fonction exigeant `User.Entity & User.AwaitingValidationFlag` reçoit ainsi
+	une entité dont l'état d'attente est prouvé, avec son `AwaitingValidationState`.
+	Déclarer d'abord la factory avec le nom, la payload et la structure d'entité,
+	puis en dériver le type avec `GetFlag`.
+	*/
 	export const AwaitingValidationFlag = DModeling.createFlag<
 		"AwaitingValidation",
 		AwaitingValidationState,
@@ -103,10 +105,12 @@ export namespace User {
 	>("Validate");
 	export type ValidateFlag = DModeling.GetFlag<typeof ValidateFlag>;
 
-	// Après hydratation, `state` reste typé comme l'union des états possibles.
-	// `refineState` inspecte sa valeur et ajoute le flag correspondant sans modifier
-	// les propriétés métier. Chaque branche retourne un Result : elle constate l'état,
-	// sans décider si celui-ci autorise l'opération envisagée par l'appelant.
+	/*
+	Après hydratation, `state` reste typé comme l'union des états possibles.
+	`refineState` inspecte sa valeur et ajoute le flag correspondant sans modifier
+	les propriétés métier. Chaque branche retourne un Result : elle constate l'état,
+	sans décider si celui-ci autorise l'opération envisagée par l'appelant.
+	*/
 	export function refineState<
 		GenericEntity extends Entity,
 	>(entity: GenericEntity) {
@@ -126,12 +130,14 @@ export namespace User {
 	}
 }
 
-// Une `Fact` représente une création ou une modification métier de l'entité,
-// y compris un changement de propriété qui conserve le même état nommé.
-// Sa payload décrit l'événement et reste portée par l'entité après application du fait.
-// Ici, la création place toujours l'utilisateur en attente de validation.
-// `createFact` reçoit les mêmes trois génériques que `createFlag`, puis construit `run`
-// dans un second appel. `GetFact` extrait le type du fait depuis cette factory.
+/*
+Une `Fact` représente une création ou une modification métier de l'entité,
+y compris un changement de propriété qui conserve le même état nommé.
+Sa payload décrit l'événement et reste portée par l'entité après application du fait.
+Ici, la création place toujours l'utilisateur en attente de validation.
+`createFact` reçoit les mêmes trois génériques que `createFlag`, puis construit `run`
+dans un second appel. `GetFact` extrait le type du fait depuis cette factory.
+*/
 export const UserCreateFact = DModeling.createFact<
 	"UserCreated",
 	{
@@ -150,7 +156,7 @@ export const UserCreateFact = DModeling.createFact<
 		},
 	) => {
 		// La payload décrit complètement le fait qui vient de se produire.
-		//
+
 		// Elle contient notamment l'état produit par cette étape du cycle de vie,
 		// ce qui permet de conserver cette information avec la `Fact`.
 		const payload = {
@@ -163,7 +169,7 @@ export const UserCreateFact = DModeling.createFact<
 		};
 
 		// La création exprime plusieurs propriétés métier en une seule opération :
-		//
+
 		// - l'entité est créée avec `AwaitingValidationState` ;
 		// - le `AwaitingValidationFlag` prouve immédiatement cet état ;
 		// - `UserCreated` est apposée comme fait courant sur l'entité.
@@ -180,7 +186,7 @@ export type UserCreateFact = DModeling.GetFact<typeof UserCreateFact>;
 
 // Cette `Fact` représente la transition entre l'attente de validation
 // et l'état validé.
-//
+
 // Sa signature fait elle-même partie de la règle métier :
 // seules les entités possédant `AwaitingValidationFlag` peuvent effectuer
 // cette transition.
@@ -198,7 +204,7 @@ export const ValidateUserFact = DModeling.createFact<
 		},
 	) => {
 		// Le nouvel état appartient à la payload du fait.
-		//
+
 		// Le fait `ValidateUserFact` conserve donc également les informations
 		// produites lors de cette transition.
 		const payload = {
@@ -209,10 +215,10 @@ export const ValidateUserFact = DModeling.createFact<
 		};
 
 		// `Entity.update` reconstruit l'entité à partir de sa shape déclarée.
-		//
+
 		// Les anciens `Flag` et la précédente `Fact` ne sont donc pas conservés.
 		// La transition repart de l'entité dans son nouvel état, puis :
-		//
+
 		// - ajoute `ValidateFlag` pour prouver ce nouvel état ;
 		// - applique `ValidateUserFact` comme nouveau fait courant.
 		return DCommon.pipe(
@@ -248,16 +254,17 @@ declare const address: User.Address;
 
 // Le type de `createdUser` prouve qu'il possède
 // `AwaitingValidationFlag`.
-//
+
 // Cette preuve satisfait directement la précondition de `ValidateUserFact`.
 // Aucun contrôle supplémentaire de l'état n'est nécessaire ici.
 
-// Après la transition :
-// - `state` est précisément `ValidateState` ;
-// - `AwaitingValidationFlag` a disparu ;
-// - `ValidateFlag` prouve le nouvel état ;
-// - `UserCreated` a été remplacée par `ValidateUserFact`.
-//
+/*
+Après la transition :
+- `state` est précisément `ValidateState` ;
+- `AwaitingValidationFlag` a disparu ;
+- `ValidateFlag` prouve le nouvel état ;
+- `UserCreated` a été remplacée par `ValidateUserFact`.
+*/
 const validateUser = DCommon.pipe(
 	ValidateUserFact.run(
 		createdUser,

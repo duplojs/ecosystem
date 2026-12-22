@@ -15,7 +15,11 @@ import type * as DString from "@duplojs/lang/string";
 const envs = await DSCommon.environmentVariableOrThrow(
 	{
 		host: DDataStructure.literal(["0.0.0.0", "127.0.0.1", "localhost"]),
-		port: DDataStructure.number([DDataStructure.positive()]),
+		port: DDataStructure.number([
+			DDataStructure.integer(),
+			DDataStructure.greaterThanOrEqual(1),
+			DDataStructure.lessThanOrEqual(65535),
+		]),
 		name: DDataStructure.string(),
 		ENVIRONMENT: DDataStructure.literal(["DEV", "PROD"]),
 		DATABASE_URL: DDataStructure.string([DDataStructure.url()]),
@@ -39,9 +43,21 @@ type _CheckEnvs = DCommon.ExpectType<
 	{
 		readonly host: "0.0.0.0" | "127.0.0.1" | "localhost";
 		readonly name: string;
-		readonly port: number & DNumber.Positive;
+		readonly port: number & DNumber.Integer & DNumber.GreaterThanOrEqual<1> & DNumber.LessThanOrEqual<65535>;
 		readonly ENVIRONMENT: "DEV" | "PROD";
 		readonly DATABASE_URL: string & DString.Url;
 	},
 	"strict"
 >;
+
+// Dans une fonction réutilisable, transmettre les branches decode-success/decode-error/erreur de lecture.
+export function loadConfiguration() {
+	return DSCommon.environmentVariable({ PORT: DDataStructure.number() }, { justRead: true });
+}
+
+/*
+OrThrow lève EnvironmentVariableError sur chargement/décodage invalide : décision du point d'entrée.
+Un fichier indiqué est requis. override=false privilégie les sources précédentes ; true, les suivantes,
+dans l'ordre des fichiers. Sans justRead, le succès répercute les valeurs sur l'environnement du runtime.
+Pour file/folder, fournir codecs: DSDataStructure.codecsString (../10-file/40-structures.ts).
+*/

@@ -19,7 +19,9 @@ hub.register({
 	status: statusRoute,
 });
 
-// register consomme immédiatement l'itérable et ajoute les routes à un Set :
-// une même instance n'est présente qu'une fois. Il retourne le même Hub.
-// Le routeStore est facultatif ; le connecteur construit le routeur plus tard,
-// à partir des routes enregistrées avant cette construction.
+/*
+register consomme immédiatement l'itérable et ajoute les routes à un Set :
+une même instance n'est présente qu'une fois. Il retourne le même Hub.
+Le routeStore est facultatif ; le connecteur construit le routeur plus tard,
+à partir des routes enregistrées avant cette construction.
+*/

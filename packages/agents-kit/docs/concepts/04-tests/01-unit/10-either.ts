@@ -5,9 +5,9 @@
  */
 import * as DCommon from "@duplojs/lang/common";
 import * as DEither from "@duplojs/lang/either";
+import { findUserByEmail } from "./fixtures/find-user";
 
-// Dans les tests du monorepo, Vitest expose ces globals directement.
-// Ces déclarations rendent uniquement l'exemple typable dans la documentation d'AgentKit.
+// Ces déclarations rendent l’exemple indépendant du runner ; utiliser les assertions du projet.
 declare const describe: (title: string, body: () => void) => void;
 declare const it: (title: string, body: () => void | Promise<void>) => void;
 declare const expect: (value: unknown) => {
@@ -20,18 +20,12 @@ interface User {
 	email: string;
 }
 
-declare function findUserByEmail(
-	email: string,
-): (
-	| DEither.Result<"user.found", User>
-	| DEither.Left<"user.notfound", string>
-	| DEither.Error<Error>
-);
-
-// L'unwrap exprime la branche attendue avant l'assertion sur la donnée.
-// `unwrapByInformationOrThrow` sélectionne l’information visée et extrait sa
-// valeur. Une information différente provoque une exception et fait échouer le test.
-// L’assertion vérifie ensuite la donnée ; `ExpectType` vérifie son type à la compilation.
+/*
+L'unwrap exprime la branche attendue avant l'assertion sur la donnée.
+`unwrapByInformationOrThrow` sélectionne l’information visée et extrait sa
+valeur. Une information différente provoque une exception et fait échouer le test.
+L’assertion vérifie ensuite la donnée ; `ExpectType` vérifie son type à la compilation.
+*/
 describe("findUserByEmail", () => {
 	it("returns the found user", () => {
 		const result = findUserByEmail("jane@duplo.dev");
@@ -134,3 +128,10 @@ describe("curried Either helpers", () => {
 		>;
 	});
 });
+
+/*
+OrThrow interrompt le test sur une issue inattendue, sans changer le contrat applicatif.
+Toujours vérifier la valeur extraite : une assertion dans un if non exécuté ne prouve rien.
+unwrapRightOrThrow/unwrapLeftOrThrow conviennent si seul le côté compte ; expect ne valide rien au runtime.
+Pour surveiller les nouvelles informations d'un contrat : 30-exhaustive-results.ts.
+*/

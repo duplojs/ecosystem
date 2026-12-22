@@ -63,22 +63,23 @@ if (DEither.isRight(result)) {
 				"strict"
 			>;
 
+			// Interrompt la lecture.
 			return stream.closeEventStream();
 		},
+	// Enregistrer ne lit rien : consumeEventStream ou itération async démarre la lecture.
 	);
-
 	await response.consumeEventStream();
 }
 
-// text/event-stream active le traitement SSE. events décrit statiquement les
-// noms et data ; event, data, id et retry sont les champs des événements reçus.
-// data est parsé en JSON lorsque le content-type de l'événement indique JSON,
-// sinon c'est du texte. L'enregistrement ne lance pas la lecture : utiliser
-// consumeEventStream ou l'itération asynchrone. closeEventStream interrompt la
-// lecture. onStreamEvent observe start, close, error, beforeRetry ou
-// receiveServerEvents. Le client expose addStartServerEventHook,
-// addCloseServerEventHook, addErrorServerEventHook, addBeforeRetryServerEventHook
-// et addReceiveEventServerEventHook pour les réactions globales. Une reconnexion
-// utilise le délai retry reçu, ou 3000 ms par défaut.
-// L'option json-codecs de x-duplojs-body-options sélectionne le parsing des
-// codecs configurés sur le client, y compris après une reconnexion.
+/*
+text/event-stream active les SSE ; events type noms/data, et chaque événement porte event/data/id/retry.
+Content-type de l'événement JSON → data parsé, sinon texte. L'option json-codecs de
+x-duplojs-body-options choisit les codecs client, même après reconnexion.
+Reconnexion : délai retry reçu, sinon 3000 ms.
+*/
+
+/*
+onStreamEvent observe start/close/error/beforeRetry/receiveServerEvents. Équivalents globaux :
+addStartServerEventHook, addCloseServerEventHook, addErrorServerEventHook,
+addBeforeRetryServerEventHook, addReceiveEventServerEventHook.
+*/

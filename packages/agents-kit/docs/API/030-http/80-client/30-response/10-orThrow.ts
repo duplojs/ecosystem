@@ -23,14 +23,17 @@ const profile = await client
 	.get("/profile")
 	.iWantInformationOrThrow("profile.found");
 
-// iWantInformationOrThrow, iWantCodeOrThrow, iWantInformationalResponseOrThrow,
-// iWantSuccessfulResponseOrThrow, iWantRedirectionResponseOrThrow,
-// iWantClientErrorResponseOrThrow, iWantServerErrorResponseOrThrow,
-// iWantExpectedResponseOrThrow et iSelectExpectedResponseByInformationOrThrow
-// déballent la réponse acceptée. En cas de Left, elles lèvent respectivement
-// UnexpectedInformationResponseError, UnexpectedCodeResponseError,
-// UnexpectedResponseTypeError pour une famille, ou UnexpectedResponseError
-// pour expected et le sélecteur. La propriété response contient la réponse
-// refusée ou le contenu d'une erreur de requête. Privilégier les variantes
-// Either dans une fonction réutilisable ; OrThrow convient à une frontière qui
-// décide d'interrompre l'exécution. Les exceptions indépendantes restent possibles.
+/*
+Déballer la réponse ou lever sur Left :
+- iWantInformationOrThrow → UnexpectedInformationResponseError
+- iWantCodeOrThrow → UnexpectedCodeResponseError
+- iWantInformationalResponseOrThrow, iWantSuccessfulResponseOrThrow, iWantRedirectionResponseOrThrow,
+  iWantClientErrorResponseOrThrow, iWantServerErrorResponseOrThrow → UnexpectedResponseTypeError
+- iWantExpectedResponseOrThrow, iSelectExpectedResponseByInformationOrThrow → UnexpectedResponseError
+*/
+
+/*
+error.response conserve la réponse refusée ou le contenu d'erreur de requête.
+Préférer Either dans les fonctions réutilisables ; OrThrow décide l'interruption à la frontière finale.
+Des exceptions indépendantes restent possibles.
+*/

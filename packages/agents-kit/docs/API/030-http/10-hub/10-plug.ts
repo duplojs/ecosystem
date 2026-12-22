@@ -14,7 +14,9 @@ const configuredHub = createHub({ environment: "DEV" })
 		routePath: currentHub.config.environment === "DEV" ? "/docs" : "/api-docs",
 	}));
 
-// plug accepte un HubPlugin ou une fonction qui reçoit le Hub et retourne un
-// plugin. Cette fonction est appelée immédiatement. Les routes, hooks et autres
-// éléments du plugin sont ajoutés au Hub. Installer le plugin avant le démarrage.
-// plug retourne le même Hub.
+/*
+plug accepte un HubPlugin ou une fonction qui reçoit le Hub et retourne un
+plugin. Cette fonction est appelée immédiatement. Les routes, hooks et autres
+éléments du plugin sont ajoutés au Hub. Installer le plugin avant le démarrage.
+plug retourne le même Hub.
+*/

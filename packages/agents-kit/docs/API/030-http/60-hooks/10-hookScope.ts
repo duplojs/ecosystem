@@ -14,6 +14,7 @@ const auditProcess = useProcessBuilder({
 	}],
 }).exports([]);
 
+// Hooks copiés dans chaque route issue de ce preflight.
 const preflight = usePreflightBuilder({
 	hooks: [{
 		beforeSendResponse({ currentResponse, next }) {
@@ -23,6 +24,7 @@ const preflight = usePreflightBuilder({
 	}],
 }).exec(auditProcess);
 
+// Hooks locaux à cette route.
 const route = preflight.useRouteBuilder("GET", "/accounts", {
 	hooks: [{
 		beforeSendResponse({ currentResponse, next }) {
@@ -33,6 +35,7 @@ const route = preflight.useRouteBuilder("GET", "/accounts", {
 }).handler((__, { response }) => response.ok("accounts.available", { available: true }));
 
 const hub = createHub({ environment: "DEV" })
+	// Objet ou tableau ; retourne le Hub. Les plugins peuvent aussi ajouter ces hooks globaux.
 	.addRouteHooks({
 		beforeSendResponse({ currentResponse, next }) {
 			currentResponse.setHeader("x-application", "portal");
@@ -41,23 +44,17 @@ const hub = createHub({ environment: "DEV" })
 	})
 	.register(route);
 
-// Les hooks de l'option locale concernent cette route. Ceux du preflight sont
-// copiés dans chaque route créée par son builder. Les hooks d'un process sont
-// associés aux routes qui l'exécutent, y compris par un preflight ou un process
-// imbriqué : ils participent au cycle de la route, pas à un cycle autonome du
-// process. addRouteHooks ajoute un objet ou un tableau aux hooks globaux du Hub
-// et retourne le Hub ; un plugin peut aussi fournir ces hooks globaux.
-//
-// Pour chaque phase, le constructeur de route par défaut assemble les callbacks
-// dans cet ordre : hooks locaux, hooks du preflight, hooks des preflight steps,
-// hooks des steps de route, puis hooks globaux du Hub dans leur ordre d'ajout.
-// Un process apporte d'abord ses hooks puis ceux de ses steps imbriquées. Les
-// hooks des steps sont collectés à la construction, même si une réponse
-// anticipée empêche ensuite l'exécution de la step correspondante.
-//
-// Le chemin normal est beforeRouteExecution, preflight steps, steps et handler,
-// puis beforeSendResponse, sendResponse et afterSendResponse. Une réponse
-// anticipée saute les steps restantes mais passe aux phases de réponse. Une
-// exception pendant l'exécution passe par error avant ces phases ; une erreur
-// pendant une phase de réponse remonte hors de la route. Les marqueurs next et
-// exit contrôlent seulement les callbacks de leur phase.
+/*
+Ordre par phase : route locale → preflight → preflight steps → route steps → hooks globaux du Hub.
+Un process apporte ses hooks puis ceux de ses steps imbriquées ; tous participent au cycle
+de la route, sans cycle autonome. Les hooks sont collectés à la construction, même si
+une réponse anticipée empêche ensuite l'exécution de la step.
+*/
+
+/*
+Cycle normal : beforeRouteExecution → preflight steps → steps/handler
+→ beforeSendResponse → sendResponse → afterSendResponse.
+Réponse anticipée : saute les steps restantes, puis phases de réponse.
+Exception d'exécution : error avant réponse ; exception de réponse : remonte hors de la route.
+next/exit contrôlent seulement la liste de leur phase.
+*/

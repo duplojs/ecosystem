@@ -59,8 +59,10 @@ if (DEither.hasInformation(byCode, "response-401")) {
 	>;
 }
 
-// Le sélecteur couvre toutes les informations ou tous les codes du contrat.
-// true produit un Right nommé par l'information ou "response-<code>" ; false
-// produit Left "unexpect-response". Les réponses non prédites en mode actif et
-// les erreurs de requête restent des Left. Contrairement à iSelect, les Right
-// portent chacun leur propre information, ce qui permet de les distinguer.
+/*
+Le sélecteur couvre toutes les informations ou tous les codes du contrat.
+true produit un Right nommé par l'information ou "response-<code>" ; false
+produit Left "unexpect-response". Les réponses non prédites en mode actif et
+les erreurs de requête restent des Left. Contrairement à iSelect, les Right
+portent chacun leur propre information, ce qui permet de les distinguer.
+*/

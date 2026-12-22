@@ -31,7 +31,10 @@ type _CheckSecond = DCommon.ExpectType<
 	Promise<number | DEither.Left<"signal-aborted", DInvocation.AbortErrorFlowController>>,
 	"strict"
 >;
-// La seconde arrivée à aborter signale l'annulation de la première requête.
-// Le timeout optionnel signale aussi l'annulation après cinq secondes.
-// La requête doit coopérer avec le signal : aborter ne force pas sa résolution.
-// Une annulation reconnue renvoie signal-aborted ; les autres erreurs sont propagées.
+
+/*
+La seconde arrivée à aborter signale l'annulation de la première requête.
+Le timeout optionnel signale aussi l'annulation après cinq secondes.
+La requête doit coopérer avec le signal : aborter ne force pas sa résolution.
+Une annulation reconnue renvoie signal-aborted ; les autres erreurs sont propagées.
+*/

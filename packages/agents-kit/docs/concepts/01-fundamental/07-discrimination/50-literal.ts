@@ -12,7 +12,7 @@ import * as DPattern from "@duplojs/lang/pattern";
 declare const status: "pending" | "ready" | "failed";
 
 // `matchWithString` discrimine exhaustivement une union de string literals.
-//
+
 // Chaque valeur possible doit posséder un handler et chaque callback reçoit
 // précisément le literal correspondant.
 

@@ -12,9 +12,14 @@ import { type usersRoute } from "../../02-server/20-http/20-route";
 // Les réponses incluent les retours du handler et les refus des étapes.
 export type Routes = RouteDeclarationToContract<typeof usersRoute>;
 
-// `baseUrl` suffit pour créer un client.
-// Les autres options configurent le comportement global.
-// Les JSON codecs par défaut reconstruisent notamment les dates reçues.
+/*
+`baseUrl` suffit pour créer un client.
+Le mode Predicted est actif par défaut pour distinguer les réponses du contrat de celles des hooks serveur.
+Sans ce marqueur, les sélections et hooks ciblés refusent même un code ou une information identiques.
+Voir ../../02-server/20-http/70-predicted-responses.ts.
+Les autres options configurent le comportement global.
+Les JSON codecs par défaut reconstruisent notamment les dates reçues.
+*/
 export const client = createHttpClient<Routes>({
 	baseUrl: "http://localhost:1506",
 });
@@ -51,3 +56,6 @@ createHttpClient<Routes>({
 	baseUrl: "http://localhost:1506",
 	informationHeaderKey: "x-information",
 });
+
+// RouteDeclarationToContract reprend aussi les refus des checkers, process et preflights.
+// Pour plusieurs endpoints, fournir une union de types de routes ; les imports restent uniquement de type.

@@ -37,13 +37,15 @@ if (DEither.isLeft(result)) {
 	);
 }
 
-// Identifiants d’erreur déclarés pour cette opération :
-// file-system-symlink-not-found
-// file-system-symlink-permission-denied
-// file-system-symlink-already-exists
-// file-system-symlink-not-directory
-// file-system-symlink-read-only
-// file-system-symlink-invalid-argument
-// file-system-symlink-too-many-open-files
-// file-system-symlink-busy
-// file-system-symlink-error
+/*
+Identifiants d’erreur déclarés pour cette opération :
+file-system-symlink-not-found
+file-system-symlink-permission-denied
+file-system-symlink-already-exists
+file-system-symlink-not-directory
+file-system-symlink-read-only
+file-system-symlink-invalid-argument
+file-system-symlink-too-many-open-files
+file-system-symlink-busy
+file-system-symlink-error
+*/

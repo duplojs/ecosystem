@@ -19,9 +19,11 @@ const preflight = usePreflightBuilder({
 // Un preflight prépare un builder pour plusieurs routes : il ne crée pas
 // lui-même de route. Ajouter des process avec exec, puis créer les routes
 // avec useRouteBuilder.
-//
-// hooks associe des hooks de cycle de vie aux routes préparées. metadata
-// associe des metadata à leurs définitions, pas au floor. Ici, chaque route
-// finalisée est exclue du routeStore global, mais peut être enregistrée
-// explicitement.
-// Sans options, les deux tableaux sont vides.
+
+/*
+hooks associe des hooks de cycle de vie aux routes préparées. metadata
+associe des metadata à leurs définitions, pas au floor. Ici, chaque route
+finalisée est exclue du routeStore global, mais peut être enregistrée
+explicitement.
+Sans options, les deux tableaux sont vides.
+*/

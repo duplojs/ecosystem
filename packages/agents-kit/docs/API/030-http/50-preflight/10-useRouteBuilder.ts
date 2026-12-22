@@ -53,11 +53,13 @@ useAuthenticatedRouteBuilder("POST", "/profile/note", {
 		}),
 	);
 
-// Chaque appel fournit une méthode et un chemin ou un tableau non vide de
-// chemins. Le builder exécute les steps du preflight en premier. Les données
-// importées par le preflight sont disponibles dans le floor de la route. Ici, un refus d'authentification
-// empêche l'extraction et le handler de la route de s'exécuter.
-//
+/*
+Chaque appel fournit une méthode et un chemin ou un tableau non vide de
+chemins. Le builder exécute les steps du preflight en premier. Les données
+importées par le preflight sont disponibles dans le floor de la route. Ici, un refus d'authentification
+empêche l'extraction et le handler de la route de s'exécuter.
+*/
+
 // Les options locales acceptent hooks, metadata et bodyController. Les tableaux
 // de hooks et metadata locaux précèdent ceux du preflight dans la définition.
 // Le bodyController est choisi pour chaque route.

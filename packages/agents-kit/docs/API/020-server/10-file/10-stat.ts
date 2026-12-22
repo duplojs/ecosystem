@@ -28,10 +28,12 @@ if (DEither.isLeft(result)) {
 	);
 }
 
-// Identifiants d’erreur déclarés pour cette opération :
-// file-system-stat-not-found
-// file-system-stat-permission-denied
-// file-system-stat-not-directory
-// file-system-stat-too-many-open-files
-// file-system-stat-busy
-// file-system-stat-error
+/*
+Identifiants d’erreur déclarés pour cette opération :
+file-system-stat-not-found
+file-system-stat-permission-denied
+file-system-stat-not-directory
+file-system-stat-too-many-open-files
+file-system-stat-busy
+file-system-stat-error
+*/

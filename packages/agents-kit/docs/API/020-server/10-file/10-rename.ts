@@ -29,15 +29,17 @@ if (DEither.isLeft(result)) {
 	);
 }
 
-// Identifiants d’erreur déclarés pour cette opération :
-// file-system-rename-not-found
-// file-system-rename-permission-denied
-// file-system-rename-already-exists
-// file-system-rename-is-directory
-// file-system-rename-not-directory
-// file-system-rename-directory-not-empty
-// file-system-rename-read-only
-// file-system-rename-invalid-argument
-// file-system-rename-busy
-// file-system-rename-cross-device
-// file-system-rename-error
+/*
+Identifiants d’erreur déclarés pour cette opération :
+file-system-rename-not-found
+file-system-rename-permission-denied
+file-system-rename-already-exists
+file-system-rename-is-directory
+file-system-rename-not-directory
+file-system-rename-directory-not-empty
+file-system-rename-read-only
+file-system-rename-invalid-argument
+file-system-rename-busy
+file-system-rename-cross-device
+file-system-rename-error
+*/

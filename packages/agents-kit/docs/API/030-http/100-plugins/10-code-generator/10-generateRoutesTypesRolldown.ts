@@ -38,8 +38,10 @@ export default defineConfig({
 // Le plugin analyse les fichiers inclus par tsconfig dont le chemin correspond
 // à pattern. Il reconnaît les appels .handler utilisés comme instructions et
 // les variables de type Route, lorsqu'ils sont au premier niveau d'un fichier.
-//
-// Il remplace l'entrée Rolldown par un module virtuel routes.ts. Ce module
-// exporte Routes, l'union des RouteDeclarationToContract des routes trouvées,
-// ou never si aucune route n'est trouvée. Ici, le plugin dts écrit le fichier
-// routesTypes.generate/routes.d.ts ; emitDtsOnly évite de produire du JavaScript.
+
+/*
+Il remplace l'entrée Rolldown par un module virtuel routes.ts. Ce module
+exporte Routes, l'union des RouteDeclarationToContract des routes trouvées,
+ou never si aucune route n'est trouvée. Ici, le plugin dts écrit le fichier
+routesTypes.generate/routes.d.ts ; emitDtsOnly évite de produire du JavaScript.
+*/

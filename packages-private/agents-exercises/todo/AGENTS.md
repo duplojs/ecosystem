@@ -28,13 +28,15 @@ extérieurs :
 - `providers/` pour les capacités techniques concrètes, notamment la base de données.
 
 <!-- duplojs-agents-kit:coding-conventions:start -->
-## Développement avec DuploJS
+## DuploJS
 
-- Avant d’écrire un utilitaire ou d’utiliser une API native ou tierce, rechercher la fonction adaptée à la manipulation souhaitée dans le [routeur API](../../../packages/agents-kit/docs/API.llms.md). Suivre les liens vers le domaine puis la référence pertinente, et utiliser l’équivalent DuploJS dès qu’il existe.
-- Pour une recherche de concept ou un problème de composition, de typage ou d’erreur, consulter le [routeur des concepts](../../../packages/agents-kit/docs/concepts.llms.md), puis uniquement les pages et exemples pertinents.
-- Appliquer les contrats et patterns documentés, notamment pour les contraintes et les résultats `Either`. Ne pas inventer d’API ni contourner le typage pour résoudre un doute.
-- Utiliser les skills DuploJS installés pour les procédures spécialisées liées à la tâche.
+Ce dépôt utilise l’écosystème DuploJS.
 
-Les chemins des routeurs sont relatifs au dossier de ce fichier ; résoudre ensuite chaque lien depuis le document qui le contient.
+- Avant un utilitaire ou une API native/tierce, chercher dans l’[API](../../../packages/agents-kit/docs/API.llms.md) et utiliser l’équivalent DuploJS existant.
+- Pour composer, typer ou traiter les résultats et erreurs, suivre les [concepts](../../../packages/agents-kit/docs/concepts.llms.md).
+
+La documentation fait autorité : respecter ses contrats, sans inventer d’API ni contourner le typage.
+
+Lire uniquement les pages utiles. Résoudre chaque lien depuis le document qui le contient.
 
 <!-- duplojs-agents-kit:coding-conventions:stop -->

@@ -5,20 +5,24 @@
  */
 import { createComponent, createPage } from "@duplojs/playwright";
 
-// `Website` représente l’application et son contexte global, `Page` un écran
-// navigable et `Component` une zone réutilisable de l’interface.
-// Les locators sont déclarés dans ces objets ; les specs utilisent leurs
-// éléments et leurs méthodes sans répéter les sélecteurs.
-//
-// tests/
-//   website.ts
-//   pages/
-//      home.page.ts
-//      search.page.ts
-//  components/
-//      newsletter.component.ts
-//  specs/
-//      home.spec.ts
+/*
+`Website` représente l’application et son contexte global, `Page` un écran
+navigable et `Component` une zone réutilisable de l’interface.
+Les locators sont déclarés dans ces objets ; les specs utilisent leurs
+éléments et leurs méthodes sans répéter les sélecteurs.
+*/
+
+/*
+tests/
+  website.ts
+  pages/
+     home.page.ts
+     search.page.ts
+ components/
+     newsletter.component.ts
+ specs/
+     home.spec.ts
+*/
 
 // Un composant declare son element racine et les elements utiles au test.
 export const newsletterComponent = createComponent(

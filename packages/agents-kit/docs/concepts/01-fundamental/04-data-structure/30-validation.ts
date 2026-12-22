@@ -40,7 +40,7 @@ declare const unknownComponent: unknown;
 
 // check, decode et encode retournent un Either : donnée valide ou erreur structurée.
 // `check` valide une donnée déjà dans sa représentation interne.
-//
+
 // Il est principalement utilisé lorsqu'une donnée provient d'une source
 // non fiable mais ne nécessite aucune transformation de représentation.
 const checkResult = componentStructure.check(
@@ -49,7 +49,7 @@ const checkResult = componentStructure.check(
 
 // `decode` transforme une représentation externe vers la représentation
 // interne décrite par la structure, puis valide la donnée obtenue.
-//
+
 // Ici, `codecsJson` permet notamment de transformer `string` en `bigint`.
 const decodeResult = componentStructure.decode(
 	DDataStructure.codecsJson,
@@ -65,10 +65,10 @@ const decodeResult = componentStructure.decode(
 declare const component: Component;
 
 // `encode` réalise l'opération inverse de `decode`.
-//
+
 // Il vérifie la donnée interne avant de la transformer vers la représentation attendue
 // par le système externe.
-//
+
 // Ici, `codecsJson` transforme notamment `bigint` en `string`.
 const encodeResult = componentStructure.encode(
 	DDataStructure.codecsJson,
@@ -78,7 +78,7 @@ const encodeResult = componentStructure.encode(
 declare const value: unknown;
 
 // `is` permet de vérifier simplement si une donnée respecte la structure.
-//
+
 // Contrairement à `check`, il ne retourne pas les détails de l'erreur.
 // Il agit également comme un type predicate TypeScript.
 if (componentStructure.is(value)) {

@@ -8,11 +8,13 @@ import type * as DEither from "@duplojs/lang/either";
 import * as DPath from "@duplojs/lang/path";
 import * as DSPath from "@duplojs/server/path";
 
-// Hors Windows, le chemin reste inchangé. Sur Windows :
-// /DRV-C:/a -> C:\a ; /UNC:/server/share/a -> \\server\share\a ;
-// /DEVICE:/pipe/name -> \\.\pipe\name.
-// /DEVICE:/Volume{...} et /DEVICE:/GLOBALROOT utilisent le préfixe \\?\.
-// Les segments DRV-X: sont restaurés en X:, y compris à l'intérieur du chemin.
+/*
+Hors Windows, le chemin reste inchangé. Sur Windows :
+/DRV-C:/a -> C:\a ; /UNC:/server/share/a -> \\server\share\a ;
+/DEVICE:/pipe/name -> \\.\pipe\name.
+/DEVICE:/Volume{...} et /DEVICE:/GLOBALROOT utilisent le préfixe \\?\.
+Les segments DRV-X: sont restaurés en X:, y compris à l'intérieur du chemin.
+*/
 const drive = DSPath.toPlatformPath(DPath.declareAbsolutePath("/DRV-C:/work/file.txt"));
 // Windows : Success contient "C:\\work\\file.txt" ; ailleurs : le chemin d'entrée.
 type _CheckDrive = DCommon.ExpectType<

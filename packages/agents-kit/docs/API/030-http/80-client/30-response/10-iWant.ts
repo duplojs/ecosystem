@@ -46,15 +46,20 @@ const selected = await client
 		"auth.required": false,
 	});
 
-// iWantInformation et iWantCode acceptent une valeur ou un tableau.
-// iWantInformationalResponse, iWantSuccessfulResponse, iWantRedirectionResponse,
-// iWantClientErrorResponse et iWantServerErrorResponse sélectionnent les
-// familles 1xx à 5xx. iWantExpectedResponse accepte 2xx et 4xx ; expected ne
-// signifie pas toutes les réponses du contrat.
-// iSelectExpectedResponseByInformation exige une décision pour chaque
-// information déclarée : true accepte et false refuse. Les variantes acceptées
-// forment un Right "response" dont le type est affiné. Une réponse refusée,
-// absente du sélecteur ou sans marqueur predicted lorsque le mode est actif
-// produit un Left "unexpect-response" contenant la réponse. Une erreur de
-// requête produit un Left "request-error". La sélection retourne une promesse
-// d'Either : il n'est plus possible de configurer la PromiseRequest après cet appel.
+/*
+iWantInformation/iWantCode acceptent une valeur ou un tableau.
+iWantInformationalResponse, iWantSuccessfulResponse, iWantRedirectionResponse,
+iWantClientErrorResponse, iWantServerErrorResponse ciblent respectivement 1xx/2xx/3xx/4xx/5xx.
+iWantExpectedResponse cible 2xx et 4xx, pas tout le contrat.
+*/
+
+/*
+iSelectExpectedResponseByInformation exige un choix par information : true → Right<"response"> affiné.
+Refus, cas absent ou marqueur predicted manquant en mode actif → Left<"unexpect-response", réponse>.
+Erreur de requête → Left<"request-error">. Ces sélections retournent une promesse d'Either :
+configurer les réactions de PromiseRequest avant l'attente.
+*/
+
+// Accepter plusieurs issues, y compris un refus métier prévu.
+const both = await client.get("/profile").iWantInformation(["profile.found", "auth.required"]);
+const byCode = await client.get("/profile").iWantCode(["200", "401"]);

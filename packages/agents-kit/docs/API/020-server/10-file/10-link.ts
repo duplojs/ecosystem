@@ -37,15 +37,17 @@ if (DEither.isLeft(result)) {
 	);
 }
 
-// Identifiants d’erreur déclarés pour cette opération :
-// file-system-link-not-found
-// file-system-link-permission-denied
-// file-system-link-already-exists
-// file-system-link-not-directory
-// file-system-link-no-space
-// file-system-link-read-only
-// file-system-link-invalid-argument
-// file-system-link-too-many-open-files
-// file-system-link-busy
-// file-system-link-cross-device
-// file-system-link-error
+/*
+Identifiants d’erreur déclarés pour cette opération :
+file-system-link-not-found
+file-system-link-permission-denied
+file-system-link-already-exists
+file-system-link-not-directory
+file-system-link-no-space
+file-system-link-read-only
+file-system-link-invalid-argument
+file-system-link-too-many-open-files
+file-system-link-busy
+file-system-link-cross-device
+file-system-link-error
+*/

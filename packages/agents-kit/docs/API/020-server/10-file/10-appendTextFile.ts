@@ -36,14 +36,16 @@ if (DEither.isLeft(result)) {
 	);
 }
 
-// Identifiants d’erreur déclarés pour cette opération :
-// file-system-append-text-file-not-found
-// file-system-append-text-file-permission-denied
-// file-system-append-text-file-is-directory
-// file-system-append-text-file-not-directory
-// file-system-append-text-file-no-space
-// file-system-append-text-file-read-only
-// file-system-append-text-file-invalid-argument
-// file-system-append-text-file-too-many-open-files
-// file-system-append-text-file-busy
-// file-system-append-text-file-error
+/*
+Identifiants d’erreur déclarés pour cette opération :
+file-system-append-text-file-not-found
+file-system-append-text-file-permission-denied
+file-system-append-text-file-is-directory
+file-system-append-text-file-not-directory
+file-system-append-text-file-no-space
+file-system-append-text-file-read-only
+file-system-append-text-file-invalid-argument
+file-system-append-text-file-too-many-open-files
+file-system-append-text-file-busy
+file-system-append-text-file-error
+*/

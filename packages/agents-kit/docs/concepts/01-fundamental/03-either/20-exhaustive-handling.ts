@@ -47,10 +47,13 @@ type _CheckResultUnwrapSelection = DCommon.ExpectType<
 	DEither.Success<"result"> | Error | DEither.Left<"fail-task", Error> | DEither.Fail,
 	"strict"
 >;
-// Chaque information doit apparaître dans le sélecteur, même lorsqu’elle vaut false.
-// Ajouter une variante au contrat oblige à réviser la sélection à cet endroit.
-// Cela place la décision dans la couche qui doit la prendre, plutôt que de transmettre
-// involontairement un nouveau résultat à une couche qui ne sait pas le traiter.
+
+/*
+Chaque information doit apparaître dans le sélecteur, même lorsqu’elle vaut false.
+Ajouter une variante au contrat oblige à réviser la sélection à cet endroit.
+Cela place la décision dans la couche qui doit la prendre, plutôt que de transmettre
+involontairement un nouveau résultat à une couche qui ne sait pas le traiter.
+*/
 
 // matchInformation impose une callback pour chaque information.
 // Chaque callback reçoit la valeur contenue dans la variante correspondante.

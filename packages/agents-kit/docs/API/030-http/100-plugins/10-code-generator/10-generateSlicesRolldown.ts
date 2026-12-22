@@ -40,12 +40,14 @@ export default defineConfig({
 	},
 });
 
-// Exécuter : pnpm exec rolldown --config rolldown.slices.config.ts
-// Le plugin parcourt récursivement les fichiers .ts sous workDirectory et
-// sélectionne leurs chemins relatifs avec pattern. Chaque slice crée une entrée
-// virtuelle qui réexporte les fichiers sélectionnés ; index les expose par
-// namespace, ici Domains. Le nom d'une slice ne contient que des lettres.
-// La configuration produit notamment domains.js, domains.d.ts, index.js et
-// index.d.ts. Elle peut partager des DataStructures déjà exportées par les
-// fichiers choisis : elle ne les déduit pas des routes. Les dépendances externes
-// doivent être disponibles dans le projet qui utilise les fichiers générés.
+/*
+Exécuter : pnpm exec rolldown --config rolldown.slices.config.ts
+Le plugin parcourt récursivement les fichiers .ts sous workDirectory et
+sélectionne leurs chemins relatifs avec pattern. Chaque slice crée une entrée
+virtuelle qui réexporte les fichiers sélectionnés ; index les expose par
+namespace, ici Domains. Le nom d'une slice ne contient que des lettres.
+La configuration produit notamment domains.js, domains.d.ts, index.js et
+index.d.ts. Elle peut partager des DataStructures déjà exportées par les
+fichiers choisis : elle ne les déduit pas des routes. Les dépendances externes
+doivent être disponibles dans le projet qui utilise les fichiers générés.
+*/

@@ -28,13 +28,15 @@ if (DEither.isLeft(result)) {
 	);
 }
 
-// Identifiants d’erreur déclarés pour cette opération :
-// file-system-remove-not-found
-// file-system-remove-permission-denied
-// file-system-remove-is-directory
-// file-system-remove-not-directory
-// file-system-remove-directory-not-empty
-// file-system-remove-read-only
-// file-system-remove-invalid-argument
-// file-system-remove-busy
-// file-system-remove-error
+/*
+Identifiants d’erreur déclarés pour cette opération :
+file-system-remove-not-found
+file-system-remove-permission-denied
+file-system-remove-is-directory
+file-system-remove-not-directory
+file-system-remove-directory-not-empty
+file-system-remove-read-only
+file-system-remove-invalid-argument
+file-system-remove-busy
+file-system-remove-error
+*/

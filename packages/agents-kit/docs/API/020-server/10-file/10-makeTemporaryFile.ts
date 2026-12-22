@@ -29,12 +29,14 @@ if (DEither.isLeft(result)) {
 	);
 }
 
-// Identifiants d’erreur déclarés pour cette opération :
-// file-system-make-temporary-file-permission-denied
-// file-system-make-temporary-file-already-exists
-// file-system-make-temporary-file-not-directory
-// file-system-make-temporary-file-no-space
-// file-system-make-temporary-file-read-only
-// file-system-make-temporary-file-invalid-argument
-// file-system-make-temporary-file-too-many-open-files
-// file-system-make-temporary-file-error
+/*
+Identifiants d’erreur déclarés pour cette opération :
+file-system-make-temporary-file-permission-denied
+file-system-make-temporary-file-already-exists
+file-system-make-temporary-file-not-directory
+file-system-make-temporary-file-no-space
+file-system-make-temporary-file-read-only
+file-system-make-temporary-file-invalid-argument
+file-system-make-temporary-file-too-many-open-files
+file-system-make-temporary-file-error
+*/

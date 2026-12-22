@@ -33,11 +33,13 @@ const useForm = createForm(
 	gridTemplates.useTemplates(),
 );
 
-// Les inputs du design system sont déjà des briques de formulaire.
-// Ils retournent directement des champs composables dans `useForm`, avec des
-// props inférées depuis leur composant Vue.
-// Leur association composant/input peut aussi servir de référence pour créer
-// les inputs propres à une application.
+/*
+Les inputs du design system sont déjà des briques de formulaire.
+Ils retournent directement des champs composables dans `useForm`, avec des
+props inférées depuis leur composant Vue.
+Leur association composant/input peut aussi servir de référence pour créer
+les inputs propres à une application.
+*/
 const { component: TheForm, currentValue } = useForm(
 	useMultiLayout({
 		name: useTextInput({
@@ -60,12 +62,14 @@ type _CheckCurrentValue = DCommon.ExpectType<typeof currentValue.value, {
 void currentValue;
 void TheForm;
 
-// `createInput` transforme un composant Vue compatible en input de formulaire.
-// Le composant seul ne fournit pas de `FormField` : la fonction obtenue avec
-// `createInput` crée ce champ, composable dans un layout ou directement dans `useForm`.
-// Le contrat minimal du composant est de porter sa valeur avec `modelValue`
-// et `update:modelValue`. Il peut aussi exposer `check`, `reset` ou `dispose`
-// si son comportement interne en a besoin.
+/*
+`createInput` transforme un composant Vue compatible en input de formulaire.
+Le composant seul ne fournit pas de `FormField` : la fonction obtenue avec
+`createInput` crée ce champ, composable dans un layout ou directement dans `useForm`.
+Le contrat minimal du composant est de porter sa valeur avec `modelValue`
+et `update:modelValue`. Il peut aussi exposer `check`, `reset` ou `dispose`
+si son comportement interne en a besoin.
+*/
 const useCustomTextInput = createInput(
 	TextInput,
 	{
@@ -76,10 +80,12 @@ const useCustomTextInput = createInput(
 	},
 );
 
-// `defaultValue` est obligatoire : c'est la valeur initiale de l'input.
-// Elle peut être une valeur directe ou une fonction.
-// Les paramètres passés à l'utilisation complètent ou remplacent ensuite
-// les valeurs par défaut de `createInput`.
+/*
+`defaultValue` est obligatoire : c'est la valeur initiale de l'input.
+Elle peut être une valeur directe ou une fonction.
+Les paramètres passés à l'utilisation complètent ou remplacent ensuite
+les valeurs par défaut de `createInput`.
+*/
 const { check } = useForm(
 	useCustomTextInput({
 		label: "Email",

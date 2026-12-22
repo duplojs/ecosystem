@@ -83,9 +83,11 @@ useRouteBuilder("POST", "/articles")
 		),
 	);
 
-// Les sources et propriétés sont validées successivement ; en cas d'échec,
-// otherwise reçoit le floor déjà construit et arrête la route. Sa réponse
-// contribue au type de la route. Sans callback locale, le Hub utilise son refus
-// par défaut : 422 / extract-error. L'en-tête extract-key identifie la source.
-// Les codecs des sources hors body sont configurés par le Hub ; ceux du body
-// proviennent du lecteur.
+/*
+Les sources et propriétés sont validées successivement ; en cas d'échec,
+otherwise reçoit le floor déjà construit et arrête la route. Sa réponse
+contribue au type de la route. Sans callback locale, le Hub utilise son refus
+par défaut : 422 / extract-error. L'en-tête extract-key identifie la source.
+Les codecs des sources hors body sont configurés par le Hub ; ceux du body
+proviennent du lecteur.
+*/

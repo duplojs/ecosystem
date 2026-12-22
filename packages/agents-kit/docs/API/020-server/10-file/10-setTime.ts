@@ -33,10 +33,12 @@ if (DEither.isLeft(result)) {
 	);
 }
 
-// Identifiants d’erreur déclarés pour cette opération :
-// file-system-set-time-not-found
-// file-system-set-time-permission-denied
-// file-system-set-time-not-directory
-// file-system-set-time-read-only
-// file-system-set-time-invalid-argument
-// file-system-set-time-error
+/*
+Identifiants d’erreur déclarés pour cette opération :
+file-system-set-time-not-found
+file-system-set-time-permission-denied
+file-system-set-time-not-directory
+file-system-set-time-read-only
+file-system-set-time-invalid-argument
+file-system-set-time-error
+*/

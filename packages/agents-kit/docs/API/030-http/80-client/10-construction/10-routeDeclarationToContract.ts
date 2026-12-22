@@ -22,16 +22,18 @@ const profile = client
 	.get("/profile")
 	.iWantInformation("profile.found");
 
-// Le contrat extrait méthode, chemins, paramètres, query, headers, body et
-// réponses issues du handler et des étapes. Il ne contient pas les détails
-// utilisés pour construire la route. On peut passer une union de déclarations à
-// RouteDeclarationToContract, ou une union de contrats à createHttpClient.
-// Importer les routes comme types dans une application cliente évite de charger
-// leurs modules serveur. Un contrat manuel peut aussi respecter RouteContract.
-// FindRouteContract<Routes, Method, Path> sélectionne une route ;
-// FindRouteContractResponse<Route, "information" ou "code", Value> sélectionne
-// une réponse. Les deux projections client donnent les paramètres et réponses
-// correspondants.
+/*
+Le contrat extrait méthode, chemins, paramètres, query, headers, body et
+réponses issues du handler et des étapes. Il ne contient pas les détails
+utilisés pour construire la route. On peut passer une union de déclarations à
+RouteDeclarationToContract, ou une union de contrats à createHttpClient.
+Importer les routes comme types dans une application cliente évite de charger
+leurs modules serveur. Un contrat manuel peut aussi respecter RouteContract.
+FindRouteContract<Routes, Method, Path> sélectionne une route ;
+FindRouteContractResponse<Route, "information" ou "code", Value> sélectionne
+une réponse. Les deux projections client donnent les paramètres et réponses
+correspondants.
+*/
 type ProfileContract = FindRouteContract<Contract, "GET", "/profile">;
 type Found = FindRouteContractResponse<ProfileContract, "information", "profile.found">;
 type RequestParams = RouteContractToClientRequestParams<ProfileContract>;

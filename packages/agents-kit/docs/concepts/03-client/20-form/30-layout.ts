@@ -34,11 +34,13 @@ const useForm = createForm(
 	gridTemplates.useTemplates(),
 );
 
-// Les layouts de structure modifient directement la forme de `currentValue`
-// et la forme de la valeur retournée par `check`.
-// Un layout reçoit un ou plusieurs champs et produit un nouveau `FormField`.
-// Ici, les inputs sont composés dans des layouts, eux-mêmes imbriqués dans
-// `useMultiLayout`, puis `useSectionLayout` fournit le champ racine à `useForm`.
+/*
+Les layouts de structure modifient directement la forme de `currentValue`
+et la forme de la valeur retournée par `check`.
+Un layout reçoit un ou plusieurs champs et produit un nouveau `FormField`.
+Ici, les inputs sont composés dans des layouts, eux-mêmes imbriqués dans
+`useMultiLayout`, puis `useSectionLayout` fournit le champ racine à `useForm`.
+*/
 const { check: checkStructureForm, component: StructureForm, currentValue: currentStructureValue } = useForm(
 	useSectionLayout(
 		useMultiLayout({
@@ -103,10 +105,12 @@ void StructureForm;
 
 const hasCompany = ref(false);
 
-// Les layouts de contrôle changent surtout le flux du formulaire.
-// `step` impose une progression, `check` ajoute une validation autour d'un
-// champ existant, et `disabled` retire temporairement un champ du rendu et
-// de la valeur validée.
+/*
+Les layouts de contrôle changent surtout le flux du formulaire.
+`step` impose une progression, `check` ajoute une validation autour d'un
+champ existant, et `disabled` retire temporairement un champ du rendu et
+de la valeur validée.
+*/
 const { check: checkFlowForm, component: FlowForm, currentValue: currentFlowValue } = useForm(
 	useStepLayout(
 		[

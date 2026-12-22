@@ -28,12 +28,14 @@ if (DEither.isLeft(result)) {
 	);
 }
 
-// Identifiants d’erreur déclarés pour cette opération :
-// file-system-ensure-directory-permission-denied
-// file-system-ensure-directory-not-directory
-// file-system-ensure-directory-no-space
-// file-system-ensure-directory-read-only
-// file-system-ensure-directory-invalid-argument
-// file-system-ensure-directory-too-many-open-files
-// file-system-ensure-directory-busy
-// file-system-ensure-directory-error
+/*
+Identifiants d’erreur déclarés pour cette opération :
+file-system-ensure-directory-permission-denied
+file-system-ensure-directory-not-directory
+file-system-ensure-directory-no-space
+file-system-ensure-directory-read-only
+file-system-ensure-directory-invalid-argument
+file-system-ensure-directory-too-many-open-files
+file-system-ensure-directory-busy
+file-system-ensure-directory-error
+*/

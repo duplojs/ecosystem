@@ -28,11 +28,13 @@ if (DEither.isLeft(result)) {
 	);
 }
 
-// Identifiants d’erreur déclarés pour cette opération :
-// file-system-read-json-file-not-found
-// file-system-read-json-file-permission-denied
-// file-system-read-json-file-is-directory
-// file-system-read-json-file-not-directory
-// file-system-read-json-file-too-many-open-files
-// file-system-read-json-file-busy
-// file-system-read-json-file-error
+/*
+Identifiants d’erreur déclarés pour cette opération :
+file-system-read-json-file-not-found
+file-system-read-json-file-permission-denied
+file-system-read-json-file-is-directory
+file-system-read-json-file-not-directory
+file-system-read-json-file-too-many-open-files
+file-system-read-json-file-busy
+file-system-read-json-file-error
+*/

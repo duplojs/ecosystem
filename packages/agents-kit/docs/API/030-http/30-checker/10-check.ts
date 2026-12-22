@@ -45,10 +45,12 @@ useRouteBuilder("GET", "/users/{id}")
 		({ user }, { response }) => response.ok("user.found", user),
 	);
 
-// Plusieurs informations acceptées produisent l'union de leurs valeurs sous
-// indexing. Sans indexing, le floor reste inchangé. Les options peuvent aussi
-// être fournies directement comme objet ; si elles sont omises, les valeurs
-// par défaut du checker sont utilisées.
+/*
+Plusieurs informations acceptées produisent l'union de leurs valeurs sous
+indexing. Sans indexing, le floor reste inchangé. Les options peuvent aussi
+être fournies directement comme objet ; si elles sont omises, les valeurs
+par défaut du checker sont utilisées.
+*/
 useRouteBuilder("GET", "/users/{id}/status")
 	.extract({ params: { id: DDataStructure.string() } })
 	.check(

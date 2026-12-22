@@ -14,8 +14,10 @@ const hub = createHub({ environment: "DEV" })
 		dataStructureError,
 	));
 
-// Le contrat par défaut impose cette réponse 422 / extract-error avec une Error ;
-// OverrideDefaultOtherwiseExtractResponse permet de modifier le contrat global
-// par augmentation de module si la réponse change. Une callback otherwise locale
-// à extract remplace ce défaut pour cette étape. L'échec arrête le flux et ajoute
-// l'en-tête extract-key identifiant la source.
+/*
+Le contrat par défaut impose cette réponse 422 / extract-error avec une Error ;
+OverrideDefaultOtherwiseExtractResponse permet de modifier le contrat global
+par augmentation de module si la réponse change. Une callback otherwise locale
+à extract remplace ce défaut pour cette étape. L'échec arrête le flux et ajoute
+l'en-tête extract-key identifiant la source.
+*/

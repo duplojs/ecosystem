@@ -66,10 +66,12 @@ if (DEither.isRight(result)) {
 	);
 }
 
-// Identifiants d’erreur déclarés pour cette opération :
-// file-system-walk-directory-not-found
-// file-system-walk-directory-permission-denied
-// file-system-walk-directory-not-directory
-// file-system-walk-directory-too-many-open-files
-// file-system-walk-directory-busy
-// file-system-walk-directory-error
+/*
+Identifiants d’erreur déclarés pour cette opération :
+file-system-walk-directory-not-found
+file-system-walk-directory-permission-denied
+file-system-walk-directory-not-directory
+file-system-walk-directory-too-many-open-files
+file-system-walk-directory-busy
+file-system-walk-directory-error
+*/

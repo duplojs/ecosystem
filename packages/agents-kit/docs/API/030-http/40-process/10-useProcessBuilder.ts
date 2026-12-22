@@ -23,13 +23,17 @@ export const accessProcess = useProcessBuilder({
 	)
 	.exports(["identity"]);
 
-// options définit la configuration par défaut et son type ; elle est accessible
-// dans le floor local sous options. Elle peut être remplacée à chaque exec.
-// Sans options déclarées,
-// options n'est pas exposée dans le type du floor. Les données de la requête
-// sont obtenues séparément par les steps, notamment extract.
-//
-// hooks accepte des hooks de cycle de vie associés au process et à ses steps ;
-// metadata reçoit les metadata de sa définition, pour les mécanismes qui les
-// exploitent. Ces deux tableaux sont vides par défaut. Les metadata ne sont pas
-// des données du floor. Les méthodes de step acceptent aussi des metadata.
+/*
+options définit la configuration par défaut et son type ; elle est accessible
+dans le floor local sous options. Elle peut être remplacée à chaque exec.
+Sans options déclarées,
+options n'est pas exposée dans le type du floor. Les données de la requête
+sont obtenues séparément par les steps, notamment extract.
+*/
+
+/*
+hooks accepte des hooks de cycle de vie associés au process et à ses steps ;
+metadata reçoit les metadata de sa définition, pour les mécanismes qui les
+exploitent. Ces deux tableaux sont vides par défaut. Les metadata ne sont pas
+des données du floor. Les méthodes de step acceptent aussi des metadata.
+*/

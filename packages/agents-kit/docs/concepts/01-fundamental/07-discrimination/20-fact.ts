@@ -45,15 +45,8 @@ type User =
 
 declare const user: User;
 
-// `matchWithFact` discrimine une union à partir du nom de la `Fact`
-// portée par chaque valeur.
-//
-// La sélection est exhaustive : chaque fact présente dans l'union
-// doit posséder un handler.
-//
-// Chaque callback reçoit directement la valeur avec la `Fact` précise
-// correspondant au nom sélectionné. La payload est accessible sur cette valeur avec factKind.
-// Cette lecture fonctionne dans les formes directe et curifiée.
+// Sélection exhaustive par identité ; chaque callback reçoit la variante précise.
+// La payload se lit avec factKind, en forme directe comme curifiée.
 
 const matchedFact = DPattern.matchWithFact(
 	user,
@@ -75,16 +68,7 @@ type _CheckMatchedFactLine59 = DCommon.ExpectType<
 	"strict"
 >;
 
-// La sélection exhaustive crée un point d'ancrage dans le typage.
-//
-// Si une nouvelle `Fact` est ajoutée à l'union, le matcher devra
-// également définir son traitement.
-//
-// À l'inverse, une clé ne correspondant à aucune fact de l'union
-// ne peut pas être ajoutée au matcher.
-
-// `matchWithFact` possède également une forme curried afin d'être
-// directement utilisée dans un pipe.
+// Forme curifiée : une nouvelle variante impose son handler ; une clé étrangère est refusée.
 
 const matchedFactInPipe = DCommon.pipe(
 	user,
@@ -106,11 +90,7 @@ type _CheckMatchedFactInPipeLine86 = DCommon.ExpectType<
 	"strict"
 >;
 
-// `matchWithFactOtherwise` permet de ne sélectionner explicitement
-// qu'une partie des facts.
-//
-// `otherwise` reçoit uniquement les valeurs portant les facts
-// qui n'ont pas déjà été prises en charge par le matcher.
+// Sélection partielle : otherwise reçoit seulement les variantes non prises en charge.
 
 const matchedFactOtherwise = DPattern.matchWithFactOtherwise(
 	user,
@@ -131,10 +111,7 @@ type _CheckMatchedFactOtherwiseLine108 = DCommon.ExpectType<
 	"strict"
 >;
 
-// La forme curried est également disponible.
-//
-// Le typage de `otherwise` évolue avec les handlers déjà déclarés.
-// Il représente toujours précisément le reste de l'union de facts.
+// Même règle en pipe : le type de otherwise suit exactement les handlers déjà présents.
 
 const matchedFactOtherwiseInPipe = DCommon.pipe(
 	user,

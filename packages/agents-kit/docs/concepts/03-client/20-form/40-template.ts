@@ -8,10 +8,12 @@ import { templateFormAddButton, templateFormNextButton, templateFormPreviousButt
 import { createGridTemplates } from "@duplojs/form/vueGrid";
 import type * as DCommon from "@duplojs/lang/common";
 
-// Un template transforme les props système et les slots en interface Vue.
-// Il reste générique : la connaissance métier appartient au formulaire.
-// Remplacer le template change le rendu ; la structure des champs, leurs
-// validations et leurs valeurs restent définies par les inputs et les layouts.
+/*
+Un template transforme les props système et les slots en interface Vue.
+Il reste générique : la connaissance métier appartient au formulaire.
+Remplacer le template change le rendu ; la structure des champs, leurs
+validations et leurs valeurs restent définies par les inputs et les layouts.
+*/
 interface HeroInputTemplateProperties {
 	props: (
 		& InputTemplateProperties["props"]

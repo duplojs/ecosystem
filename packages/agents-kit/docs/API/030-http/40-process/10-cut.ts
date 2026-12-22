@@ -35,7 +35,9 @@ export const activeAccount = useProcessBuilder()
 	)
 	.exports(["accountId"]);
 
-// output fusionne ses propriétés au floor local ; output() continue sans ajout.
-// account sert au second cut sans être exporté. Une réponse arrête la séquence
-// et remonte au flux appelant, indépendamment des exports. Les exceptions JS ne
-// sont pas des réponses HTTP prévues.
+/*
+output fusionne ses propriétés au floor local ; output() continue sans ajout.
+account sert au second cut sans être exporté. Une réponse arrête la séquence
+et remonte au flux appelant, indépendamment des exports. Les exceptions JS ne
+sont pas des réponses HTTP prévues.
+*/

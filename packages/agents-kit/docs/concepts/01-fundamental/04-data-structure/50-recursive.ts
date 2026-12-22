@@ -17,25 +17,13 @@ interface Tree {
 const treeStructure: DDataStructure.Structure<Tree> = DDataStructure.object({
 	value: DDataStructure.string(),
 	children: DDataStructure.array(
+		// Résolution différée : treeStructure n’est pas encore initialisée à sa construction.
 		DDataStructure.lazy(() => treeStructure),
 	),
 }).contract();
 type _CheckTreeStructure = DCommon.ExpectType<DDataStructure.StructureValue<typeof treeStructure>, Tree, "strict">;
 
-// `lazy` retarde la résolution de `treeStructure`.
-//
-// Sans lui, la construction de la structure devrait accéder immédiatement
-// à une variable qui est elle-même en train d'être construite.
-//
-// Le type doit être déclaré en amont car TypeScript ne peut pas inférer
-// une structure qui dépend récursivement de son propre type.
-//
-// `contract()` compare strictement le type attendu par `Structure<Tree>`
-// avec le type obtenu par l'inférence de la structure.
-//
-// Si la structure ne correspond pas exactement à `Tree`, l'appel à
-// `contract()` produit une erreur de typage. Cela évite qu'une interface
-// déclarée manuellement diverge de sa représentation runtime.
+// contract compare strictement l'inférence à Tree : une divergence produit une erreur de type.
 
 const tree = {
 	value: "root",

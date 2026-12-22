@@ -50,9 +50,13 @@ const update = client.post(
 		},
 		initParams: {
 			credentials: "include",
+		// Son signal prime même sur initParams.signal.
 		},
+		// Remplace la préférence client ; false omet x-duplojs-response-json-codecs.
 		abortController: new AbortController(),
 		requestJsonCodecs: false,
+		// Contexte des hooks.
+		hookParams: { screen: "profile" },
 	},
 );
 
@@ -62,17 +66,14 @@ const upload = client.request({
 	body: DCommon.createFormData({ title: "Report" }),
 });
 
-// request prend method et path dans l'objet ; les raccourcis prennent path
-// puis les autres paramètres. get, post, put, patch et delete filtrent les
-// chemins par méthode. Le contrat rend les champs requis ou facultatifs selon
-// leur forme. hookParams transmet un contexte aux hooks.
-// params remplace les segments {nom} ; query construit la chaîne de requête et
-// répète les valeurs des tableaux. Ces opérations n'encodent pas les composants.
-// Sans content-type explicite, null, un booléen, un nombre, un objet simple ou
-// un tableau sont sérialisés en JSON. Ils le sont aussi avec un content-type
-// contenant json. Une chaîne utilise text/plain en l'absence de content-type ;
-// TheFormData utilise le format avancé DuploJS. Une requête sans body omet body.
-// requestJsonCodecs remplace la préférence du client pour cette requête ;
-// false omet le header automatique x-duplojs-response-json-codecs.
-// initParams configure fetch ; le signal utilisé est
-// celui de abortController, même si initParams contient aussi signal.
+/*
+request reçoit method/path dans l'objet ; get/post/put/patch/delete reçoivent path puis paramètres,
+et filtrent les chemins par méthode. Le contrat impose les champs requis/facultatifs.
+params substitue {nom} ; query répète les valeurs des tableaux, sans encoder les composants.
+*/
+
+/*
+Body par défaut : null/boolean/number/objet simple/tableau → JSON ; string → text/plain.
+Un content-type contenant json force aussi le JSON. TheFormData utilise le format DuploJS ;
+sans body, la requête l'omet. initParams configure fetch.
+*/

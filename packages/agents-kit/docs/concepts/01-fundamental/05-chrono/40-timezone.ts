@@ -14,7 +14,7 @@ import * as DCommon from "@duplojs/lang/common";
 const utcDate = DChrono.createDate("2026-09-30");
 
 // Une date provenant d'une valeur locale peut préciser son fuseau.
-//
+
 // Ici, "2026-09-30T09:00:00" représente 09:00 à Paris.
 // Le `TheDate` obtenu conserve l'instant correspondant sous forme de timestamp.
 const parisDate = DChrono.createDateOrThrow({
@@ -23,7 +23,7 @@ const parisDate = DChrono.createDateOrThrow({
 });
 
 // `applyTimezone` permet la même conversion lorsqu'une `TheDate` existe déjà.
-//
+
 // Cette opération change le timestamp : elle interprète les composantes UTC de l’entrée
 // comme une heure locale
 // dans le fuseau demandé, puis convertie vers l'instant correspondant.

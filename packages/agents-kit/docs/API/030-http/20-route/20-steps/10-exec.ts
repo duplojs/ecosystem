@@ -28,7 +28,9 @@ useRouteBuilder("GET", "/account")
 		({ identity }, { response }) => response.ok("account.allowed", { identity }),
 	);
 
-// Le process possède son floor local. Les imports sélectionnent les données
-// exportées à ajouter à celui de la route ; sans imports, rien n'est ajouté.
-// Une réponse du process interrompt la route. Les options peuvent être fournies
-// directement ou calculées depuis le floor de la route.
+/*
+Le process possède son floor local. Les imports sélectionnent les données
+exportées à ajouter à celui de la route ; sans imports, rien n'est ajouté.
+Une réponse du process interrompt la route. Les options peuvent être fournies
+directement ou calculées depuis le floor de la route.
+*/

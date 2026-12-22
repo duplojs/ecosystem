@@ -43,12 +43,14 @@ const request = client
 	)
 	.whenCode("401", requireAuthentication);
 
-// whenInformation et whenCode acceptent une valeur ou un tableau et affinent
-// le type de la réponse reçue par le callback. whenInformationalResponse, whenSuccessfulResponse,
-// whenRedirectionResponse, whenClientErrorResponse et whenServerErrorResponse
-// ciblent respectivement 1xx à 5xx. whenExpectedResponse cible 2xx et 4xx.
-// whenError observe les exceptions du cycle de hooks avec les paramètres ;
-// les erreurs fetch capturées dans request-error ne le déclenchent pas forcément ;
-// whenNotPredictedResponse observe une réponse non marquée en mode predicted.
-// Ces méthodes renvoient la même PromiseRequest ; leurs callbacks ne changent
-// pas la sélection. Les callbacks sont enregistrés avant l'attente.
+/*
+whenInformation et whenCode acceptent une valeur ou un tableau et affinent
+le type de la réponse reçue par le callback. whenInformationalResponse, whenSuccessfulResponse,
+whenRedirectionResponse, whenClientErrorResponse et whenServerErrorResponse
+ciblent respectivement 1xx à 5xx. whenExpectedResponse cible 2xx et 4xx.
+whenError observe les exceptions du cycle de hooks avec les paramètres ;
+les erreurs fetch capturées dans request-error ne le déclenchent pas forcément ;
+whenNotPredictedResponse observe une réponse non marquée en mode predicted.
+Ces méthodes renvoient la même PromiseRequest ; leurs callbacks ne changent
+pas la sélection. Les callbacks sont enregistrés avant l'attente.
+*/

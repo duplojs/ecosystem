@@ -116,12 +116,14 @@ if (DEither.isRight(dynamicCreation)) {
 	);
 }
 
-// Les shapes valident des champs, sans enregistrer de règles de politique personnalisées.
-// Un cipher facultatif chiffre le token entier ; decode et verify le déchiffrent.
-// Avec une factory de chiffrement, seules les opérations concernées reçoivent
-// ses clés : decode ne requiert pas de paramètres de signature.
-// RSA-OAEP limite la taille du texte chiffrable selon la clé et le hash :
-// vérifier que le token signé tient dans cette limite avant de choisir ce cipher.
+/*
+Les shapes valident des champs, sans enregistrer de règles de politique personnalisées.
+Un cipher facultatif chiffre le token entier ; decode et verify le déchiffrent.
+Avec une factory de chiffrement, seules les opérations concernées reçoivent
+ses clés : decode ne requiert pas de paramètres de signature.
+RSA-OAEP limite la taille du texte chiffrable selon la clé et le hash :
+vérifier que le token signé tient dans cette limite avant de choisir ce cipher.
+*/
 declare const privateKey: string;
 declare const publicKey: string;
 

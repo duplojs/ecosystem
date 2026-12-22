@@ -14,12 +14,14 @@ import type * as DNumber from "@duplojs/lang/number";
 // Le contexte associe les codecs aux types fondamentaux pendant le parcours de la structure.
 
 // Les `FundamentalType` représentent les familles fondamentales de données.
-//
-// Par exemple :
-// `number()` utilise `TheNumber`.
-// `string()` utilise `TheString`.
-// `bigint()` utilise `TheBigint`.
-//
+
+/*
+Par exemple :
+`number()` utilise `TheNumber`.
+`string()` utilise `TheString`.
+`bigint()` utilise `TheBigint`.
+*/
+
 // Le codec utilise ce `FundamentalType` comme repère pour savoir
 // quelles valeurs il doit transformer.
 
@@ -82,10 +84,10 @@ type _CheckEncodedProductLine68 = DCommon.ExpectType<
 >;
 
 // Pendant l'encode, la structure est parcourue.
-//
+
 // `name` utilise `TheString`.
 // Aucun codec n'est enregistré pour `TheString`, la valeur reste inchangée.
-//
+
 // `price` et `quantity` utilisent `TheNumber`.
 // Le codec associé à `TheNumber` transforme donc automatiquement
 // leurs valeurs de `number` vers `string`.
@@ -114,25 +116,17 @@ type _CheckDecodedProductLine96 = DCommon.ExpectType<
 >;
 
 // Le decode parcourt exactement la même structure dans le sens inverse.
-//
+
 // Le codec retrouve les valeurs associées à `TheNumber`, vérifie que
 // leur représentation externe est valide, puis les transforme en `number`.
-//
+
 // Les contraintes de la structure sont ensuite toujours appliquées.
 // `"2"` devient donc `2`, puis `integer()` et `positive()` sont vérifiés.
 
-// Ce principe permet de définir différents systèmes de représentation
-// sans modifier les structures métier.
-//
-// `codecsString` applique ce principe pour représenter les types
-// fondamentaux sous forme de chaînes de caractères.
-//
-// `codecsJson` applique le même principe aux types qui ne possèdent pas
-// naturellement de représentation JSON, notamment :
-//
-// bigint -> string
-// date   -> string
-// time   -> string
+/*
+Les codecs changent la représentation sans modifier le modèle : codecsString vise les strings ;
+codecsJson représente aussi bigint, date et time en strings, faute de représentation JSON native.
+*/
 
 const stringEncodedProduct = productStructure.encode(
 	DDataStructure.codecsString,
@@ -143,20 +137,7 @@ const stringEncodedProduct = productStructure.encode(
 	},
 );
 
-// Le principe reste toujours le même :
-//
-//        état interne
-//             |
-//           encode
-//             |
-//             v
-//        état externe
-//             |
-//           decode
-//             |
-//             v
-//        état interne
-//
-// La `DataStructure` définit la forme de la donnée.
-// Le `FundamentalType` identifie la famille de valeur.
-// Le `Codec` définit comment cette famille transite entre les deux états.
+/*
+état interne → encode → état externe → decode → état interne
+DataStructure : forme ; FundamentalType : famille de valeur ; Codec : représentation entre ces états.
+*/

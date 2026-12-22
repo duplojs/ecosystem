@@ -19,8 +19,10 @@ const route = useRouteBuilder("GET", "/catalog", {
 		(__, { response }) => response.ok("catalog.found", { items: [] }),
 	);
 
-// Le hook beforeSendResponse ajoute Cache-Control seulement aux réponses 2xx et
-// 3xx dépourvues de ce header. Sans paramètres, il n'ajoute rien. Un header déjà
-// présent reste prioritaire. Les directives comprennent aussi private, noCache,
-// noStore, sMaxAge, immutable et extensions. Un hook peut être installé sur une
-// route ou globalement avec Hub.addRouteHooks.
+/*
+Le hook beforeSendResponse ajoute Cache-Control seulement aux réponses 2xx et
+3xx dépourvues de ce header. Sans paramètres, il n'ajoute rien. Un header déjà
+présent reste prioritaire. Les directives comprennent aussi private, noCache,
+noStore, sMaxAge, immutable et extensions. Un hook peut être installé sur une
+route ou globalement avec Hub.addRouteHooks.
+*/

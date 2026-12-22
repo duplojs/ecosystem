@@ -41,12 +41,14 @@ preflight.useRouteBuilder("GET", "/tenant")
 		({ tenant }, { response }) => response.ok("tenant.read", { tenant }),
 	);
 
-// requestContext rend deux clés importables ; seul x-tenant est sélectionné.
-// Le deuxième exec calcule ses options depuis le floor enrichi par le premier,
-// puis importe tenant. Le floor de chaque process reste distinct de celui du
-// preflight. Sans imports, aucune donnée du process n'est ajoutée à ce dernier.
-// Une clé importée remplace une clé homonyme existante.
-//
+/*
+requestContext rend deux clés importables ; seul x-tenant est sélectionné.
+Le deuxième exec calcule ses options depuis le floor enrichi par le premier,
+puis importe tenant. Le floor de chaque process reste distinct de celui du
+preflight. Sans imports, aucune donnée du process n'est ajoutée à ce dernier.
+Une clé importée remplace une clé homonyme existante.
+*/
+
 // Les options peuvent aussi être fournies directement ; sans remplacement,
 // le process utilise ses valeurs par défaut. Le remplacement concerne l'objet
 // entier. Des metadata applicatives peuvent suivre les paramètres de exec.

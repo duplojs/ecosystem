@@ -4,6 +4,8 @@
  * Comportements transversaux et instrumentation du cycle des échanges HTTP.
  */
 import { createHttpClient } from "@duplojs/http/client";
+import * as DCommon from "@duplojs/lang/common";
+import { client as exampleClient } from "./fixtures/client";
 
 export type Routes = {
 	readonly method: "GET";
@@ -137,3 +139,48 @@ const profile = await client
 	.iWantInformationOrThrow("profile.found");
 
 void profile.body;
+
+/*
+Les hooks de requête et de réponse retournent la valeur destinée à la suite.
+Les intercepteurs transforment un échange local ; whenInformation et whenCode
+observent sans sélectionner ni extraire la réponse et renvoient la même PromiseRequest.
+whenError traite une erreur de requête ; whenNotPredictedResponse observe une réponse
+sans marqueur en mode Predicted. Installer ces réactions avant await ou iWant* :
+une attente ne renvoie plus une PromiseRequest à configurer.
+*/
+export function configureClientHooks() {
+	exampleClient.addRequestHook((params) => ({
+		...params,
+		headers: {
+			...params.headers,
+			"x-source": "web",
+		},
+	}));
+	exampleClient.addResponseHook((response) => {
+		DCommon.print(response.code);
+		return response;
+	});
+	exampleClient.addErrorHook((error) => {
+		DCommon.print(error, "error");
+	});
+}
+
+export function readUserWithHooks(id: string) {
+	return exampleClient
+		.get("/users/{id}", { params: { id } })
+		.addRequestInterceptor((params) => ({
+			...params,
+			headers: {
+				...params.headers,
+				"x-page": "profile",
+			},
+		}))
+		.whenInformation("user.found", ({ body }) => {
+			DCommon.print(body.name);
+		})
+		.whenCode("404", ({ body }) => {
+			DCommon.print(body.message, "warn");
+		})
+		// Enregistrer les réactions avant de sélectionner la réponse attendue.
+		.iWantInformation("user.found");
+}

@@ -5,11 +5,14 @@
  */
 import * as DSCommand from "@duplojs/server/command";
 import * as DDataStructure from "@duplojs/lang/dataStructure";
+import * as DCommon from "@duplojs/lang/common";
 
-// Une commande simple peut uniquement déclarer les arguments
-// dont elle a besoin.
-// `exec` interprète les entrées selon leurs déclarations, puis transmet les
-// valeurs typées au callback : les arguments dans `args`, les options dans `options`.
+/*
+Une commande simple peut uniquement déclarer les arguments
+dont elle a besoin.
+`exec` interprète les entrées selon leurs déclarations, puis transmet les
+valeurs typées au callback : les arguments dans `args`, les options dans `options`.
+*/
 await DSCommand.exec(
 	{
 		description: "Display a greeting",
@@ -21,7 +24,7 @@ await DSCommand.exec(
 		],
 	},
 	({ args: { name } }) => {
-		console.log(`Hello ${name}!`);
+		DCommon.print(`Hello ${name}!`);
 	},
 );
 
@@ -91,22 +94,29 @@ await DSCommand.exec(
 // Si ce fichier est exposé comme binaire, `DSCommand.exec` lit les arguments
 // transmis par le terminal. Le fichier peut être un `.ts` exécutable lorsque
 // son shebang indique l'interpréteur à utiliser.
-//
+
 // #!/usr/bin/env -S tsx
-//
-// package.json
-// {
-//   "bin": {
-//     "my-cli": "./scripts/bin.ts"
-//   }
-// }
-//
+
+/*
+package.json
+{
+  "bin": {
+    "my-cli": "./scripts/bin.ts"
+  }
+}
+*/
+
 // my-cli Jane
 // -> name: "Jane"
-//
-// my-cli ./src ./dist --mode=copy --force --include=a.ts,b.ts
-// -> source: "./src"
-// -> destination: "./dist"
-// -> mode: "copy"
-// -> force: true
-// -> include: ["a.ts", "b.ts"]
+
+/*
+my-cli ./src ./dist --mode=copy --force --include=a.ts,b.ts
+-> source: "./src"
+-> destination: "./dist"
+-> mode: "copy"
+-> force: true
+-> include: ["a.ts", "b.ts"]
+*/
+
+// Pour un build Node, conserver #!/usr/bin/env node dans le binaire généré.
+// Le champ bin doit viser un fichier produit, publié et exécutable.

@@ -25,4 +25,4 @@ pnpm exec duplojs-agents-kit skills update --type codex
 
 `skills update` met à jour les skills DuploJS déjà installés dans le dossier choisi, en conservant leur mode d'installation. Il n'installe pas les skills absents.
 
-La documentation est incluse dans le package : le [routeur des concepts](../../concepts.llms.md) aide à trouver les principes et les exemples, et le [sommaire API](../../API.llms.md) mène aux packages et aux références de leurs domaines. Résoudre chaque lien relativement au fichier qui le contient.
+La documentation est incluse dans le package : le [routeur des concepts](../../concepts.llms.md) aide à trouver les mécanismes, leurs garanties et leur composition dans des exemples typés, le [sommaire API](../../API.llms.md) mène aux packages et aux références de leurs domaines. Résoudre chaque lien relativement au fichier qui le contient.

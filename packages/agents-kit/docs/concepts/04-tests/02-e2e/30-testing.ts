@@ -53,11 +53,13 @@ const homePage = createPage(
 	},
 );
 
-// Les actions parcourent l'interface, les assertions vérifient son état.
-// Les clés passées aux helpers viennent des éléments nommés dans `getElements`.
-// `Actions` et `Assertions` limitent ces clés aux éléments déclarés sur l’objet ciblé.
-// Le scénario navigue vers une page, récupère son composant, agit sur ses
-// éléments puis vérifie le résultat ; une méthode nommée peut regrouper les actions.
+/*
+Les actions parcourent l'interface, les assertions vérifient son état.
+Les clés passées aux helpers viennent des éléments nommés dans `getElements`.
+`Actions` et `Assertions` limitent ces clés aux éléments déclarés sur l’objet ciblé.
+Le scénario navigue vers une page, récupère son composant, agit sur ses
+éléments puis vérifie le résultat ; une méthode nommée peut regrouper les actions.
+*/
 testClient("visitor subscribes to the newsletter", async({ website }) => {
 	const home = await website.iNavigateTo(homePage);
 

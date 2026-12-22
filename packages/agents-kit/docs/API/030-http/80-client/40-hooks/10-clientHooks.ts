@@ -34,19 +34,23 @@ const request = client
 	.addResponseInterceptor((response) => response)
 	.whenCode("500", (response) => record(response.code));
 
-// Les hooks du client sont distincts des hooks du serveur.
-// addRequestHook et addResponseHook transforment leur valeur et retournent celle
-// transmise à la suite. Les intercepteurs locaux ont le même rôle pour un appel.
-// Pour chaque phase, les callbacks locaux précèdent les globaux, dans leur ordre
-// d'enregistrement ; les promesses sont attendues séquentiellement.
-// addInformationHook, addCodeHook, addInformationalResponseTypeHook,
-// addSuccessfulResponseTypeHook, addRedirectionResponseTypeHook,
-// addClientErrorResponseTypeHook, addServerErrorResponseTypeHook,
-// addExpectedResponseHook, addNotPredictedResponseHook et addErrorHook observent
-// l'échange. Les méthodes locales when* observent une seule requête.
-// Après la réponse générale : famille, expected pour 2xx/4xx, information puis
-// code. En mode predicted actif, une réponse non marquée passe uniquement par les
-// hooks généraux de réponse puis notPredicted. Les hooks d'erreur reçoivent
-// error et requestParams. Ils traitent les exceptions du cycle de hooks ; une
-// erreur fetch ou de parsing capturée dans un Left request-error ne les déclenche
-// pas nécessairement. Traiter toujours ce Left. hookParams porte le contexte.
+/*
+Hooks client (distincts du serveur) : callbacks locaux avant globaux, dans l'ordre d'enregistrement ;
+promesses attendues séquentiellement. Request/Response hooks et intercepteurs retournent la valeur
+transformée ; les autres hooks observent. hookParams transporte leur contexte.
+*/
+
+/*
+Observation : addInformationHook/addCodeHook ; addInformationalResponseTypeHook,
+addSuccessfulResponseTypeHook, addRedirectionResponseTypeHook, addClientErrorResponseTypeHook,
+addServerErrorResponseTypeHook ; addExpectedResponseHook, addNotPredictedResponseHook, addErrorHook.
+when* est local. Après réponse générale : famille → expected (2xx/4xx) → information → code.
+En mode Predicted, une réponse non marquée passe seulement par réponse générale → notPredicted.
+*/
+
+// Exceptions du cycle des hooks, avec leur requête ; un Left request-error de fetch/parsing
+// ne déclenche pas nécessairement ce callback : traiter aussi le résultat de la requête.
+client.addErrorHook((error, requestParams) => {
+	const cause = error;
+	const params = requestParams;
+});

@@ -15,7 +15,9 @@ export const userFromRequest = useProcessBuilder()
 	)
 	.exports(["user"]);
 
-// La callback construit l'entrée depuis le floor local. Le preset détermine
-// les résultats acceptés et le refus ; son indexing ajoute la valeur retenue
-// au floor du process. Sans indexing, aucune valeur n'est ajoutée. La réponse
-// de refus interrompt la séquence. Des metadata peuvent suivre la callback.
+/*
+La callback construit l'entrée depuis le floor local. Le preset détermine
+les résultats acceptés et le refus ; son indexing ajoute la valeur retenue
+au floor du process. Sans indexing, aucune valeur n'est ajoutée. La réponse
+de refus interrompt la séquence. Des metadata peuvent suivre la callback.
+*/

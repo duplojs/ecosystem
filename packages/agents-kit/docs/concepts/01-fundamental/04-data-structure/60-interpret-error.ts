@@ -3,6 +3,7 @@
  *
  * Localiser les données invalides et adapter les messages au contexte ou à la langue.
  */
+import * as DArray from "@duplojs/lang/array";
 import * as DCommon from "@duplojs/lang/common";
 import * as DDataStructure from "@duplojs/lang/dataStructure";
 import * as DEither from "@duplojs/lang/either";
@@ -20,12 +21,7 @@ const checkResult = userStructure.check({
 	age: 12,
 });
 
-// Une erreur contient une liste de `issues`.
-// Chaque issue conserve notamment :
-// - la donnée invalide,
-// - son chemin,
-// - la structure source,
-// - et éventuellement le `Type` ou la `Constraint` responsable.
+// Chaque issue conserve donnée, chemin, structure source et éventuel Type/Constraint responsable.
 const error = DCommon.pipe(
 	checkResult,
 	DEither.unwrapByInformationOrThrow("check-error"),
@@ -39,20 +35,13 @@ const interpretError = DDataStructure.createErrorInterpreter(
 
 const interpretedIssues = interpretError(error);
 
-// Exemple d'une issue liée à `email()` :
-//
-// {
-//     path: "email",
-//     data: "invalid-email",
-//     interpretedMessage: {
-//         interpretedSource: "Expected a value matching the configured type.",
-//         interpretedSubSource: "Expected a valid email address.",
-//     },
-// }
-//
-// `interpretedSource` correspond à la structure principale de l'issue.
-// `interpretedSubSource` correspond au `Type` ou à la `Constraint`
-// ayant provoqué l'erreur.
+// Résultat email : path="email", data="invalid-email".
+const emailIssue = DArray.find(interpretedIssues, ({ path }) => DCommon.equal(path, "email"));
+if (emailIssue) {
+	const { interpretedSource, interpretedSubSource } = emailIssue.interpretedMessage;
+	// Structure principale : "Expected a value matching the configured type."
+	// Contrainte email : "Expected a valid email address."
+}
 
 // Les dictionnaires peuvent être étendus ou surchargés.
 // Le callback reçoit directement la source avec son type précis.
@@ -77,11 +66,7 @@ const customInterpretError = DDataStructure.createErrorInterpreter(
 
 const customInterpretedIssues = customInterpretError(error);
 
-// Les messages peuvent également être définis directement sur une instance
-// de structure, de type ou de contrainte avec `addMessage`.
-//
-// Le dictionnaire représente une interprétation globale d'un type d'erreur.
-// `addMessage` représente un message spécifique à une instance.
+// Le dictionnaire est global ; addMessage personnalise une instance de structure/type/contrainte.
 
 const emailConstraint = DDataStructure.email()
 	.addMessage("L'email du compte doit être valide.");
@@ -90,18 +75,16 @@ const accountStructure = DDataStructure.object({
 	email: DDataStructure.string([emailConstraint]),
 });
 
-// Dans ce cas, l'issue conservera les deux informations :
-//
-// interpretedMessage: {
-//     subSource: "L'email du compte doit être valide.",
-//     interpretedSubSource: "Expected a valid email address.",
-// }
-//
-// `subSource` vient du message défini directement sur la contrainte.
-// `interpretedSubSource` vient du dictionnaire.
+const accountError = DEither.unwrapByInformationOrThrow(
+	accountStructure.check({ email: "invalid-email" }),
+	"check-error",
+);
+const accountIssue = DArray.first(interpretError(accountError));
+// subSource : message de l'instance ; interpretedSubSource : message du dictionnaire.
+const accountMessages = accountIssue?.interpretedMessage;
 
 // Les erreurs de codecs suivent le même principe.
-//
+
 // Contrairement aux structures, les codecs sont identifiés directement
 // par leur instance dans le dictionnaire.
 const codecInterpreter = DDataStructure.createErrorInterpreter(
@@ -109,15 +92,4 @@ const codecInterpreter = DDataStructure.createErrorInterpreter(
 	DDataStructure.defaultErrorInterpreterCodecDictionary,
 );
 
-// L'interpréteur permet donc de séparer :
-//
-// DataStructure
-//      |
-//      v
-// Error + Issues
-//      |
-//      v
-// createErrorInterpreter
-//      |
-//      v
-// messages adaptés au contexte d'utilisation.
+// Structure → Error + issues → interpréteur → messages du contexte (UI, API, logs, traduction).

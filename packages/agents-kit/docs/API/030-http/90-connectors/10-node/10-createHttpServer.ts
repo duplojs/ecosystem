@@ -32,16 +32,18 @@ const server = await createHttpServer(
 	},
 );
 
-// host et port sont requis par le type public, même si l'implémentation prévoit
-// respectivement "localhost" et 80 comme valeurs de repli.
-// maxBodySize limite par défaut les bodies texte et multipart : sa valeur par
-// défaut est "50mb" ; un contrôleur de body peut définir sa propre limite.
-// uploadFolder désigne le dossier des fichiers reçus, par défaut "upload".
-// Les trois clés nomment les headers de réponse : leur valeur par défaut est
-// respectivement "information", "predicted" et "from-hook".
-// http transmet des options au serveur HTTP natif ; sans cette option, il est
-// créé avec un objet vide. Si https est fourni, il sélectionne HTTPS et ses
-// options sont transmises au serveur HTTPS à la place de celles de http.
+/*
+host et port sont requis par le type public, même si l'implémentation prévoit
+respectivement "localhost" et 80 comme valeurs de repli.
+maxBodySize limite par défaut les bodies texte et multipart : sa valeur par
+défaut est "50mb" ; un contrôleur de body peut définir sa propre limite.
+uploadFolder désigne le dossier des fichiers reçus, par défaut "upload".
+Les trois clés nomment les headers de réponse : leur valeur par défaut est
+respectivement "information", "predicted" et "from-hook".
+http transmet des options au serveur HTTP natif ; sans cette option, il est
+créé avec un objet vide. Si https est fourni, il sélectionne HTTPS et ses
+options sont transmises au serveur HTTPS à la place de celles de http.
+*/
 
 // La promesse fournit le serveur Node après son initialisation et son écoute.
 // L'application peut le fermer lors de son arrêt.

@@ -79,11 +79,13 @@ if (DEither.isRight(binary)) {
 	// receivedBytes compte les octets lus lorsque le flux se ferme.
 }
 
-// Le header x-duplojs-body-options contenant stream active ce traitement.
-// Un content-type contenant text décode les chunks en texte ; sinon ils sont
-// binaires. Le contrat flux ne transforme pas les données au runtime. Les
-// chunks ne correspondent pas nécessairement à des messages complets.
-// onStream observe start, receiveData, error et close ; consumeStream ou
-// l'itération asynchrone lance la lecture ; closeStream l'interrompt. Les hooks
-// globaux sont addStartStreamHook, addReceiveDataStreamHook, addErrorStreamHook
-// et addCloseStreamHook.
+/*
+Le header x-duplojs-body-options contenant stream active ce traitement.
+Un content-type contenant text décode les chunks en texte ; sinon ils sont
+binaires. Le contrat flux ne transforme pas les données au runtime. Les
+chunks ne correspondent pas nécessairement à des messages complets.
+onStream observe start, receiveData, error et close ; consumeStream ou
+l'itération asynchrone lance la lecture ; closeStream l'interrompt. Les hooks
+globaux sont addStartStreamHook, addReceiveDataStreamHook, addErrorStreamHook
+et addCloseStreamHook.
+*/

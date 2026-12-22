@@ -56,10 +56,12 @@ interface TestFixtures {
 	website: Website;
 }
 
-// La fixture ajoute `website` aux tests et centralise le contexte du site.
-// Elle crée un `Website` par test à partir de la `page` et du `BrowserContext`
-// fournis par Playwright. `baseUrl` fixe l’adresse du site ; le hook attend la
-// fin du chargement réseau après chaque navigation.
+/*
+La fixture ajoute `website` aux tests et centralise le contexte du site.
+Elle crée un `Website` par test à partir de la `page` et du `BrowserContext`
+fournis par Playwright. `baseUrl` fixe l’adresse du site ; le hook attend la
+fin du chargement réseau après chaque navigation.
+*/
 export const testClient = test.extend<TestFixtures>({
 	async website({ page, context }, use) {
 		const website = createWebsite({

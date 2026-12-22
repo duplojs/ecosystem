@@ -57,18 +57,21 @@ import * as DCommon from "@duplojs/lang/common";
 import * as DArray from "@duplojs/lang/array";
 import * as DString from "@duplojs/lang/string";
 
-// La forme curifiée reçoit les paramètres, puis la donnée transmise par pipe.
-// Si la fonction retournée ne déclare pas ses propres génériques, ses types sont
-// fixés dès l'appel de configuration, même si la surcharge extérieure est générique.
-// Écrire alors l'appel curifié directement comme étape de pipe ou asyncPipe pour
-// fournir le contexte d'inférence attendu. Passer à un pipe une variable contenant
-// une fonction déjà préparée ne déplace pas sa configuration dans ce contexte.
-// Ne pas forcer cette préparation avec des génériques explicites, annotations ou casts.
-// Formater chaque pipe sur plusieurs lignes, un argument par ligne et la fermeture
-// sur sa propre ligne, même avec seulement une donnée et une étape.
-// Privilégier pipe dès qu’une donnée subit plusieurs transformations,
-// ou si le traitement est susceptible d’en accueillir d’autres.
-// Utiliser en priorité les fonctions fournies par l’écosystème.
+// Forme directe : donnée puis configuration.
+const directTags = DString.split("a,b", ",");
+
+// Forme curifiée : configuration dans le pipe, donnée transmise par celui-ci.
+const pipedTags = DCommon.pipe(
+	"a,b",
+	DString.split(","),
+);
+
+/*
+Si la fonction retournée n'a pas ses propres génériques, la configuration fixe ses types,
+même si la surcharge extérieure est générique.
+L'écrire dans pipe/asyncPipe fournit le contexte d'inférence ; une variable préparée
+ne le récupère pas ensuite. Ne pas compenser avec génériques, annotations ou casts.
+*/
 const normalizedTags = DCommon.pipe(
 	" TypeScript, DuploJS, Functional " as const,
 	// Configure le séparateur ; pipe fournit ensuite la chaîne.
@@ -86,6 +89,9 @@ type _CheckNormalizedTags = DCommon.ExpectType<
 // Résultat : ["typescript", "duplojs", "functional"].
 // Chaque étape reçoit la sortie précédente ; les types suivent ces transformations.
 // On peut ajouter, retirer ou réordonner les étapes sans restructurer le traitement.
+
+// Privilégier les fonctions DuploJS et pipe pour plusieurs transformations, ou un traitement amené à évoluer.
+// Un argument par ligne, même avec une seule étape ; voir aussi 30-async-pipe.ts.
 ```
 
 ### [Réutilisation des fonctions de l’écosystème dans les pipes.](concepts/01-fundamental/02-currying/10-built-in-function.ts)
@@ -115,15 +121,17 @@ import * as DEither from "@duplojs/lang/either";
 const result = DEither.right("user-found", { name: "Alice" });
 const missing = DEither.left("user-not-found");
 
-// Les variantes fournies reposent sur Right (Success, Some, Result, Ok) ou Left
-// (Fail, Error, None).
-// Result décrit un état contextualisé sans décider s’il constitue un succès ou un échec.
-// Un contrat exprime les résultats possibles par une union, avec des informations
-// personnalisées ou des variantes fournies.
-// Dès qu'une branche d'une fonction renvoie un Right ou un Left, toutes ses
-// branches renvoient un Either. Envelopper les valeurs de réussite dans un Right,
-// y compris avec ok() pour une réussite sans valeur ; ne pas mélanger des Either
-// et des valeurs brutes dans le contrat de retour.
+/*
+Les variantes fournies reposent sur Right (Success, Some, Result, Ok) ou Left
+(Fail, Error, None).
+Result décrit un état contextualisé sans décider s’il constitue un succès ou un échec.
+Un contrat exprime les résultats possibles par une union, avec des informations
+personnalisées ou des variantes fournies.
+Dès qu'une branche d'une fonction renvoie un Right ou un Left, toutes ses
+branches renvoient un Either. Envelopper les valeurs de réussite dans un Right,
+y compris avec ok() pour une réussite sans valeur ; ne pas mélanger des Either
+et des valeurs brutes dans le contrat de retour.
+*/
 type FindUserResult = DEither.Right<"user-found", { name: "Alice" }> | DEither.Left<"user-not-found", undefined>;
 ```
 
@@ -321,6 +329,46 @@ Un petit store attaché à l'objet, exploitable dans les types ou au runtime sel
 Reconnaître une donnée après désérialisation sans dépendre du constructeur de son runtime d'origine.
 
 
+## Pratiques de code
+
+Choisir les constructions fonctionnelles, valider les entrées et propager les résultats sans perdre les garanties de typage.
+
+### [Affecter une valeur selon plusieurs conditions.](concepts/01-fundamental/09-code-practices/10-conditional-assignment.ts)
+
+Utiliser justExec pour initialiser une constante avec le résultat de branches locales.
+ 
+### [Valider les entrées et adapter les appels externes.](concepts/01-fundamental/09-code-practices/20-external-inputs.ts)
+
+Identifier les données inconnues dès leur réception et exposer les données validées ou les refus dans des Either.
+ 
+### [Remplacer les boucles for selon leur intention.](concepts/01-fundamental/09-code-practices/30-for-loops.ts)
+
+Transformer, accumuler avec poursuite ou arrêt, et répéter sans collection.
+ 
+### [Remplacer les boucles while.](concepts/01-fundamental/09-code-practices/40-while-loops.ts)
+
+Répéter jusqu'à une condition d'arrêt, faire circuler un état ou produire une séquence.
+ 
+### [Gérer et propager les résultats entre les couches.](concepts/01-fundamental/09-code-practices/50-result-handling.ts)
+
+Chaque fonction exploite les résultats utiles à son rôle et transmet les autres dans son retour typé.
+ 
+### [Déclarer directement les valeurs dont les garanties sont connues.](concepts/01-fundamental/09-code-practices/60-safe-declarations.ts)
+
+Privilégier les déclarations sûres pour les constantes et les API qui fournissent les contraintes attendues.
+ 
+### [Exploiter une taille minimale de tableau.](concepts/01-fundamental/09-code-practices/70-guaranteed-access.ts)
+
+Distinguer les indices garantis et les accès potentiellement absents.
+ 
+### [Combiner des sources indépendantes.](concepts/01-fundamental/09-code-practices/80-independent-inputs.ts)
+
+Préparer les arguments séparément avant leur combinaison.
+ 
+### [Conventions des traitements TypeScript.](concepts/01-fundamental/09-code-practices/90-conventions.ts)
+
+Employer les API publiques DuploJS, préserver l'inférence et isoler les effets.
+ 
 # Serveur
 
 ## Manipuler des fichiers
@@ -335,21 +383,25 @@ Lecture, écriture et opérations de système de fichiers avec chemins typés et
 
 Contraintes `Path`, `Absolute` et `Segment` pour valider, extraire et résoudre des chemins Unix.
  
+### [Manipuler les fichiers et leurs erreurs.](concepts/02-server/10-file/30-results.ts)
+
+Lire, écrire et lister avec les fonctions serveur, puis traiter les causes techniques conservées dans les Either.
+ 
+### [Décoder un chemin en fichier existant de taille bornée.](concepts/02-server/10-file/40-structures.ts)
+
+Le codec construit l'interface ; les contraintes consultent le disque.
+ 
 ## HTTP
 
 Développement d’API HTTP avec DuploJS, de la définition des routes au démarrage du serveur.
 
-### [Créer une application HTTP](concepts/02-server/20-http/10-init.ts)
+### [Démarrer un serveur HTTP avec Node.](concepts/02-server/20-http/10-init.ts)
 
-Configuration d'un `Hub` et enregistrement des routes d'une application HTTP.
+Enregistrer les routes dans un Hub puis lancer le connecteur Node.
  
 ### [Créer une route HTTP](concepts/02-server/20-http/20-route.ts)
 
 Définir les entrées d'une route, préparer les données du traitement et produire sa réponse HTTP.
- 
-### [Faire une routine de vérification](concepts/02-server/20-http/30-routine.ts)
-
-Vérifications dans les flux HTTP, réutilisation des traitements et adaptation de leurs résultats au contexte.
  
 ### [Définir une politique de gestion de tokens](concepts/02-server/20-http/40-jwt.ts)
 
@@ -363,6 +415,38 @@ Décrire les réponses des routes et exposer leur documentation.
 
 Transport des valeurs avec les JSON codecs et continuité entre les types
 des réponses du serveur et les valeurs reçues par le client.
+ 
+### [Réponses prédites et réponses de hooks.](concepts/02-server/20-http/70-predicted-responses.ts)
+
+Distinguer les réponses du contrat de route et celles produites par les hooks serveur.
+ 
+### [Enrichir le floor et adapter les résultats applicatifs.](concepts/02-server/20-http/80-application.ts)
+
+Préparer les préconditions, traduire les refus en HTTP et transmettre les garanties au handler.
+ 
+### Vérifications et flux réutilisables
+
+Choisir entre une opération, son interprétation HTTP, une séquence d'étapes et les préconditions d'une famille de routes.
+
+#### [Vérifier une entrée avec un checker.](concepts/02-server/20-http/30-routines/10-checker.ts)
+
+Déclarer des résultats nommés, sélectionner celui attendu et répondre en cas de refus.
+ 
+#### [Appliquer un checker avec un preset.](concepts/02-server/20-http/30-routines/20-preset.ts)
+
+Réutiliser la sélection du résultat et sa réponse de refus sans les répéter dans chaque route.
+ 
+#### [Réutiliser des étapes avec un process.](concepts/02-server/20-http/30-routines/30-process.ts)
+
+Extraire et vérifier une entrée, exporter la donnée retenue et l'importer dans une route.
+ 
+#### [Appliquer un process à plusieurs routes avec un preflight.](concepts/02-server/20-http/30-routines/40-preflight.ts)
+
+Préparer un builder commun puis le réutiliser pour déclarer plusieurs routes.
+ 
+#### [Assembler un flux d’authentification](concepts/02-server/20-http/30-routines/50-authentication.ts)
+
+Adapter une recherche applicative et réutiliser ses garanties dans un process et un preflight.
  
 ## Environnement
 
@@ -378,6 +462,10 @@ applicatif indépendant du runtime.
 Chargement de sources d'environnement, validation par `DataStructure` et
 obtention d'une configuration typée.
  
+### [Dossiers et capacités du processus.](concepts/02-server/30-environment/30-process.ts)
+
+Choisir l'origine des chemins et décider de la fin du programme au point d'entrée.
+ 
 ## Créer des commandes
 
 Création d’interfaces en ligne de commande (CLI) pour les applications serveur.
@@ -390,6 +478,22 @@ Définition des entrées et du traitement d’une commande CLI.
 
 Composition de commandes sous forme d'arbre pour router l'exécution vers
 une branche spécialisée.
+ 
+### [Décoder les arguments et les options d'une commande.](concepts/02-server/40-command/30-inputs.ts)
+
+Utiliser directement des NewTypes comme contrats des valeurs reçues depuis le terminal.
+ 
+### [Exécuter une CLI depuis son point d'entrée.](concepts/02-server/40-command/40-execution.ts)
+
+Réunir les commandes et lancer la CLI avec exec.
+ 
+### [Lire les options d’un script.](concepts/02-server/40-command/50-options-only.ts)
+
+Distinguer options validées, aide affichée et erreur avant de lancer le traitement.
+ 
+### [Décrire les entrées facultatives et les listes.](concepts/02-server/40-command/60-optional-inputs.ts)
+
+Combiner arguments optionnels, valeurs de repli, flags et listes bornées.
  
 # Client
 
@@ -412,6 +516,22 @@ Comportements transversaux et instrumentation du cycle des échanges HTTP.
 ### [Configurer les JSON codecs du client HTTP](concepts/03-client/10-http/40-json-codecs.ts)
 
 Décodage des réponses, codecs personnalisés et référence de typage commune aux clients.
+ 
+### [Sélectionner une réponse par information.](concepts/03-client/10-http/50-by-information.ts)
+
+Accepter le résultat utile et propager les réponses refusées ou les erreurs de requête.
+ 
+### [Sélectionner les réponses par code HTTP.](concepts/03-client/10-http/60-by-code.ts)
+
+Accepter plusieurs statuts et traiter leurs résultats avec Either.
+ 
+### [Typer une API externe sans génération DuploJS.](concepts/03-client/10-http/70-external-api.ts)
+
+Le contrat est écrit à la main ; les réponses n'ont aucun header DuploJS.
+ 
+### [Consommer des événements SSE et un stream typés.](concepts/03-client/10-http/80-streams.ts)
+
+La sélection de la réponse précède la lecture progressive du flux.
  
 ## Form
 
@@ -451,6 +571,14 @@ Vérification des branches, des valeurs et du typage d’un contrat Either.
 ### [Remplacer les implémentations serveur](concepts/04-tests/01-unit/20-server-mocking.ts)
 
 Contrôle de l'environnement et des fonctions serveur pour isoler les tests.
+ 
+### [Surveiller les issues d'un contrat dans les tests.](concepts/04-tests/01-unit/30-exhaustive-results.ts)
+
+Garder l'union inférée complète et faire échouer le test sur une information exclue.
+ 
+### [Tester la propagation d'un refus serveur.](concepts/04-tests/01-unit/40-server-results.ts)
+
+Injecter l'I/O, vérifier ses appels et conserver l'identifiant et la cause de son erreur.
  
 ## Tests E2E
 

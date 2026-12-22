@@ -28,9 +28,11 @@ if (DEither.isLeft(result)) {
 	);
 }
 
-// Identifiants d’erreur déclarés pour cette opération :
-// file-system-real-path-not-found
-// file-system-real-path-permission-denied
-// file-system-real-path-not-directory
-// file-system-real-path-too-many-open-files
-// file-system-real-path-error
+/*
+Identifiants d’erreur déclarés pour cette opération :
+file-system-real-path-not-found
+file-system-real-path-permission-denied
+file-system-real-path-not-directory
+file-system-real-path-too-many-open-files
+file-system-real-path-error
+*/

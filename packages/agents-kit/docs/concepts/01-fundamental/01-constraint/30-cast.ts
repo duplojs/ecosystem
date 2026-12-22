@@ -77,3 +77,18 @@ type _CheckInferredUser = DCommon.ExpectType<
 	},
 	"strict"
 >;
+
+// Même contexte générique direct, en conservant cette fois le littéral.
+declare function keepName<GenericName extends string & DString.MinCharacters<3>>(name: GenericName): GenericName;
+const literalName = keepName(
+	DCommon.infer("Alice") satisfies string & DString.MinCharacters<3>,
+);
+
+type _CheckLiteralName = DCommon.ExpectType<
+	typeof literalName,
+	"Alice" & DString.MinCharacters<3>,
+	"strict"
+>;
+
+// Si cast refuse : vérifier l'inférence et le calcul des contraintes personnalisées (40-custom-constraint.ts).
+// Sans compatibilité statique établie, valider au runtime (../04-data-structure/30-validation.ts).

@@ -30,9 +30,11 @@ const hub = createHub({ environment: "DEV" })
 		}),
 	);
 
-// path et prefix acceptent également plusieurs chemins. Le dossier utilise un
-// chemin générique ; directoryFallBackFile choisit le fichier servi pour un
-// dossier. Les routes gèrent notamment 200 et 304, ainsi que 404 pour un fichier
-// absent du dossier. La source est vérifiée au démarrage : une source absente
-// ou de mauvais type provoque StaticPluginError. cacheControlConfig configure
-// les directives de cache des réponses statiques.
+/*
+path et prefix acceptent également plusieurs chemins. Le dossier utilise un
+chemin générique ; directoryFallBackFile choisit le fichier servi pour un
+dossier. Les routes gèrent notamment 200 et 304, ainsi que 404 pour un fichier
+absent du dossier. La source est vérifiée au démarrage : une source absente
+ou de mauvais type provoque StaticPluginError. cacheControlConfig configure
+les directives de cache des réponses statiques.
+*/

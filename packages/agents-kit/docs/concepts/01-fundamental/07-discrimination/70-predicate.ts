@@ -9,10 +9,10 @@ import * as DString from "@duplojs/lang/string";
 
 // when et whenNot discriminent par élimination
 // à partir d’un predicate, sans nécessiter de pattern décrivant la forme.
-//
+
 // Il est préférable de réutiliser les predicates fournis par `@duplojs/lang`
 // lorsqu'ils correspondent au besoin.
-//
+
 // Avec un type predicate, la branche traitée est retirée du type restant.
 
 declare const externalValue: string | number | null;
@@ -43,10 +43,10 @@ type _CheckNormalizedValueLine21 = DCommon.ExpectType<
 >;
 
 // `whenNot` applique le predicate de manière inverse.
-//
+
 // Dans l'exemple précédent, après l'élimination des `number`,
 // il ne reste que `string | null`.
-//
+
 // `whenNot(isType("string"))` sélectionne donc précisément `null`.
 
 // Les predicates de literals peuvent également être construits avec
@@ -80,7 +80,7 @@ type _CheckFrameworkResultLine54 = DCommon.ExpectType<
 
 // `match`, `when` et `whenNot` sont donc principalement utiles lorsque
 // la discrimination doit être déduite de la donnée elle-même.
-//
+
 // Lorsque le modèle peut être contrôlé, préférer une identité explicite
 // (`Entity`, `Fact`, `TaggedObject`) ou une union de literals directement
 // discriminable avec `matchWithString` ou `matchWithNumber`.

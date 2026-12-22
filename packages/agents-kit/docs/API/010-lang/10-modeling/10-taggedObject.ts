@@ -172,10 +172,12 @@ type _CheckAsyncDecoded = DCommon.ExpectType<
 	"strict"
 >;
 
-// Les groupes permettent de reconnaître des appartenances communes à plusieurs
-// objets, tout en conservant leur tag identifiable. Chaque groupe peut aussi exiger
-// des propriétés partagées. Un objet peut appartenir à plusieurs groupes indépendants :
-// ici les événements sont regroupés à la fois par sujet et par opération.
+/*
+Les groupes permettent de reconnaître des appartenances communes à plusieurs
+objets, tout en conservant leur tag identifiable. Chaque groupe peut aussi exiger
+des propriétés partagées. Un objet peut appartenir à plusieurs groupes indépendants :
+ici les événements sont regroupés à la fois par sujet et par opération.
+*/
 interface UserGroup extends DModeling.ObjectTagGroup<"user", { readonly userId: string }> {}
 interface OrderGroup extends DModeling.ObjectTagGroup<"order", { readonly orderId: string }> {}
 interface CreatedGroup extends DModeling.ObjectTagGroup<"created"> {}

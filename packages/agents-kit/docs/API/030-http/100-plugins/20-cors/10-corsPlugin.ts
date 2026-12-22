@@ -9,8 +9,11 @@ import { corsPlugin, IgnoreRouteCorsMetadata } from "@duplojs/http/cors";
 const hub = createHub({ environment: "DEV" })
 	.plug(
 		corsPlugin({
+			// String, RegExp, tableau, true ou callback async : décision attendue avant envoi.
 			allowOrigin: ["https://app.example.com"],
+			// String, tableau ou true. Au moins une option du plugin est requise.
 			allowHeaders: ["content-type", "authorization"],
+			// Méthode/tableau, ou true : calcul par chemin depuis les routes non ignorées.
 			allowMethods: true,
 			credentials: true,
 			exposeHeaders: ["information"],
@@ -19,6 +22,7 @@ const hub = createHub({ environment: "DEV" })
 	);
 
 const privateRoute = useRouteBuilder("GET", "/internal", {
+	// Exclut la route des hooks CORS et du calcul des méthodes.
 	metadata: [IgnoreRouteCorsMetadata()],
 })
 	.handler(
@@ -27,17 +31,9 @@ const privateRoute = useRouteBuilder("GET", "/internal", {
 
 hub.register(privateRoute);
 
-// allowOrigin accepte chaîne, RegExp, tableau, true ou callback éventuellement
-// asynchrone. Le hook attend la décision avant de poursuivre l'envoi.
-// allowHeaders accepte chaîne, tableau ou true ; allowMethods accepte
-// une méthode, un tableau ou true. Avec true, les méthodes sont calculées par
-// chemin depuis les routes enregistrées, hors routes ignorées. exposeHeaders,
-// credentials et maxAge configurent les headers correspondants ; au moins une
-// option est requise. Le plugin enregistre OPTIONS /* et répond 204 / cors.
-// Cette route applique allowMethods, allowHeaders et maxAge ; le hook qui ajoute
-// allowOrigin, credentials et exposeHeaders est également appliqué à cette
-// route OPTIONS générée, ainsi qu'aux routes ordinaires non ignorées.
-// Le plugin autorise aussi x-duplojs-response-json-codecs et
-// x-duplojs-body-options, et expose x-duplojs-body-options au navigateur.
-// IgnoreRouteCorsMetadata exclut une route des hooks CORS et du calcul des
-// méthodes. Une route OPTIONS personnelle reste responsable de son traitement.
+/*
+Le plugin ajoute OPTIONS /* → 204 / cors, avec allowMethods/allowHeaders/maxAge.
+Le hook allowOrigin/credentials/exposeHeaders s'applique aussi à cette route générée
+et aux routes ordinaires non ignorées. Une route OPTIONS personnelle gère son propre traitement.
+x-duplojs-response-json-codecs et x-duplojs-body-options sont autorisés ; ce dernier est exposé.
+*/

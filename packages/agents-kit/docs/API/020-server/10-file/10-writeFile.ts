@@ -37,14 +37,16 @@ if (DEither.isLeft(result)) {
 	);
 }
 
-// Identifiants d’erreur déclarés pour cette opération :
-// file-system-write-file-not-found
-// file-system-write-file-permission-denied
-// file-system-write-file-is-directory
-// file-system-write-file-not-directory
-// file-system-write-file-no-space
-// file-system-write-file-read-only
-// file-system-write-file-invalid-argument
-// file-system-write-file-too-many-open-files
-// file-system-write-file-busy
-// file-system-write-file-error
+/*
+Identifiants d’erreur déclarés pour cette opération :
+file-system-write-file-not-found
+file-system-write-file-permission-denied
+file-system-write-file-is-directory
+file-system-write-file-not-directory
+file-system-write-file-no-space
+file-system-write-file-read-only
+file-system-write-file-invalid-argument
+file-system-write-file-too-many-open-files
+file-system-write-file-busy
+file-system-write-file-error
+*/

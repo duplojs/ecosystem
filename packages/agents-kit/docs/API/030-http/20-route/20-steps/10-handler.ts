@@ -28,9 +28,11 @@ const route = useRouteBuilder("GET", "/items/{id}")
 		},
 	);
 
-// response.ok exige un body ; response.created et response.badRequest en
-// acceptent un facultativement ; response.noContent n'en accepte pas.
-// Chaque helper fixe le code HTTP et reçoit une information identifiant le
-// résultat. Les réponses des steps et du handler contribuent au type de route.
-// Le handler peut être asynchrone. Il crée la route et l'ajoute normalement au
-// routeStore, sans l'enregistrer dans un Hub.
+/*
+response.ok exige un body ; response.created et response.badRequest en
+acceptent un facultativement ; response.noContent n'en accepte pas.
+Chaque helper fixe le code HTTP et reçoit une information identifiant le
+résultat. Les réponses des steps et du handler contribuent au type de route.
+Le handler peut être asynchrone. Il crée la route et l'ajoute normalement au
+routeStore, sans l'enregistrer dans un Hub.
+*/

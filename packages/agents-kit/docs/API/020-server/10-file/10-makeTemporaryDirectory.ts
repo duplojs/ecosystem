@@ -25,11 +25,13 @@ if (DEither.isLeft(result)) {
 	);
 }
 
-// Identifiants d’erreur déclarés pour cette opération :
-// file-system-make-temporary-directory-permission-denied
-// file-system-make-temporary-directory-not-directory
-// file-system-make-temporary-directory-no-space
-// file-system-make-temporary-directory-read-only
-// file-system-make-temporary-directory-invalid-argument
-// file-system-make-temporary-directory-too-many-open-files
-// file-system-make-temporary-directory-error
+/*
+Identifiants d’erreur déclarés pour cette opération :
+file-system-make-temporary-directory-permission-denied
+file-system-make-temporary-directory-not-directory
+file-system-make-temporary-directory-no-space
+file-system-make-temporary-directory-read-only
+file-system-make-temporary-directory-invalid-argument
+file-system-make-temporary-directory-too-many-open-files
+file-system-make-temporary-directory-error
+*/

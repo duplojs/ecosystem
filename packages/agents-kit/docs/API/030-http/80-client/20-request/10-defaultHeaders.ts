@@ -31,7 +31,9 @@ const request = client.get(
 	},
 );
 
-// Les getters sont évalués à chaque requête. undefined omet le header par
-// défaut ; null devient la chaîne "null". Les headers locaux remplacent les
-// entrées par défaut de même clé. Les clés sont fusionnées comme des propriétés
-// d'objet : utiliser une casse cohérente.
+/*
+Les getters sont évalués à chaque requête. undefined omet le header par
+défaut ; null devient la chaîne "null". Les headers locaux remplacent les
+entrées par défaut de même clé. Les clés sont fusionnées comme des propriétés
+d'objet : utiliser une casse cohérente.
+*/

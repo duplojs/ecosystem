@@ -35,10 +35,12 @@ useRouteBuilder("POST", "/documents", {
 		),
 	);
 
-// maxFileQuantity est obligatoire ; mimeType accepte aussi une chaîne ou une
-// RegExp. Les tailles acceptent des octets ou une unité. maxBufferSize limite
-// le tampon, maxIndexArray et maxKeyLength encadrent les clés structurées.
-// Par défaut : 128kb, 500 et 500 respectivement. Les champs sont validés par
-// les structures et les codecs du lecteur ; les fichiers utilisent une structure
-// File de server. Le connecteur doit fournir un lecteur compatible.
-// Cette option remplace le contrôleur du Hub.
+/*
+maxFileQuantity est obligatoire ; mimeType accepte aussi une chaîne ou une
+RegExp. Les tailles acceptent des octets ou une unité. maxBufferSize limite
+le tampon, maxIndexArray et maxKeyLength encadrent les clés structurées.
+Par défaut : 128kb, 500 et 500 respectivement. Les champs sont validés par
+les structures et les codecs du lecteur ; les fichiers utilisent une structure
+File de server. Le connecteur doit fournir un lecteur compatible.
+Cette option remplace le contrôleur du Hub.
+*/

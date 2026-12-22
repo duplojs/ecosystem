@@ -7,10 +7,10 @@ import * as DCommon from "@duplojs/lang/common";
 import * as DPattern from "@duplojs/lang/pattern";
 
 // `match` est utile lorsque la donnée ne possède pas de discriminant propre.
-//
+
 // Ce type de structure est généralement à éviter dans le domaine,
 // mais peut être imposé par une API, une base de données ou un système externe.
-//
+
 // Ici, aucune propriété commune ne permet d'identifier directement le cas.
 // La discrimination doit donc être réalisée à partir de la shape de l'objet.
 
@@ -42,10 +42,10 @@ type ExternalProduct =
 declare const externalProduct: ExternalProduct;
 
 // Le builder permet d'enchaîner plusieurs shapes.
-//
+
 // Après chaque `.with`, les valeurs correspondant au pattern sont retirées
 // du type restant.
-//
+
 // La dernière branche peut donc devenir exhaustive même sans discriminant
 // explicite sur la donnée.
 
@@ -91,18 +91,18 @@ type _CheckProductLabelLine53 = DCommon.ExpectType<
 >;
 
 // Les patterns peuvent être profondément imbriqués.
-//
+
 // Il est donc possible de discriminer à partir de propriétés internes,
 // de literals, de tableaux, de predicates ou de plusieurs conditions combinées.
-//
+
 // Cette puissance est surtout utile pour adapter des données dont la shape
 // n'a pas été conçue pour être facilement discriminable.
 
 // La même discrimination peut être réalisée sous forme de pipe.
-//
+
 // Lorsqu'un `match` réussit, son résultat devient un `PatternResult`.
 // Les étapes suivantes détectent ce résultat et ne tentent plus de le matcher.
-//
+
 // Chaque étape travaille donc uniquement avec les valeurs qui n'ont pas encore
 // été traitées.
 

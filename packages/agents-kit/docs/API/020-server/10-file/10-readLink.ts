@@ -28,10 +28,12 @@ if (DEither.isLeft(result)) {
 	);
 }
 
-// Identifiants d’erreur déclarés pour cette opération :
-// file-system-read-link-not-found
-// file-system-read-link-permission-denied
-// file-system-read-link-invalid-argument
-// file-system-read-link-not-directory
-// file-system-read-link-too-many-open-files
-// file-system-read-link-error
+/*
+Identifiants d’erreur déclarés pour cette opération :
+file-system-read-link-not-found
+file-system-read-link-permission-denied
+file-system-read-link-invalid-argument
+file-system-read-link-not-directory
+file-system-read-link-too-many-open-files
+file-system-read-link-error
+*/

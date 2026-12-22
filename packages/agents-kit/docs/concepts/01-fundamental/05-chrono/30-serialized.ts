@@ -42,10 +42,12 @@ const payload = JSON.stringify({
 });
 type _CheckPayload = DCommon.ExpectType<typeof payload, string, "strict">;
 
-// {
-//     "date": "date1790726400000+",
-//     "time": "time7200000+"
-// }
+/*
+{
+    "date": "date1790726400000+",
+    "time": "time7200000+"
+}
+*/
 
 // Une string reçue depuis l'extérieur peut être reconnue
 // avant d'être utilisée comme valeur sérialisée.

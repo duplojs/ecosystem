@@ -37,14 +37,16 @@ if (DEither.isLeft(result)) {
 	);
 }
 
-// Identifiants d’erreur déclarés pour cette opération :
-// file-system-copy-not-found
-// file-system-copy-permission-denied
-// file-system-copy-already-exists
-// file-system-copy-not-directory
-// file-system-copy-no-space
-// file-system-copy-read-only
-// file-system-copy-invalid-argument
-// file-system-copy-too-many-open-files
-// file-system-copy-busy
-// file-system-copy-error
+/*
+Identifiants d’erreur déclarés pour cette opération :
+file-system-copy-not-found
+file-system-copy-permission-denied
+file-system-copy-already-exists
+file-system-copy-not-directory
+file-system-copy-no-space
+file-system-copy-read-only
+file-system-copy-invalid-argument
+file-system-copy-too-many-open-files
+file-system-copy-busy
+file-system-copy-error
+*/

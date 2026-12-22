@@ -28,10 +28,12 @@ if (DEither.isLeft(result)) {
 	);
 }
 
-// Identifiants d’erreur déclarés pour cette opération :
-// file-system-set-mode-not-found
-// file-system-set-mode-permission-denied
-// file-system-set-mode-not-directory
-// file-system-set-mode-read-only
-// file-system-set-mode-invalid-argument
-// file-system-set-mode-error
+/*
+Identifiants d’erreur déclarés pour cette opération :
+file-system-set-mode-not-found
+file-system-set-mode-permission-denied
+file-system-set-mode-not-directory
+file-system-set-mode-read-only
+file-system-set-mode-invalid-argument
+file-system-set-mode-error
+*/
