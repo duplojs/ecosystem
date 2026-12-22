@@ -43,6 +43,29 @@ describe("skills integration", () => {
 		);
 	});
 
+	it("lists all available skills without installing them", async() => {
+		const result = spawnSync("pnpm", ["exec", "duplojs-agents-kit", "skills", "--list"], {
+			cwd: workspace,
+			encoding: "utf8",
+		});
+		const listedSkills = DCommon.pipe(
+			result.stdout,
+			DString.trim,
+			DString.split("\n"),
+			DString.sort("ASC"),
+		);
+		const expectedSkills = DString.sort(allSkills, "ASC");
+		const entries = await DCommon.asyncPipe(
+			DSFile.readDirectory(workspace),
+			DEither.unwrapByInformationOrThrow("file-system-read-directory"),
+		);
+
+		expect(result.error).toBeUndefined();
+		expect(result.status).toBe(0);
+		expect(listedSkills).toEqual(expectedSkills);
+		expect(entries).toEqual(["node_modules"]);
+	});
+
 	it.each([
 		[["skills", "install", "fundamental"], ".agents", ["fundamental"], true],
 		[["skills", "install", "http-server", "--copy"], ".agents", ["http-server"], false],

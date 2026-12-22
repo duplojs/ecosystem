@@ -8,9 +8,12 @@ import * as DCommon from "@duplojs/lang/common";
 import * as DGenerator from "@duplojs/lang/generator";
 import * as DNumber from "@duplojs/lang/number";
 
-// Comme while, vérifier la condition avant le traitement. Pour do...while, la vérifier après.
-// loop fournit count depuis zéro ; next() poursuit sans transmettre son argument au prochain tour.
-// exit(valeur) retourne le résultat. Pour un état entre tours, utiliser loopAccumulator.
+/*
+loop et ses variantes conviennent lorsqu'aucune fonction dédiée ne répond au besoin.
+Une condition vérifiée avant le traitement correspond à while ; après, à do...while.
+loop fournit count depuis zéro ; next() poursuit sans transmettre son argument au prochain tour.
+exit(valeur) retourne le résultat ; loopAccumulator fait circuler un état entre les tours.
+*/
 export function countUntilReady(isReady: () => boolean) {
 	return DCommon.loop(
 		({ count, next, exit }) => {

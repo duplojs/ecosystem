@@ -29,7 +29,7 @@ Une qualification observe une entité sans modifier ses propriétés métier. El
 
 `Book.Id` identifie un livre. La méthode [generateId](../fixtures/business/domains/repositories/book.ts) ajoute la preuve de génération à son résultat. [createBook](../fixtures/business/domains/aggregates/createBook.ts) l’exige sur son paramètre avec `GetEvidenceResult`. [CreateBookFact](../fixtures/business/domains/entities/book/facts/create.ts) reçoit un `Book.Id` et crée le livre dans son état initial.
 
-`Flag.append` appartient aux qualifications et aux faits qui établissent réellement sa condition. L'appelant consomme leur résultat ; il ne fabrique pas un flag pour contourner une précondition.
+Seuls une qualification de l'entité propriétaire du flag ou un fait de cette même entité peuvent appeler `Flag.append`, après avoir établi sa condition. Les autres couches et les agrégats consomment leur résultat. Cette restriction couvre aussi les appels curifiés et les fonctions passées à `pipe` ; un cast ne remplace jamais la qualification.
 
 ### Définir le contrat d'une transition
 

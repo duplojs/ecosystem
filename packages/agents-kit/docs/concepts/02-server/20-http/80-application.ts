@@ -8,14 +8,12 @@ import type * as DCommon from "@duplojs/lang/common";
 import type * as DString from "@duplojs/lang/string";
 import * as DEither from "@duplojs/lang/either";
 import * as DDataStructure from "@duplojs/lang/dataStructure";
-import { userExist, type User } from "./fixtures/user-lookup";
+import { requireExistingUser, type User } from "./fixtures/user-lookup";
 
 /*
-La route adapte les entrées et les résultats de l'application ; les règles métier
-restent dans le domaine et les use cases, pas dans les steps.
-Voir ../../05-type-driven-design/04-infrastructure/10-implementation.md.
-`cut` couvre les vérifications propres au flux courant.
-Il peut interrompre avec `response` ou poursuivre avec `output`.
+La route adapte l'application selon ../../05-type-driven-design/04-infrastructure/10-implementation.md.
+Les checkers et presets portent les steps de recherche : 30-routines/10-checker.ts et 30-routines/20-preset.ts.
+cut couvre les adaptations locales ; response interrompt, output enrichit le floor.
 */
 useRouteBuilder("POST", "/users/{userId}/confirm-email")
 	.extract({
@@ -26,15 +24,7 @@ useRouteBuilder("POST", "/users/{userId}/confirm-email")
 			email: DDataStructure.string([DDataStructure.email()]),
 		},
 	})
-	.check(
-		userExist,
-		{
-			input: ({ userId }) => userId,
-			result: "user.find",
-			otherwise: ({ response }) => response.notFound("user.notfound"),
-			indexing: "user",
-		},
-	)
+	.presetCheck(requireExistingUser.indexing("user"), ({ userId }) => userId)
 	.cut(
 		({ user, email }, { response, output }) => {
 			if (user.email !== email) {
@@ -77,12 +67,7 @@ export const renameUserRoute = useRouteBuilder("PATCH", "/users/{userId}/name")
 		params: { userId: DDataStructure.string([DDataStructure.uuid()]) },
 		body: DDataStructure.object({ name: DDataStructure.string([DDataStructure.minCharacters(3)]) }),
 	})
-	.check(userExist, {
-		input: ({ userId }) => userId,
-		result: "user.find",
-		otherwise: ({ response }) => response.notFound("user.notfound"),
-		indexing: "user",
-	})
+	.presetCheck(requireExistingUser.indexing("user"), ({ userId }) => userId)
 	.cut(async({ user, body }, { response, output }) => DEither.matchInformation(
 		await renameUser(user, body.name),
 		{

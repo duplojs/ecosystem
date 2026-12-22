@@ -20,6 +20,7 @@ export const SkillEnum = DCommon.createEnum([
 	"command",
 	"server",
 	"modeling",
+	"type-driven-implementation",
 	"test",
 ]);
 type SkillEnum = DCommon.GetEnumValue<typeof SkillEnum>;

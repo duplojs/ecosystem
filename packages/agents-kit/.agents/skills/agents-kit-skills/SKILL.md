@@ -23,10 +23,10 @@ Si les concepts doivent être créés ou corrigés, appliquer aussi le [skill de
 
 Le destinataire est un agent qui développe une application avec DuploJS, notamment un modèle moins performant. Lui donner les concepts pratiques et les critères nécessaires pour choisir et assembler les API publiques dès le chargement du skill. Expliciter les particularités de DuploJS qui changent ses décisions, sans réenseigner la programmation générale. Les conventions de contribution au monorepo et l'implémentation interne des librairies restent dans les ressources internes du projet.
 
-- Définir un déclenchement lié au besoin réel de l'utilisateur. Utiliser un package comme périmètre lorsqu'il correspond à une tâche cohérente, sans imposer un skill par package.
+- Définir le déclenchement par le travail demandé et le périmètre du skill. Utiliser un package comme périmètre lorsqu'il correspond à une tâche cohérente, sans imposer un skill par package.
 - Garder dans `SKILL.md` les distinctions conceptuelles indispensables, les invariants, les choix courants et la démarche. Définir les termes nécessaires avant de demander un choix entre plusieurs mécanismes. Présenter le chemin courant avant les variantes, difficultés d'API et configurations avancées, consultables dans `references/`.
 - Donner une démarche courte avec les entrées à examiner, les conditions des choix et le résultat attendu. Délimiter la portée des obligations ; distinguer un invariant d'une préférence ou d'une procédure conditionnelle. Lors d'une modification, intégrer le besoin dans l'étape responsable en fusionnant, remplaçant ou déplaçant les consignes concernées, plutôt qu'accumuler des exceptions et des rappels.
-- Formuler les règles indépendamment d'une liste de protocoles, plateformes ou modules. Présenter les cas concrets comme des exemples, sans limiter la portée du principe à ces cas.
+- Garder les skills transversaux indépendants des protocoles et points d'entrée. Les orientations propres à une technologie appartiennent au skill spécialisé. Les cas concrets illustrent le principe sans en limiter la portée.
 - Garder l'explication complète dans la ressource conceptuelle responsable. Un résumé dans le skill se justifie s'il permet une décision immédiate ; il doit rester cohérent avec cette ressource. Dans les skills spécialisés, rappeler les conséquences locales d'une règle plutôt que répéter toute sa doctrine. Éviter les catalogues d'API.
 
 ## Déclencher les lectures selon la tâche

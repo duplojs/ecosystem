@@ -14,11 +14,12 @@ pnpm exec duplojs-agents-kit skills install
 
 `setup` crée ou met à jour le bloc de conventions DuploJS dans `AGENTS.md`, sans modifier le reste du fichier. L'option `--type claude` cible `CLAUDE.md`.
 
-`skills install` installe tous les skills disponibles. Pour en installer un seul, ajouter son nom, par exemple `skills install http-server`. Les skills couvrent les fondamentaux, la modélisation, le serveur, HTTP, les commandes et les tests.
+`skills --list` affiche les noms installables, un par ligne, sans installer de skill. `skills install` les installe tous ; un nom sélectionne un seul skill, par exemple `skills install type-driven-implementation`. `modeling` couvre le domaine métier ; `type-driven-implementation` réalise ses ports, use cases et adaptateurs.
 
 Par défaut, les skills sont liés dans `.agents/skills`. L'option `--type codex` cible `.codex/skills` et `--type claude` cible `.claude/skills`. L'option `--copy` copie les skills au lieu de créer des liens. L'installation remplace la destination de chaque skill sélectionné.
 
 ```sh
+pnpm exec duplojs-agents-kit skills --list
 pnpm exec duplojs-agents-kit skills install http-server --type codex
 pnpm exec duplojs-agents-kit skills update --type codex
 ```

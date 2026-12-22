@@ -19,9 +19,11 @@ pnpm exec duplojs-agents-kit skills install
 
 `setup` creates or updates the DuploJS conventions block in `AGENTS.md`, preserving the rest of the file. Use `setup --type claude` for `CLAUDE.md` instead.
 
-Skills cover fundamentals, modeling, server operations, HTTP clients and servers, commands, and tests. You can install one skill or select an agent's skill directory:
+Skills cover fundamentals, domain modeling, Type-Driven Design implementation, server operations, HTTP clients and servers, commands, and tests. List the available names, install one skill, or select an agent's skill directory:
 
 ```sh
+pnpm exec duplojs-agents-kit skills --list
+pnpm exec duplojs-agents-kit skills install type-driven-implementation
 pnpm exec duplojs-agents-kit skills install http-server
 pnpm exec duplojs-agents-kit skills install --type codex
 ```

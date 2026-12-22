@@ -20,7 +20,7 @@ Pour paramétrer la séquence, voir ../../../../API/030-http/40-process/10-usePr
 */
 export const availableNameProcess = useProcessBuilder()
 	.extract({ body: DDataStructure.object({ name: UserName }) })
-	.presetCheck(requireAvailableName, ({ body }) => body.name)
+	.presetCheck(requireAvailableName.indexing("availableName"), ({ body }) => body.name)
 	.exports(["availableName"]);
 
 // POST /users/check-name-with-process avec { "name": "Alice" } en JSON.

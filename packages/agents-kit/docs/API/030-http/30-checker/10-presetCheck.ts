@@ -22,14 +22,14 @@ useRouteBuilder("GET", "/profiles/{id}")
 
 /*
 La même interprétation reçoit ici un objet session. rewriteInput en extrait
-l'identifiant avant l'appel du checker ; l'indexation et les options sont
-celles du preset reconfiguré. Un résultat refusé utilise son otherwise et
+l'identifiant ; la route nomme la sortie, le preset fournit les options.
+Un résultat refusé utilise son otherwise et
 interrompt la route ; sa réponse est incluse dans le contrat de la route.
 */
 useRouteBuilder("GET", "/sessions/{userId}")
 	.extract({ params: { userId: DDataStructure.string() } })
 	.presetCheck(
-		requireUserFromSession,
+		requireUserFromSession.indexing("user"),
 		({ userId }) => ({ userId }),
 	)
 	.handler(

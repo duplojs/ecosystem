@@ -9,10 +9,10 @@ import * as DString from "@duplojs/lang/string";
 import { UserName } from "../fixtures/user";
 
 /*
-Le checker décrit les issues de l'opération, sans choisir leur statut HTTP.
-Une autre route peut accepter name.reserved ou produire une autre réponse.
-La fixture ../fixtures/user-lookup.ts adapte un Maybe applicatif en résultats nommés.
-Son interprétation peut différer selon la route ; voir 50-authentication.ts.
+Le checker représente une vérification ou une recherche indépendante de la route,
+comme la recherche par identifiant adaptée dans ../fixtures/user-lookup.ts.
+Le checker nomme les issues sans choisir leur statut HTTP ni réaliser de transition métier.
+Chaque route choisit l'issue acceptée ; voir 50-authentication.ts pour une autre interprétation.
 */
 export const availableUserName = useCheckerBuilder()
 	.handler((name: UserName, { output }) => {
@@ -27,6 +27,7 @@ export const availableUserName = useCheckerBuilder()
 check calcule input depuis le floor ; result choisit l'issue qui autorise la suite.
 indexing ajoute sa valeur au floor. otherwise reçoit response, floor et result
 (les issues non retenues) et termine le flux avec sa réponse.
+Pour partager cette sélection et son refus HTTP, voir 20-preset.ts.
 POST /users/check-name avec { "name": "Alice" } ou { "name": "admin" }.
 */
 export const checkedNameRoute = useRouteBuilder("POST", "/users/check-name")

@@ -1,4 +1,4 @@
-import { useCheckerBuilder } from "@duplojs/http";
+import { createPresetChecker, useCheckerBuilder } from "@duplojs/http";
 import * as DDataStructure from "@duplojs/lang/dataStructure";
 import * as DEither from "@duplojs/lang/either";
 import type * as DString from "@duplojs/lang/string";
@@ -25,4 +25,9 @@ export const userExist = useCheckerBuilder()
 			});
 		},
 	);
+
+export const requireExistingUser = createPresetChecker(userExist, {
+	result: "user.find",
+	otherwise: ({ response }) => response.notFound("user.notfound"),
+});
 

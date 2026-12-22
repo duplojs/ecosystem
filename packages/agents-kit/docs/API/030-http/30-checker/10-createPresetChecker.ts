@@ -30,7 +30,6 @@ par défaut du checker, sans fusion.
 rewriteInput adapte l'entrée reçue par le preset vers l'entrée du checker.
 */
 export const requireUserFromSession = requireUser
-	.indexing("user")
 	.rewriteInput((session: { userId: string }) => session.userId)
 	.options({ allowInactive: true });
 
@@ -40,4 +39,5 @@ type _PresetInput = DCommon.ExpectType<
 	"strict"
 >;
 
-// indexing, rewriteInput et options peuvent aussi être fixés à la création.
+// L'indexation au point d'appel est illustrée dans 10-presetCheck.ts.
+// L'API accepte aussi ces réglages à la création.

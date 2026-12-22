@@ -115,6 +115,7 @@ type _CheckAsynchronousTotal = DCommon.ExpectType<
 	"strict"
 >;
 
+// loop et ses variantes conviennent lorsqu'aucune fonction dédiée ne répond au besoin.
 // Trouver le premier compteur dont le double atteint six, sans collection.
 export const countAtThreshold = DCommon.loop(
 	({ count, next, exit }) => {

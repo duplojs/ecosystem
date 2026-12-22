@@ -10,7 +10,7 @@ L'infrastructure réalise le stockage, la génération d'identifiants, le transp
 
 ### Implémenter les garanties des ports
 
-Le [chapitre des ports](../03-applications/20-ports.md) définit le contrat à réaliser. Un adaptateur est l'implémentation d'un port applicatif dans l'infrastructure, déclarée avec `createImplementation`. Les [fixtures d'adaptateurs](../fixtures/infrastructure/adapters/index.ts) fournissent les repositories de livres, clients, courriels et inscriptions. Ce sont des squelettes de raccordement : leurs valeurs de démonstration ne constituent pas une implémentation de stockage ni de service de courriel.
+Le [chapitre des ports](../03-applications/20-ports.md) définit le contrat à réaliser. Un adaptateur est l'implémentation d'un port applicatif dans l'infrastructure, déclarée avec `createImplementation`. Les [fixtures d'adaptateurs](../fixtures/infrastructure/adapters/index.ts) fournissent les repositories de livres, clients, courriels et inscriptions. L'adaptateur des clients utilise le stockage en mémoire fourni par un [Provider](./20-providers.md). Les autres restent des squelettes de raccordement : leurs valeurs de démonstration ne constituent pas une implémentation de stockage ni de service de courriel.
 
 Dans ces fixtures, le repository de livres simule la génération avec un UUID fixe et renvoie une réponse fixe pour le titre. Celui des inscriptions simule une file vide. Une implémentation réelle génère l’identifiant, consulte le catalogue et vérifie les critères de sélection avant de produire les preuves.
 
@@ -24,7 +24,9 @@ Dans une réalisation concrète, chaque méthode doit établir la garantie de so
 | Sauvegarde d'une entité issue d'un fait | Persister la valeur transmise en respectant les garanties du port. |
 | Action signée | Fournir l'opération identifiée et réaliser effectivement le traitement annoncé. |
 
-Une requête filtrée sur un état ne remplace pas la qualification du domaine. L'implémentation hydrate puis qualifie l'entité pour obtenir le flag exigé. Si les données contredisent le contrat attendu, elle traite cette incohérence selon le contrat technique ; elle ne fabrique pas le flag ou l'évidence manquante.
+La [qualification du domaine](../02-domains/10-entities.md#qualifier-une-condition-actuelle) fournit les flags d'état, de capacité ou de relation attendus par l'adaptateur. Le filtre de stockage sélectionne les données ; la qualification établit leur garantie métier.
+
+Une évidence de provenance atteste les lectures et vérifications réellement effectuées. Une incohérence relève des résultats prévus par le contrat technique.
 
 ### Implémenter une méthode aux résultats étendus
 
@@ -44,7 +46,7 @@ Fournir les implémentations selon les [noms d'injection des ports](../03-applic
 
 Un point d'entrée valide les données externes avec les structures du domaine, prépare les paramètres demandés par le use case, l'appelle puis traduit son résultat pour le consommateur.
 
-La [route HTTP de location](../fixtures/infrastructure/http/routes/clientRentBook.ts) et la [commande de location](../fixtures/infrastructure/command/clientRentBook.ts) valident les identifiants, recherchent les entités et obtiennent les flags nécessaires pour appeler le même use case. Le protocole change, le contrat applicatif reste identique.
+La [route HTTP de location](../fixtures/infrastructure/http/routes/clientRentBook.ts) et la [commande de location](../fixtures/infrastructure/commands/clientRentBook.ts) valident les identifiants, recherchent les entités et obtiennent les flags nécessaires pour appeler le même use case. Le protocole change, le contrat applicatif reste identique.
 
 La [route de retour](../fixtures/infrastructure/http/routes/clientGiveBackBook.ts) qualifie le livre comme emprunté, puis appelle le refinement client-livre. Elle transmet le contexte accepté au use case et adapte ses deux issues métier en succès HTTP, ou `waiting-list-selection-unavailable` en réponse 503.
 
