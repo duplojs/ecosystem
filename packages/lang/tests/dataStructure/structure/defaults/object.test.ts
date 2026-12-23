@@ -166,6 +166,11 @@ describe("ObjectStructure", () => {
 			name: 123,
 			age: 30,
 		})).toBe(false);
+		expect(structure.is({
+			name: "Jane",
+			age: 30,
+			extra: true,
+		})).toBe(true);
 		expect(structure.is({ name: "Jane" })).toBe(false);
 		expect(structure.is(null)).toBe(false);
 	});

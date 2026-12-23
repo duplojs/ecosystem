@@ -451,7 +451,7 @@ export function createStructure<
 				return DEither.right("check-success", data);
 			},
 			is: (data): data is never => {
-				const result = self.executeCheck(data);
+				const result = self.executeParse(new Map(), data);
 				if (result instanceof Promise || result === ErrorSymbol) {
 					return false;
 				}

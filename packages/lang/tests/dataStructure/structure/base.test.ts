@@ -399,7 +399,9 @@ describe("createStructure", () => {
 						: errorHandler?.().addIssue(_self, data) ?? DDataStructure.ErrorSymbol,
 					executeEncode: (_self, _codecContext, data) => data,
 					executeDecode: (_self, _codecContext, data) => data,
-					executeParse: (_self, _codecContext, data) => data,
+					executeParse: (_self, _codecContext, data, errorHandler) => typeof data === "string"
+						? data
+						: errorHandler?.().addIssue(_self, data) ?? DDataStructure.ErrorSymbol,
 					isAsynchronous: () => false,
 				},
 			),
@@ -412,7 +414,7 @@ describe("createStructure", () => {
 					executeCheck: () => Promise.resolve(DDataStructure.SuccessSymbol),
 					executeEncode: (_self, _codecContext, data) => data,
 					executeDecode: (_self, _codecContext, data) => data,
-					executeParse: (_self, _codecContext, data) => data,
+					executeParse: (_self, _codecContext, data) => Promise.resolve(data),
 					isAsynchronous: () => true,
 				},
 			),
