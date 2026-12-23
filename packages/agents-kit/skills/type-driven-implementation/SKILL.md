@@ -19,7 +19,7 @@ node --input-type=module -e 'import { fileURLToPath } from "node:url"; console.l
 
 ## Satisfaire les contrats du domaine
 
-Le domaine définit les règles et transitions ; l'application satisfait ses demandes avec des ports, réalisés par l'infrastructure. Pour modifier ces règles, utiliser `duplojs-modeling`. Appliquer les étapes correspondant aux couches concernées.
+Le domaine définit les règles et transitions ; l'application satisfait ses demandes avec des ports, réalisés par l'infrastructure. Pour modifier ces règles, utiliser `duplojs-type-driven-modeling`. Appliquer les étapes correspondant aux couches concernées.
 
 1. **Lire le contrat.** Partir de l'opération ou du port concerné, puis examiner ses préconditions et les opérations qui établissent ses garanties. Pour un agrégat, lire aussi les faits appelés. Avant de répartir les responsabilités, lire `docs/concepts/05-type-driven-design/01-architecture/10-boundaries.md`.
 2. **Déclarer les ports.** Rechercher le repository du domaine correspondant et en hériter, même si le use case n'en utilise qu'une partie. Pour la sauvegarde, exiger un fait et conserver le type précis reçu. Lire `docs/concepts/05-type-driven-design/03-applications/20-ports.md` avant cette déclaration ; les refus techniques s'ajoutent via `AddAdditionalResultOnMethods`, sans modifier le domaine ni recopier ses méthodes.

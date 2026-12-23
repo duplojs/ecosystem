@@ -19,7 +19,7 @@ export const SkillEnum = DCommon.createEnum([
 	"http-client",
 	"command",
 	"server",
-	"modeling",
+	"type-driven-modeling",
 	"type-driven-implementation",
 	"test",
 ]);
