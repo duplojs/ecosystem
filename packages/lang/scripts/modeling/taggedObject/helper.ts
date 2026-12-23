@@ -3,10 +3,6 @@ import type * as DCommon from "@scripts/common";
 import type * as DDataStructure from "@scripts/dataStructure";
 import type * as DObject from "@scripts/object";
 import { type ExtractByTagValue, type GetTagValue, objectTagKind, type ShapeTaggedObjectStructure, TaggedObjectStructure, type ObjectTag } from "./base";
-import * as DString from "@scripts/string";
-import * as DArray from "@scripts/array";
-import { type createKind } from "../kind";
-import * as DEither from "@scripts/either";
 
 export function getTagValue<
 	GenericObjectTag extends ObjectTag,
@@ -63,121 +59,6 @@ export function hasTagValue(
 	return Array.isArray(value)
 		? value.includes(tagValue)
 		: tagValue === value;
-}
-
-type ObjectTagGroupKindHandler = ReturnType<
-	typeof createKind<
-		"object-tag-group",
-		{
-			name: string;
-			properties: object;
-		}
-	>
->;
-
-export interface ObjectTagGroup<
-	GenericName extends string = string,
-	GenericProperties extends object = {},
-> extends DKind.Kind<
-		ObjectTagGroupKindHandler,
-		{
-			name: GenericName;
-			properties: GenericProperties;
-		}
-	> {
-
-}
-
-type ObjectTagGroupInput = ObjectTagGroup | readonly ObjectTagGroupInput[];
-
-type ComputeGroupTag<
-	GenericGroups extends readonly ObjectTagGroupInput[],
-	GenericSeenNames extends string = never,
-> = GenericGroups extends readonly []
-	? ""
-	: GenericGroups extends readonly [
-		infer InferredFirst extends ObjectTagGroupInput,
-		...infer InferredRest extends readonly ObjectTagGroupInput[],
-	]
-		? InferredFirst extends readonly ObjectTagGroupInput[]
-			? ComputeGroupTag<readonly [...InferredFirst, ...InferredRest], GenericSeenNames>
-			: InferredFirst extends ObjectTagGroup
-				? DKind.GetValue<ObjectTagGroupKindHandler, InferredFirst>["name"] extends GenericSeenNames
-					? ComputeGroupTag<InferredRest, GenericSeenNames>
-					: `[${DKind.GetValue<ObjectTagGroupKindHandler, InferredFirst>["name"]}]${ComputeGroupTag<
-						InferredRest,
-						GenericSeenNames | DKind.GetValue<ObjectTagGroupKindHandler, InferredFirst>["name"]
-					>}`
-				: never
-		: never;
-
-type ComputeGroupShape<
-	GenericGroup extends ObjectTagGroupInput,
-> = GenericGroup extends ObjectTagGroup
-	? DKind.GetValue<ObjectTagGroupKindHandler, GenericGroup>["properties"]
-	: GenericGroup extends readonly []
-		? unknown
-		: GenericGroup extends readonly [
-			infer InferredFirst extends ObjectTagGroupInput,
-			...infer InferredRest extends readonly ObjectTagGroupInput[],
-		]
-			? ComputeGroupShape<InferredFirst> & ComputeGroupShape<InferredRest>
-			: never;
-
-export type ObjectTagWithGroup<
-	GenericValue extends string = string,
-	GenericGroup extends ObjectTagGroupInput = ObjectTagGroup,
-> = (
-	& ObjectTag<`${ComputeGroupTag<DArray.Coalescing<GenericGroup>>}${GenericValue}`>
-	& DCommon.UnionToIntersection<ComputeGroupShape<GenericGroup>>
-);
-
-type ExtractTagGroups<
-	GenericTagValue extends string,
-> = string extends GenericTagValue
-	? never
-	: GenericTagValue extends `${string}[${infer InferredGroup}]${infer InferredRest}`
-		? InferredGroup | ExtractTagGroups<InferredRest>
-		: never;
-
-export function hasTagGroup<
-	GenericInput extends ObjectTag,
-	GenericGroup extends ExtractTagGroups<GetTagValue<GenericInput>>,
->(
-	group: DCommon.MaybeArray<GenericGroup>,
-): (input: GenericInput) => input is Extract<
-	GenericInput,
-	ObjectTag<`${string}[${GenericGroup}]${string}`>
->;
-
-export function hasTagGroup<
-	GenericInput extends ObjectTag,
-	GenericGroup extends ExtractTagGroups<GetTagValue<GenericInput>>,
->(
-	input: GenericInput,
-	group: DCommon.MaybeArray<GenericGroup>,
-): input is Extract<
-	GenericInput,
-	ObjectTag<`${string}[${GenericGroup}]${string}`>
->;
-
-export function hasTagGroup(
-	...args:
-		| [group: DCommon.MaybeArray<string>]
-		| [input: ObjectTag, group: DCommon.MaybeArray<string>]
-): any {
-	if (args.length === 1) {
-		const [group] = args;
-
-		return (input: ObjectTag) => hasTagGroup(input, group as never);
-	}
-
-	const [input, group] = args;
-	const tagValue = getTagValue(input);
-
-	return DArray.is(group)
-		? DArray.some(group, (value) => DString.includes(tagValue, `[${value}]`))
-		: DString.includes(tagValue, `[${group}]`);
 }
 
 export function taggedObject<
