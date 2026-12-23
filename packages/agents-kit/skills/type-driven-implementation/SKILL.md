@@ -17,14 +17,65 @@ Si le chemin du routeur manque, le retrouver depuis le projet consommateur :
 node --input-type=module -e 'import { fileURLToPath } from "node:url"; console.log(fileURLToPath(import.meta.resolve("@duplojs/agents-kit/docs/concepts.llms.md")))'
 ```
 
-## Satisfaire les contrats du domaine
+## Partir du domaine
 
-Le domaine définit les règles et transitions ; l'application satisfait ses demandes avec des ports, réalisés par l'infrastructure. Pour modifier ces règles, utiliser `duplojs-type-driven-modeling`. Appliquer les étapes correspondant aux couches concernées.
+**L'implémentation se plie au domaine.** L'application et l'infrastructure réalisent ses contrats ; leurs contraintes techniques ne déterminent ni ses règles ni sa réalisation. Conserver le domaine intact pour raccorder ces couches. Une évolution métier relève de `duplojs-type-driven-modeling` ; un contrat métier manquant ou contradictoire demande une clarification.
 
-1. **Lire le contrat.** Partir de l'opération ou du port concerné, puis examiner ses préconditions et les opérations qui établissent ses garanties. Pour un agrégat, lire aussi les faits appelés. Avant de répartir les responsabilités, lire `docs/concepts/05-type-driven-design/01-architecture/10-boundaries.md`.
-2. **Déclarer les ports.** Rechercher le repository du domaine correspondant et en hériter, même si le use case n'en utilise qu'une partie. Pour la sauvegarde, exiger un fait et conserver le type précis reçu. Lire `docs/concepts/05-type-driven-design/03-applications/20-ports.md` avant cette déclaration ; les refus techniques s'ajoutent via `AddAdditionalResultOnMethods`, sans modifier le domaine ni recopier ses méthodes.
-3. **Raccorder le use case.** Déclarer ses dépendances avec Reader et satisfaire chaque demande du workflow avec les ports. Lire `docs/concepts/05-type-driven-design/03-applications/10-use-case.md` pour les préconditions, les commits, résolutions et itérations, ainsi que les garanties transactionnelles requises par le contrat. Conserver les décisions métier dans l'agrégat et propager les refus qui arrêtent l'exécution.
-4. **Réaliser les adaptateurs.** Lire `docs/concepts/05-type-driven-design/04-infrastructure/10-implementation.md`. Établir réellement les garanties annoncées : appeler les qualifications du domaine pour obtenir les flags, puis ajouter les évidences après les vérifications correspondantes. Implémenter les résultats étendus avec `withAdditionalResult` et préserver les génériques du port.
-5. **Assembler les dépendances.** Résoudre les Readers dans l'infrastructure selon cette même page, puis exposer les use cases aux points d'entrée. Pour un Resolver existant, consulter `docs/API/010-lang/10-invocation/10-resolver.ts`. Les lectures passent par les repositories ; le stockage concret reste dans leurs adaptateurs.
+Partir de l'opération ou du port concerné : lire ses préconditions, les opérations qui établissent ses garanties et, pour un agrégat, les faits appelés. Étendre cette lecture seulement si une garantie ou une responsabilité reste inexpliquée.
 
-Vérifier le typage et les contrôles du projet sur les contrats réalisés, la propagation des refus et l'ordre des effets. Une règle métier manquante ou contradictoire appelle une clarification, sans affaiblir les garanties pour faire compiler le raccordement.
+| Intervention | Ressource à lire |
+| --- | --- |
+| Répartir les responsabilités et les dépendances | `docs/concepts/05-type-driven-design/01-architecture/10-boundaries.md` |
+| Déclarer ou étendre un port | `docs/concepts/05-type-driven-design/03-applications/20-ports.md` |
+| Raccorder un use case ou encadrer son exécution | `docs/concepts/05-type-driven-design/03-applications/10-use-case.md` |
+| Réaliser un adaptateur | `docs/concepts/05-type-driven-design/04-infrastructure/10-implementation.md` |
+| Préparer un service ou une ressource technique | `docs/concepts/05-type-driven-design/04-infrastructure/20-providers.md` |
+| Adapter les absences, refus et exceptions d'une dépendance | `docs/concepts/01-fundamental/03-either/50-external-results.ts` |
+
+## Respecter les couches
+
+Les imports entre couches suivent ces dépendances :
+
+| Couche | Couches qu'elle peut importer |
+| --- | --- |
+| Domaine | Domaine uniquement |
+| Application | Application et domaine |
+| Infrastructure | Infrastructure, application et domaine |
+
+Hors du domaine, utiliser ses types et ses structures pour typer, valider et hydrater les données. Les appels de comportement métier passent par ses qualifications et refinements pour établir les préconditions, puis par ses agrégats dans les use cases pour conduire les transitions. Les fonctions de faits et de flags ainsi que les opérations de construction ou de mise à jour d'entités restent internes au domaine ; les autres couches consomment les valeurs qu'il produit.
+
+Un point d'entrée peut lire par un repository et qualifier les données. Une lecture seule ne demande pas de use case de relais. Pour conduire un cycle de vie ou des effets métier, appeler un use case, qui appelle l'agrégat.
+
+## Définir les ports applicatifs
+
+**Hériter du repository correspondant.** Tout port représentant un repository du domaine l'étend, même si le use case n'en utilise qu'une partie. Conserver ainsi ses signatures, génériques, résultats, évidences et fonctions signées. Un port autonome décrit une capacité applicative sans repository métier correspondant.
+
+**Prévoir les refus techniques dans le port.** Identifier les échecs prévisibles de chaque méthode et les représenter par des résultats `Either` explicites, indépendants d'une technologie. Lorsqu'une méthode héritée demande ces issues supplémentaires, faire étendre au port `DInvocation.AddAdditionalResultOnMethods<Repository, ResultsByMethod>`. Le domaine conserve son contrat ; l'application traite ou propage les résultats ajoutés jusqu'au consommateur. Consulter `docs/API/010-lang/10-invocation/10-additionalResult.ts` pour cette extension.
+
+Pour sauvegarder une entité transmise par un commit, exiger son fait et restituer le type générique précis reçu, avec ses garanties. Associer l'interface du port à une constante de même nom créée avec `DInvocation.createPort`.
+
+## Raccorder les use cases
+
+Déclarer les dépendances avec `DInvocation.createReader`, séparément des paramètres métier. La signature du use case détermine les préconditions à préparer ou à recevoir déjà établies. Appeler l'agrégat et satisfaire chaque `commit`, `resolve` et `iterate` avec les ports via `DInvocation.consumeWorkflow`. Les décisions et transitions restent celles du domaine.
+
+Sélectionner les issues qui permettent de poursuivre et propager les refus qui arrêtent l'exécution. Un `Left` arrête la consommation sans annuler les effets déjà exécutés ; la concurrence ne crée pas de transaction. Réaliser les garanties transactionnelles exigées avec les ports et adaptateurs concernés, en incluant toute la consommation du workflow. Effectuer les lectures de préconditions dans ce contexte ou rétablir leurs garanties à l'écriture. Prévoir le rollback sur `Left` comme sur exception ; les effets externes demandent leur propre coordination.
+
+## Réaliser l'infrastructure
+
+Avant d'implémenter une partie de l'infrastructure, rechercher les skills disponibles pour la technologie ou la responsabilité concernée et appliquer ceux qui sont pertinents.
+
+**Consommer chaque service à travers un Provider.** Déclarer ce Provider dans `infrastructure/providers/` avant d'utiliser le service. C'est un adaptateur spécialisé dans sa consommation technique : il encapsule le client et expose uniquement les fonctions réellement utilisées. Il organise l'accès au service ; les décisions et garanties métier relèvent des contrats du domaine.
+
+Les adaptateurs de repositories utilisent ces Providers pour réaliser les ports avec `createImplementation`. Lire et hydrater les données, appeler les qualifications du domaine pour obtenir les flags, puis ajouter les évidences après les vérifications correspondantes. Chaque garantie annoncée doit être effectivement établie.
+
+Implémenter les méthodes aux résultats étendus avec `DInvocation.withAdditionalResult`. Ce helper restitue le contrat public par assertion : préserver réellement les relations génériques promises, notamment le type précis d'une entité reçue.
+
+## Faire circuler les erreurs
+
+Les fonctions réutilisables retournent les refus prévisibles sous forme d'`Either`. Les défaillances imprévues déjà levées par le runtime ou une dépendance remontent implicitement ; adapter en résultat les exceptions correspondant à un refus prévisible selon le concept indiqué plus haut.
+
+Réserver l'ajout d'un `throw` ou l'usage d'un helper `OrThrow` à la consommation finale, uniquement sur demande explicite de l'utilisateur. Cette consommation clôt le traitement et n'est pas réutilisée par un autre traitement applicatif ; le framework peut encore l'invoquer et gérer ses exceptions. Cette possibilité reste facultative.
+
+## Vérifier la modification
+
+Lancer le typage et les contrôles prévus par le projet. Vérifier les garanties réalisées, les résultats techniques ajoutés, leur propagation et l'ordre des effets. Corriger les erreurs liées à la modification dans l'application et l'infrastructure en conservant les contrats du domaine ; signaler séparément les erreurs sans rapport.
