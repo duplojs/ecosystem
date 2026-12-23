@@ -1,6 +1,8 @@
-import type * as DCommon from "@scripts/common";
+import * as DCommon from "@scripts/common";
 import * as DDataStructure from "@scripts/dataStructure";
 import * as DModeling from "@scripts/modeling";
+import * as DEither from "@scripts/either";
+import type * as DString from "@scripts/string";
 
 describe("createEntityNamespace", () => {
 	it("creates consistently prefixed modeling helpers", () => {
@@ -25,5 +27,92 @@ describe("createEntityNamespace", () => {
 		expect(namespace.name).toBe("User");
 		expect(name.name).toBe("UserName");
 		expect(entity.name).toBe("User");
+	});
+
+	it("infers a tagged object with the entity prefix from its shape", () => {
+		const namespace = DModeling.createEntityNamespace("User");
+		const structure = namespace.createTaggedObject("Created", {
+			name: DDataStructure.string(),
+		});
+		const value = structure.new({ name: "Jane" });
+
+		type _CheckStructure = DCommon.ExpectType<
+			typeof structure,
+			DModeling.TaggedObjectStructure<
+				DModeling.ObjectTag<"UserCreated"> & { readonly name: string }
+			>,
+			"strict"
+		>;
+
+		expect(structure.name).toBe("UserCreated");
+		expect(DModeling.getTagValue(value)).toBe("UserCreated");
+		expect(structure.check(value)).toStrictEqual(DEither.right("check-success", value));
+	});
+
+	it("creates a tagged object from a declared type in both forms", () => {
+		interface UserCreated extends DModeling.ObjectTag<"UserCreated"> {
+			readonly name: string & DString.MinCharacters<3>;
+			readonly score: number | string;
+		}
+		const namespace = DModeling.createEntityNamespace("User");
+		const shape = {
+			name: DDataStructure.string([DDataStructure.minCharacters(3)]),
+			score: DDataStructure.union([DDataStructure.number(), DDataStructure.string()]),
+		};
+		const direct = namespace.createTaggedObject<UserCreated>("Created", shape);
+		const curried = DCommon.pipe(
+			shape,
+			namespace.createTaggedObject<UserCreated>("Created"),
+		);
+		const value = curried.new({
+			name: DCommon.infer("Jane"),
+			score: 12,
+		});
+
+		type _CheckDirect = DCommon.ExpectType<
+			typeof direct,
+			DModeling.TaggedObjectStructure<UserCreated>,
+			"strict"
+		>;
+		type _CheckCurried = DCommon.ExpectType<
+			typeof curried,
+			DModeling.TaggedObjectStructure<UserCreated>,
+			"strict"
+		>;
+
+		expect(direct.name).toBe("UserCreated");
+		expect(curried.name).toBe("UserCreated");
+		expect(DModeling.getTagValue(value)).toBe("UserCreated");
+		expect(direct.check(value)).toStrictEqual(DEither.right("check-success", value));
+		expect(curried.check(value)).toStrictEqual(DEither.right("check-success", value));
+
+		// @ts-expect-error The suffix must match the declared tag.
+		namespace.createTaggedObject<UserCreated>("Updated");
+		// @ts-expect-error The entity prefix is added by the namespace.
+		namespace.createTaggedObject<UserCreated>("UserCreated");
+		// @ts-expect-error The declared tag must belong to this entity namespace.
+		namespace.createTaggedObject<DModeling.ObjectTag<"AccountCreated">>("Created");
+
+		const create = namespace.createTaggedObject<UserCreated>("Created");
+		const extraShape = {
+			...shape,
+			active: DDataStructure.boolean(),
+		};
+		const narrowerShape = {
+			...shape,
+			score: DDataStructure.number(),
+		};
+		const unconstrainedShape = {
+			...shape,
+			name: DDataStructure.string(),
+		};
+		// @ts-expect-error The score property is required.
+		create({ name: shape.name });
+		// @ts-expect-error Extra properties are rejected.
+		create(extraShape);
+		// @ts-expect-error A narrower score does not match the declared shape.
+		create(narrowerShape);
+		// @ts-expect-error The name constraint is required.
+		create(unconstrainedShape);
 	});
 });
