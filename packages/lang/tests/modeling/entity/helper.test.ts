@@ -1,8 +1,66 @@
 import * as DDataStructure from "@scripts/dataStructure";
 import * as DEither from "@scripts/either";
 import * as DModeling from "@scripts/modeling";
-import type * as DCommon from "@scripts/common";
+import * as DCommon from "@scripts/common";
 import type * as DString from "@scripts/string";
+
+describe("hasEntityName", () => {
+	const user = DModeling.createEntity("User", () => ({})).new({});
+	const address = DModeling.createEntity("Address", () => ({})).new({});
+
+	it("checks one or several names and rejects values that are not entities", () => {
+		expect(DModeling.hasEntityName(user, "User")).toBe(true);
+		expect(DModeling.hasEntityName(user, "Address" as never)).toBe(false);
+		expect(DModeling.hasEntityName(user, ["Address", "User"] as never)).toBe(true);
+		expect(DModeling.hasEntityName(user, ["Address"] as never)).toBe(false);
+		expect(DModeling.hasEntityName(user, [])).toBe(false);
+		expect(DModeling.hasEntityName({}, "User" as never)).toBe(false);
+		expect(DModeling.hasEntityName(null, "User" as never)).toBe(false);
+	});
+
+	it("narrows an entity union in both branches", () => {
+		const input = user as typeof user | typeof address;
+
+		if (DModeling.hasEntityName(input, "User")) {
+			type _CheckInput = DCommon.ExpectType<
+				typeof input,
+				typeof user,
+				"strict"
+			>;
+
+			expect(input).toBe(user);
+		} else {
+			type _CheckInput = DCommon.ExpectType<
+				typeof input,
+				typeof address,
+				"strict"
+			>;
+		}
+
+		// @ts-expect-error The name must belong to an entity in the input union.
+		DModeling.hasEntityName(input, "Order");
+	});
+
+	it("narrows an entity union with a curried predicate in a pipe", () => {
+		const input = user as typeof user | typeof address;
+		const result = DCommon.pipe(
+			input,
+			DCommon.when(
+				DModeling.hasEntityName(["User"]),
+				(value) => {
+					type _CheckValue = DCommon.ExpectType<
+						typeof value,
+						typeof user,
+						"strict"
+					>;
+					return "matched" as const;
+				},
+			),
+		);
+
+		expect(result).toBe("matched");
+	});
+});
 
 describe("createEntity", () => {
 	it("creates an entity composed of new types", () => {
