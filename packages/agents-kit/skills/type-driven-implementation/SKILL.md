@@ -17,11 +17,7 @@ Si le chemin du routeur manque, le retrouver depuis le projet consommateur :
 node --input-type=module -e 'import { fileURLToPath } from "node:url"; console.log(fileURLToPath(import.meta.resolve("@duplojs/agents-kit/docs/concepts.llms.md")))'
 ```
 
-## Partir du domaine
-
-**L'implémentation se plie au domaine.** L'application et l'infrastructure réalisent ses contrats ; leurs contraintes techniques ne déterminent ni ses règles ni sa réalisation. Conserver le domaine intact pour raccorder ces couches. Une évolution métier relève de `duplojs-type-driven-modeling` ; un contrat métier manquant ou contradictoire demande une clarification.
-
-Partir de l'opération ou du port concerné : lire ses préconditions, les opérations qui établissent ses garanties et, pour un agrégat, les faits appelés. Étendre cette lecture seulement si une garantie ou une responsabilité reste inexpliquée.
+## Références
 
 | Intervention | Ressource à lire |
 | --- | --- |
@@ -29,8 +25,16 @@ Partir de l'opération ou du port concerné : lire ses préconditions, les opér
 | Déclarer ou étendre un port | `docs/concepts/05-type-driven-design/03-applications/20-ports.md` |
 | Raccorder un use case ou encadrer son exécution | `docs/concepts/05-type-driven-design/03-applications/10-use-case.md` |
 | Réaliser un adaptateur | `docs/concepts/05-type-driven-design/04-infrastructure/10-implementation.md` |
+| Satisfaire un contrat exigeant un flag ou un fait | `docs/concepts/05-type-driven-design/02-domains/10-entities.md` |
+| Satisfaire un contrat exigeant une évidence | `docs/concepts/01-fundamental/06-modeling/50-evidence.ts` |
 | Préparer un service ou une ressource technique | `docs/concepts/05-type-driven-design/04-infrastructure/20-providers.md` |
 | Adapter les absences, refus et exceptions d'une dépendance | `docs/concepts/01-fundamental/03-either/50-external-results.ts` |
+
+## Partir du domaine
+
+**L'implémentation se plie au domaine.** L'application et l'infrastructure réalisent ses contrats ; leurs contraintes techniques ne déterminent ni ses règles ni sa réalisation. Conserver le domaine intact pour raccorder ces couches. Une évolution métier relève de `duplojs-type-driven-modeling` ; un contrat métier manquant ou contradictoire demande une clarification.
+
+Partir de l'opération ou du port concerné : lire ses préconditions, les opérations qui établissent ses garanties et, pour un agrégat, les faits appelés. Étendre cette lecture seulement si une garantie ou une responsabilité reste inexpliquée. Appliquer `duplojs-fundamental` pour les traitements TypeScript, y compris les collections et flux des adaptateurs.
 
 ## Respecter les couches
 
@@ -42,7 +46,7 @@ Les imports entre couches suivent ces dépendances :
 | Application | Application et domaine |
 | Infrastructure | Infrastructure, application et domaine |
 
-Hors du domaine, utiliser ses types et ses structures pour typer, valider et hydrater les données. Les appels de comportement métier passent par ses qualifications et refinements pour établir les préconditions, puis par ses agrégats dans les use cases pour conduire les transitions. Les fonctions de faits et de flags ainsi que les opérations de construction ou de mise à jour d'entités restent internes au domaine ; les autres couches consomment les valeurs qu'il produit.
+Hors du domaine, utiliser ses types et ses structures pour typer, valider et hydrater les données. Les appels de comportement métier passent par ses qualifications et refinements pour établir les préconditions, puis par ses agrégats dans les use cases pour conduire les transitions. **Dans l'application et l'infrastructure, il est interdit d'appeler `Flag.append`, même curifié ou passé à `pipe`.** Appeler la qualification du domaine et sélectionner son résultat ; un filtre de stockage ne la remplace pas. Les appels de faits, `Entity.new` et `Entity.update` restent également internes au domaine.
 
 Un point d'entrée peut lire par un repository et qualifier les données. Une lecture seule ne demande pas de use case de relais. Pour conduire un cycle de vie ou des effets métier, appeler un use case, qui appelle l'agrégat.
 
@@ -52,7 +56,7 @@ Un point d'entrée peut lire par un repository et qualifier les données. Une le
 
 **Prévoir les refus techniques dans le port.** Identifier les échecs prévisibles de chaque méthode et les représenter par des résultats `Either` explicites, indépendants d'une technologie. Lorsqu'une méthode héritée demande ces issues supplémentaires, faire étendre au port `DInvocation.AddAdditionalResultOnMethods<Repository, ResultsByMethod>`. Le domaine conserve son contrat ; l'application traite ou propage les résultats ajoutés jusqu'au consommateur. Consulter `docs/API/010-lang/10-invocation/10-additionalResult.ts` pour cette extension.
 
-Pour sauvegarder une entité transmise par un commit, exiger son fait et restituer le type générique précis reçu, avec ses garanties. Associer l'interface du port à une constante de même nom créée avec `DInvocation.createPort`.
+Pour sauvegarder une entité transmise par un commit, contraindre le générique à l'intersection de l'entité et de son union de faits, puis restituer le type précis reçu avec ses garanties. Une entité seule ne suffit pas. Associer l'interface du port à une constante de même nom créée avec `DInvocation.createPort`.
 
 ## Raccorder les use cases
 
@@ -66,7 +70,7 @@ Avant d'implémenter une partie de l'infrastructure, rechercher les skills dispo
 
 **Consommer chaque service à travers un Provider.** Déclarer ce Provider dans `infrastructure/providers/` avant d'utiliser le service. C'est un adaptateur spécialisé dans sa consommation technique : il encapsule le client et expose uniquement les fonctions réellement utilisées. Il organise l'accès au service ; les décisions et garanties métier relèvent des contrats du domaine.
 
-Les adaptateurs de repositories utilisent ces Providers pour réaliser les ports avec `createImplementation`. Lire et hydrater les données, appeler les qualifications du domaine pour obtenir les flags, puis ajouter les évidences après les vérifications correspondantes. Chaque garantie annoncée doit être effectivement établie.
+Les adaptateurs de repositories utilisent ces Providers pour réaliser les ports avec `createImplementation`. Lire et hydrater les données, puis obtenir les qualifications exigées auprès du domaine. **Ajouter uniquement les évidences exigées par le contrat métier réalisé**, après les lectures ou vérifications qui établissent leurs garanties. Ne pas inventer de preuve supplémentaire pour faire compiler l'implémentation.
 
 Implémenter les méthodes aux résultats étendus avec `DInvocation.withAdditionalResult`. Ce helper restitue le contrat public par assertion : préserver réellement les relations génériques promises, notamment le type précis d'une entité reçue.
 

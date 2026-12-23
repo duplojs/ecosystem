@@ -41,7 +41,7 @@ Ces choix sont des recommandations de conception à vérifier avec les modèles 
 
 ## Introduction commune aux skills installables
 
-Commencer chaque `SKILL.md` distribué, juste après son titre principal, par une section `Trouver les concepts`. Reproduire les deux paragraphes suivants à l'identique dans tous les skills installables ; lors d'une modification de ce texte commun, la reporter dans chacun d'eux :
+Commencer chaque `SKILL.md` distribué, juste après son titre principal, par une section `Trouver les concepts`. Cette introduction doit apparaître avant tout tableau de ressources ou explication propre au skill. Reproduire les deux paragraphes suivants à l'identique dans tous les skills installables ; lors d'une modification de ce texte commun, la reporter dans chacun d'eux :
 
 > Appliquer la démarche du skill et lire les ressources indiquées lorsque leur condition est rencontrée. Pour rechercher un concept ou un mécanisme non couvert, consulter `docs/concepts.llms.md` du package `@duplojs/agents-kit`.
 >
@@ -55,7 +55,7 @@ Si le chemin du routeur manque, le retrouver depuis le projet consommateur :
 node --input-type=module -e 'import { fileURLToPath } from "node:url"; console.log(fileURLToPath(import.meta.resolve("@duplojs/agents-kit/docs/concepts.llms.md")))'
 ```
 
-Placer les orientations propres au domaine dans les sections suivantes. Les consignes propres au monorepo, notamment la consultation des sources avant le premier build, restent dans les ressources internes de contribution.
+Faire suivre ce bloc introductif complet, solution de repli comprise, d'une section `Références` contenant le tableau des ressources à lire selon la tâche. Placer ensuite la démarche et les orientations propres au domaine, sans répéter ce tableau. Conserver cet ordre lors des créations comme des modifications. Les consignes propres au monorepo, notamment la consultation des sources avant le premier build, restent dans les ressources internes de contribution.
 
 ## Conserver les exemples dans des fichiers TypeScript
 

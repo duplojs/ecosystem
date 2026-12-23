@@ -17,11 +17,7 @@ Si le chemin du routeur manque, le retrouver depuis le projet consommateur :
 node --input-type=module -e 'import { fileURLToPath } from "node:url"; console.log(fileURLToPath(import.meta.resolve("@duplojs/agents-kit/docs/concepts.llms.md")))'
 ```
 
-## Faire évoluer le contrat métier
-
-TDD désigne ici le Type-Driven Design. Ce skill concerne le domaine ; l'implémentation des ports, use cases et adaptateurs relève de `duplojs-type-driven-implementation`.
-
-Partir de l'opération concernée : lire son contrat, l'agrégat et les faits appelés, puis les opérations qui établissent ses préconditions. Étendre cette lecture seulement si une garantie ou une responsabilité reste inexpliquée.
+## Références
 
 | Intervention | Ressource à lire |
 | --- | --- |
@@ -33,6 +29,12 @@ Partir de l'opération concernée : lire son contrat, l'agrégat et les faits ap
 | Contrainte personnalisée | `docs/concepts/01-fundamental/01-constraint/40-custom-constraint.ts` et `docs/concepts/01-fundamental/04-data-structure/20-constraint.ts` |
 | Contrat exigeant une évidence | `docs/concepts/01-fundamental/06-modeling/50-evidence.ts` et `docs/API/010-lang/10-invocation/10-evidence.ts` |
 | Contrat exigeant SignedFunction | `docs/concepts/01-fundamental/06-modeling/60-signed-function.ts` |
+
+## Faire évoluer le contrat métier
+
+TDD désigne ici le Type-Driven Design. Ce skill concerne le domaine ; l'implémentation des ports, use cases et adaptateurs relève de `duplojs-type-driven-implementation`.
+
+Partir de l'opération concernée : lire son contrat, l'agrégat et les faits appelés, puis les opérations qui établissent ses préconditions. Étendre cette lecture seulement si une garantie ou une responsabilité reste inexpliquée.
 
 ## Choisir la garantie
 
