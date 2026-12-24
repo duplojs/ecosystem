@@ -267,6 +267,10 @@ Identité transportable, distinction des formes d’un objet et hydratation des 
 
 États, préconditions et transitions métier représentés par des Flag et des Fact.
  
+### [Groupes de TaggedObject.](concepts/01-fundamental/06-modeling/40-tagged-object-group.ts)
+
+Partager des appartenances et composer des propriétés distinctes sur un même TaggedObject.
+ 
 ### [Preuves de provenance d’une donnée.](concepts/01-fundamental/06-modeling/50-evidence.ts)
 
 Attester dans les types la provenance d’une donnée et exiger cette garantie dans une opération.

@@ -1,13 +1,12 @@
 /**
  * @title DModeling — TaggedObject
  *
- * Représenter des objets identifiables, leurs propriétés et leurs appartenances à des groupes.
+ * Représenter des objets identifiables et leurs propriétés.
  */
 import * as DModeling from "@duplojs/lang/modeling";
 import * as DDataStructure from "@duplojs/lang/dataStructure";
 import * as DCommon from "@duplojs/lang/common";
 import * as DPattern from "@duplojs/lang/pattern";
-import * as DArray from "@duplojs/lang/array";
 import type * as DString from "@duplojs/lang/string";
 import type * as DEither from "@duplojs/lang/either";
 
@@ -28,6 +27,23 @@ type _CheckHeadingNode = DCommon.ExpectType<
 		readonly title: string & DString.MinCharacters<2>;
 		readonly anchor: string;
 	},
+	"strict"
+>;
+
+interface Profile extends DModeling.ObjectTag<"Profile"> {
+	readonly name: string;
+	readonly age: number;
+}
+
+// La forme curried fixe le contrat existant avant d'inférer la shape de la structure.
+// L'appel reste direct et ne constitue pas une étape de pipe.
+const ProfileStructure = DModeling.createTaggedObject<Profile>("Profile")({
+	name: DDataStructure.string(),
+	age: DDataStructure.number(),
+});
+type _CheckProfileStructure = DCommon.ExpectType<
+	DDataStructure.StructureValue<typeof ProfileStructure>,
+	Profile,
 	"strict"
 >;
 
@@ -169,99 +185,5 @@ type _CheckAsyncMapped = DCommon.ExpectType<
 type _CheckAsyncDecoded = DCommon.ExpectType<
 	typeof asyncDecoded,
 	typeof asyncMapped,
-	"strict"
->;
-
-/*
-Les groupes permettent de reconnaître des appartenances communes à plusieurs
-objets, tout en conservant leur tag identifiable. Chaque groupe peut aussi exiger
-des propriétés partagées. Un objet peut appartenir à plusieurs groupes indépendants :
-ici les événements sont regroupés à la fois par sujet et par opération.
-*/
-interface UserGroup extends DModeling.ObjectTagGroup<"user", { readonly userId: string }> {}
-interface OrderGroup extends DModeling.ObjectTagGroup<"order", { readonly orderId: string }> {}
-interface CreatedGroup extends DModeling.ObjectTagGroup<"created"> {}
-interface DeletedGroup extends DModeling.ObjectTagGroup<"deleted"> {}
-interface UserCreated extends DModeling.ObjectTagWithGroup<"event", readonly [UserGroup, CreatedGroup]> {}
-interface UserDeleted extends DModeling.ObjectTagWithGroup<"event", readonly [UserGroup, DeletedGroup]> {}
-interface OrderCreated extends DModeling.ObjectTagWithGroup<"event", readonly [OrderGroup, CreatedGroup]> {}
-type Event = UserCreated | UserDeleted | OrderCreated;
-
-// Les noms des groupes composent le tag dans l'ordre déclaré. taggedObject et la
-// fabrique ajoutent le tag à des propriétés déjà typées, sans validation runtime.
-const userCreated = DModeling.taggedObject<UserCreated>("[user][created]event", { userId: "u1" });
-const makeOrderCreated = DModeling.createTaggedObjectFactory<OrderCreated>("[order][created]event");
-const orderCreated = makeOrderCreated({ orderId: "o1" });
-type _CheckUserCreated = DCommon.ExpectType<
-	typeof userCreated,
-	UserCreated,
-	"strict"
->;
-type _CheckOrderCreated = DCommon.ExpectType<
-	typeof orderCreated,
-	OrderCreated,
-	"strict"
->;
-// @ts-expect-error Le groupe user exige la propriété userId.
-DModeling.taggedObject<UserCreated>("[user][created]event", {});
-
-// On peut aussi lier une structure à un type groupé existant pour valider sa shape.
-const UserCreatedStructure = DModeling.createTaggedObject<UserCreated>("[user][created]event")({
-	userId: DDataStructure.string(),
-});
-const validatedEvent = UserCreatedStructure.map({ userId: "u1" });
-type _CheckValidatedEvent = DCommon.ExpectType<
-	typeof validatedEvent,
-	| DEither.Right<"map-success", UserCreated>
-	| DEither.Left<"async-error", DDataStructure.ErrorPromise>
-	| DEither.Left<"map-error", DDataStructure.Error>,
-	"strict"
->;
-
-// Un même ensemble peut être sélectionné par sujet ou par opération. Un tableau
-// de groupes signifie « au moins un de ces groupes », pas leur intersection.
-declare const event: Event;
-if (DModeling.hasTagGroup(event, "user")) {
-	type _CheckUserEvent = DCommon.ExpectType<
-		typeof event,
-		UserCreated | UserDeleted,
-		"strict"
-	>;
-	const userId = event.userId;
-	type _CheckUserId = DCommon.ExpectType<
-		typeof userId,
-		string,
-		"strict"
-	>;
-}
-declare const events: readonly Event[];
-const creations = DCommon.pipe(
-	events,
-	DArray.filter(DModeling.hasTagGroup("created")),
-);
-type _CheckCreations = DCommon.ExpectType<
-	typeof creations,
-	readonly (UserCreated | OrderCreated)[],
-	"strict"
->;
-const selectedEvents = DCommon.pipe(
-	events,
-	DArray.filter(DModeling.hasTagGroup(["order", "deleted"])),
-);
-type _CheckSelectedEvents = DCommon.ExpectType<
-	typeof selectedEvents,
-	readonly (UserDeleted | OrderCreated)[],
-	"strict"
->;
-
-// Pour exiger les deux critères, les filtres se composent successivement.
-const userCreations = DCommon.pipe(
-	events,
-	DArray.filter(DModeling.hasTagGroup("user")),
-	DArray.filter(DModeling.hasTagGroup("created")),
-);
-type _CheckUserCreations = DCommon.ExpectType<
-	typeof userCreations,
-	readonly UserCreated[],
 	"strict"
 >;

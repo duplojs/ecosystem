@@ -209,3 +209,7 @@ Configurations et règles ESLint partagées pour les projets TypeScript et Vue, 
 # [@duplojs/agents-kit](API/100-agents-kit/index.llms.md)
 
 Skills et documentation destinés aux agents travaillant avec DuploJS, accompagnés de commandes pour installer les skills et préparer les instructions d'un projet.
+
+# [@duplojs/create](API/110-create/index.llms.md)
+
+CLI destiné à créer le template de base d'un projet TypeScript utilisant DuploJS et son écosystème.

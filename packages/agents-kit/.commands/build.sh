@@ -57,4 +57,6 @@ pnpm run llms generate-summary --input docs/API/060-playwright/30-assertions --o
 
 pnpm run llms generate-summary --input docs/API/100-agents-kit --output docs/API/100-agents-kit/index.llms.md --ignore '*.llms.md'
 
+pnpm run llms generate-summary --input docs/API/110-create --output docs/API/110-create/index.llms.md --ignore '*.llms.md'
+
 pnpm run llms generate-table-of-content --input docs/API --output docs/API.llms.md

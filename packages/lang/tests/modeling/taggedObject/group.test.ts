@@ -95,14 +95,11 @@ describe("tagged object groups", () => {
 			]> {}
 
 			const name: Pending["name"] = DCommon.infer("Jane");
-			const result = DCommon.pipe(
-				{
-					id: 1 as const,
-					name,
-					accountId: 2,
-				},
-				DModeling.createTaggedObjectFactory<Pending>("[user][account][creation]pending"),
-			);
+			const result = DModeling.createTaggedObjectFactory<Pending>("[user][account][creation]pending")({
+				id: 1 as const,
+				name,
+				accountId: 2,
+			});
 
 			expect(result).toStrictEqual({
 				id: 1,
@@ -529,10 +526,7 @@ describe("tagged object groups", () => {
 				score: DDataStructure.union([DDataStructure.number(), DDataStructure.string()]),
 				active: DDataStructure.optional(DDataStructure.boolean()),
 			};
-			const group = DCommon.pipe(
-				shape,
-				DModeling.createObjectTagGroup<UserGroup>("user"),
-			);
+			const group = DModeling.createObjectTagGroup<UserGroup>("user")(shape);
 
 			type _CheckGroup = DCommon.ExpectType<
 				DModeling.GetObjectTagGroup<typeof group>,
@@ -640,7 +634,7 @@ describe("tagged object groups", () => {
 			expect(structure.new({})).toStrictEqual(DModeling.taggedObject("ready", {}));
 		});
 
-		it("creates a structure from a declared type in a pipe", () => {
+		it("creates a structure from a declared type without a pipe", () => {
 			interface Created extends DModeling.ObjectTagWithGroup<"created", readonly [
 				DModeling.GetObjectTagGroup<typeof user>,
 				DModeling.GetObjectTagGroup<typeof account>,
@@ -653,10 +647,7 @@ describe("tagged object groups", () => {
 				name: DDataStructure.string([DDataStructure.minCharacters(3)]),
 				score: DDataStructure.union([DDataStructure.number(), DDataStructure.string()]),
 			};
-			const structure = DCommon.pipe(
-				groups,
-				(groups) => DModeling.createTaggedObjectWithGroup<Created>("created")(groups, shape),
-			);
+			const structure = DModeling.createTaggedObjectWithGroup<Created>("created")(groups, shape);
 			const value = structure.new({
 				id: 1,
 				active: true,
@@ -695,6 +686,39 @@ describe("tagged object groups", () => {
 			};
 			// @ts-expect-error The name constraint must be preserved.
 			create(groups, unconstrainedShape);
+		});
+
+		it("combines distinct properties from utility-created groups", () => {
+			const identity = DModeling.createObjectTagGroup("identity", {
+				userId: DDataStructure.number(),
+			});
+			const ownership = DModeling.createObjectTagGroup("ownership", {
+				accountId: DDataStructure.number(),
+			});
+
+			type Created = DModeling.ObjectTagWithGroup<"created", readonly [
+				DModeling.GetObjectTagGroup<typeof identity>,
+				DModeling.GetObjectTagGroup<typeof ownership>,
+			]>;
+
+			const value = DModeling.taggedObject<Created>("[identity][ownership]created", {
+				userId: 1,
+				accountId: 2,
+			});
+
+			type _CheckValue = DCommon.ExpectType<
+				typeof value,
+				Created,
+				"strict"
+			>;
+			type _CheckUserId = DCommon.ExpectType<typeof value.userId, number, "strict">;
+			type _CheckAccountId = DCommon.ExpectType<typeof value.accountId, number, "strict">;
+
+			expect(value).toStrictEqual({
+				userId: 1,
+				accountId: 2,
+				[DModeling.objectTagKind.runTimeKey]: "[identity][ownership]created",
+			});
 		});
 
 		it("composes property names inherited from Object.prototype", () => {

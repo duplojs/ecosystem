@@ -218,17 +218,14 @@ describe("objectTag", () => {
 			});
 		});
 
-		it("preserves constraints and optional properties in a pipe", () => {
+		it("preserves constraints and optional properties in a direct factory call", () => {
 			interface UserCreated extends DModeling.ObjectTag<"user-created"> {
 				readonly name: string & DString.MinCharacters<3>;
 				readonly active?: boolean;
 			}
 
 			const name: UserCreated["name"] = DCommon.infer("Jane");
-			const result = DCommon.pipe(
-				{ name },
-				DModeling.createTaggedObjectFactory<UserCreated>("user-created"),
-			);
+			const result = DModeling.createTaggedObjectFactory<UserCreated>("user-created")({ name });
 
 			type _CheckResult = DCommon.ExpectType<
 				typeof result,

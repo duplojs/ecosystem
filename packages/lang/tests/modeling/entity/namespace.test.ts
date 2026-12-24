@@ -49,7 +49,7 @@ describe("createEntityNamespace", () => {
 		expect(structure.check(value)).toStrictEqual(DEither.right("check-success", value));
 	});
 
-	it("creates a tagged object from a declared type in both forms", () => {
+	it("creates a tagged object directly from a declared type", () => {
 		interface UserCreated extends DModeling.ObjectTag<"UserCreated"> {
 			readonly name: string & DString.MinCharacters<3>;
 			readonly score: number | string;
@@ -60,11 +60,7 @@ describe("createEntityNamespace", () => {
 			score: DDataStructure.union([DDataStructure.number(), DDataStructure.string()]),
 		};
 		const direct = namespace.createTaggedObject<UserCreated>("Created", shape);
-		const curried = DCommon.pipe(
-			shape,
-			namespace.createTaggedObject<UserCreated>("Created"),
-		);
-		const value = curried.new({
+		const value = direct.new({
 			name: DCommon.infer("Jane"),
 			score: 12,
 		});
@@ -74,17 +70,9 @@ describe("createEntityNamespace", () => {
 			DModeling.TaggedObjectStructure<UserCreated>,
 			"strict"
 		>;
-		type _CheckCurried = DCommon.ExpectType<
-			typeof curried,
-			DModeling.TaggedObjectStructure<UserCreated>,
-			"strict"
-		>;
-
 		expect(direct.name).toBe("UserCreated");
-		expect(curried.name).toBe("UserCreated");
 		expect(DModeling.getTagValue(value)).toBe("UserCreated");
 		expect(direct.check(value)).toStrictEqual(DEither.right("check-success", value));
-		expect(curried.check(value)).toStrictEqual(DEither.right("check-success", value));
 
 		// @ts-expect-error The suffix must match the declared tag.
 		namespace.createTaggedObject<UserCreated>("Updated");
@@ -166,10 +154,7 @@ describe("createEntityNamespace", () => {
 			score: DDataStructure.union([DDataStructure.number(), DDataStructure.string()]),
 		};
 		const create = namespace.createTaggedObjectWithGroup<UserCreated>("Created");
-		const structure = DCommon.pipe(
-			groups,
-			(groups) => create(groups, shape),
-		);
+		const structure = create(groups, shape);
 		const value = structure.new({
 			id: 1,
 			name: DCommon.infer("Jane"),
