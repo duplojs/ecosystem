@@ -86,4 +86,110 @@ describe("rightAsyncPipe", () => {
 		await expect(second).resolves.toBe(produced);
 		expect(spy).not.toHaveBeenCalled();
 	});
+
+	it("infers a property selected from a plain object across subsequent steps", async() => {
+		const acceptString = (value: string) => value;
+
+		const result = DEither.rightAsyncPipe(
+			Promise.resolve({ key: "value" }),
+			(obj) => obj.key,
+			(value) => {
+				type _CheckValue = DCommon.ExpectType<
+					typeof value,
+					string,
+					"strict"
+				>;
+
+				return value;
+			},
+			acceptString,
+		);
+
+		type _CheckResult = DCommon.ExpectType<
+			typeof result,
+			Promise<DEither.Success<string>>,
+			"strict"
+		>;
+
+		await expect(result).resolves.toStrictEqual(DEither.success("value"));
+	});
+
+	it("infers a property selected from a right object across subsequent steps", async() => {
+		const acceptString = (value: string) => value;
+
+		const result = DEither.rightAsyncPipe(
+			Promise.resolve(DEither.success({ key: "value" as string })),
+			(obj) => obj.key,
+			(value) => {
+				type _CheckValue = DCommon.ExpectType<
+					typeof value,
+					string,
+					"strict"
+				>;
+
+				return value;
+			},
+			acceptString,
+		);
+
+		type _CheckResult = DCommon.ExpectType<
+			typeof result,
+			Promise<DEither.Success<string>>,
+			"strict"
+		>;
+
+		await expect(result).resolves.toStrictEqual(DEither.success("value"));
+	});
+
+	it("infers objects returned by asynchronous steps before selecting a property", async() => {
+		const result = DEither.rightAsyncPipe(
+			0,
+			() => Promise.resolve({ key: "value" }),
+			(obj) => obj,
+			(obj) => obj.key,
+			(value) => {
+				type _CheckValue = DCommon.ExpectType<
+					typeof value,
+					string,
+					"strict"
+				>;
+
+				return value;
+			},
+		);
+
+		type _CheckResult = DCommon.ExpectType<
+			typeof result,
+			Promise<DEither.Success<string>>,
+			"strict"
+		>;
+
+		await expect(result).resolves.toStrictEqual(DEither.success("value"));
+	});
+
+	it("infers objects returned inside an asynchronous right before selecting a property", async() => {
+		const result = DEither.rightAsyncPipe(
+			0,
+			() => Promise.resolve(DEither.success({ key: "value" as string })),
+			(obj) => obj,
+			(obj) => obj.key,
+			(value) => {
+				type _CheckValue = DCommon.ExpectType<
+					typeof value,
+					string,
+					"strict"
+				>;
+
+				return value;
+			},
+		);
+
+		type _CheckResult = DCommon.ExpectType<
+			typeof result,
+			Promise<DEither.Success<string>>,
+			"strict"
+		>;
+
+		await expect(result).resolves.toStrictEqual(DEither.success("value"));
+	});
 });

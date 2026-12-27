@@ -8,17 +8,17 @@ import type { GetValue } from "../types";
 
 type Either = Right | Left;
 
+type UnwrapRightAsyncPipeInput<
+	GenericInput extends unknown,
+> = GenericInput extends Either
+	? GetValue<Exclude<GenericInput, Left>>
+	: GenericInput;
+
 type RightAsyncPipeFunction<
 	GenericInput extends unknown,
 	GenericOutput extends unknown,
 > = (
-	input: Awaited<GenericInput> extends infer InferredInput
-		? InferredInput extends Either
-			? GetValue<
-				Exclude<InferredInput, Left>
-			>
-			: InferredInput
-		: never,
+	input: UnwrapRightAsyncPipeInput<Awaited<GenericInput>>,
 ) => GenericOutput;
 
 type RightAsyncPipeResult<
