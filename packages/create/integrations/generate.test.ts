@@ -73,6 +73,7 @@ async function runProjectCommand(command: "start" | "test:types" | "test:lint") 
 			command,
 			"--no-ignore",
 			"oxlint.config.ts",
+			"commitlint.config.ts",
 			...lintPaths,
 		]
 		: ["run", command];
@@ -176,6 +177,18 @@ describe("generated project", () => {
 
 	describe("initialized project", () => {
 		beforeAll(async() => {
+			const git = runOutputCommand([
+				"exec",
+				"git",
+				"-c",
+				"init.templateDir=",
+				"init",
+				"--quiet",
+			]);
+
+			expect(git.error).toBeUndefined();
+			expect(git.status, git.stdout + git.stderr).toBe(0);
+
 			await DCommon.asyncPipe(
 				DSFile.appendTextFile(workspaceFile, `
 overrides:
@@ -192,6 +205,55 @@ overrides:
 			expect(result.error, result.stdout + result.stderr).toBeUndefined();
 			expect(result.status, result.stdout + result.stderr).toBe(0);
 		}, 150_000);
+
+		it("uses TypeScript 7 for type checking", () => {
+			const result = runOutputCommand(["exec", "tsc", "--version"]);
+
+			expect(result.error).toBeUndefined();
+			expect(result.status, result.stdout + result.stderr).toBe(0);
+			expect(result.stdout).toContain("Version 7.1.2");
+		});
+
+		it("installs Husky hooks through prepare", () => {
+			const result = runOutputCommand([
+				"exec",
+				"git",
+				"config",
+				"--local",
+				"--get",
+				"core.hooksPath",
+			]);
+
+			expect(result.error).toBeUndefined();
+			expect(result.status, result.stdout + result.stderr).toBe(0);
+			expect(result.stdout).toBe(".husky/_\n");
+		});
+
+		it.each([
+			{
+				message: "feat(1): initialize project\n",
+				expectedStatus: 0,
+			},
+			{
+				message: "invalid commit message\n",
+				expectedStatus: 1,
+			},
+		])("validates commit messages through the commit-msg hook: $message", async({ message, expectedStatus }) => {
+			const messagePath = DPath.resolveFrom(outputDirectory, [DPath.declarePath(".git/COMMIT_EDITMSG")]);
+			await DCommon.asyncPipe(
+				DSFile.writeTextFile(messagePath, message),
+				DEither.unwrapByInformationOrThrow("file-system-write-text-file"),
+			);
+			const result = runOutputCommand([
+				"exec",
+				"sh",
+				".husky/_/commit-msg",
+				messagePath,
+			]);
+
+			expect(result.error).toBeUndefined();
+			expect(result.status, result.stdout + result.stderr).toBe(expectedStatus);
+		});
 
 		it("installs every distributed skill and writes the agent instructions", async() => {
 			const distributedSkillsDirectory = DPath.resolveFrom(outputDirectory, [DPath.declarePath("node_modules/@duplojs/agents-kit/skills")]);

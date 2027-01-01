@@ -1,5 +1,19 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
+exports[`generated project > matches the file list and each generated file snapshot > .husky/commit-msg 1`] = `
+"#!/usr/bin/env sh
+pnpm exec duplojs-commitlint --edit "$1"
+"
+`;
+
+exports[`generated project > matches the file list and each generated file snapshot > .husky/pre-push 1`] = `
+"#!/usr/bin/env sh
+
+pnpm test:types
+pnpm test:lint
+"
+`;
+
 exports[`generated project > matches the file list and each generated file snapshot > README.md 1`] = `
 "# output
 
@@ -9,9 +23,19 @@ Run the project with \`pnpm start\`.
 "
 `;
 
+exports[`generated project > matches the file list and each generated file snapshot > commitlint.config.ts 1`] = `
+"import * as DCommitlint from "@duplojs/code-config/commitlint";
+
+export default DCommitlint.config;
+"
+`;
+
 exports[`generated project > matches the file list and each generated file snapshot > file paths 1`] = `
 [
+  ".husky/commit-msg",
+  ".husky/pre-push",
   "README.md",
+  "commitlint.config.ts",
   "oxlint.config.ts",
   "package.json",
   "pnpm-workspace.yaml",
@@ -66,6 +90,7 @@ exports[`generated project > matches the file list and each generated file snaps
     }
   },
   "scripts": {
+    "prepare": "husky",
     "start": "tsx src/index.ts",
     "test:types": "tsc -p tsconfig.json",
     "test:lint": "duplojs-oxlint --quiet --config oxlint.config.ts"
@@ -77,7 +102,8 @@ exports[`generated project > matches the file list and each generated file snaps
     "@duplojs/agents-kit": "0.0.0",
     "@duplojs/code-config": "0.0.0",
     "tsx": "4.23.18",
-    "typescript": "6.0.3"
+    "typescript": "7.1.2",
+    "husky": "9.1.7"
   }
 }"
 `;
@@ -201,7 +227,8 @@ exports[`generated project > matches the file list and each generated file snaps
   "extends": "@duplojs/code-config/tsconfig/base.json",
   "include": [
     "src/**/*.ts",
-    "oxlint.config.ts"
+    "oxlint.config.ts",
+    "commitlint.config.ts"
   ]
 }"
 `;

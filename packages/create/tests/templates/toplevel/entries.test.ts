@@ -22,6 +22,9 @@ describe("toplevelEntries", () => {
 			"README.md",
 			"tsconfig.json",
 			"oxlint.config.ts",
+			"commitlint.config.ts",
+			".husky/commit-msg",
+			".husky/pre-push",
 		]);
 	});
 });

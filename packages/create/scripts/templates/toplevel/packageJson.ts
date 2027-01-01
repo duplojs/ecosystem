@@ -20,6 +20,7 @@ export function packageJsonTemplate(
 				},
 			},
 			scripts: {
+				prepare: "husky",
 				start: "tsx src/index.ts",
 				"test:types": "tsc -p tsconfig.json",
 				"test:lint": "duplojs-oxlint --quiet --config oxlint.config.ts",
@@ -31,7 +32,8 @@ export function packageJsonTemplate(
 				"@duplojs/agents-kit": packageVersion,
 				"@duplojs/code-config": packageVersion,
 				tsx: "4.23.18",
-				typescript: "6.0.3",
+				typescript: "7.1.2",
+				husky: "9.1.7",
 			},
 		},
 		null,

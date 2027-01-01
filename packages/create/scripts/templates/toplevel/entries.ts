@@ -6,6 +6,9 @@ import { pnpmWorkspaceTemplate } from "./pnpmWorkspace";
 import { readmeTemplate } from "./readme";
 import { tsconfigTemplate } from "./tsconfig";
 import { oxlintTemplate } from "./oxlint";
+import { commitlintTemplate } from "./commitlint";
+import { commitMsgTemplate } from "./commitMsg";
+import { prePushTemplate } from "./prePush";
 
 export interface ToplevelEntriesParams {
 	projectName: PackageName;
@@ -27,5 +30,8 @@ export function toplevelEntries(
 		readmeTemplate(projectName),
 		tsconfigTemplate(),
 		oxlintTemplate(),
+		commitlintTemplate(),
+		commitMsgTemplate(),
+		prePushTemplate(),
 	];
 }

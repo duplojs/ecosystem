@@ -28,6 +28,7 @@ describe("packageJsonTemplate", () => {
 				},
 			},
 			scripts: {
+				prepare: "husky",
 				start: "tsx src/index.ts",
 				"test:types": "tsc -p tsconfig.json",
 				"test:lint": "duplojs-oxlint --quiet --config oxlint.config.ts",
@@ -37,7 +38,8 @@ describe("packageJsonTemplate", () => {
 				"@duplojs/agents-kit": version,
 				"@duplojs/code-config": version,
 				tsx: "4.23.18",
-				typescript: "6.0.3",
+				typescript: "7.1.2",
+				husky: "9.1.7",
 			},
 		});
 	});
