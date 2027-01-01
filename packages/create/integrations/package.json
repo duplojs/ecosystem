@@ -1,0 +1,13 @@
+{
+	"name": "@duplojs/create-integration",
+	"private": true,
+	"type": "module",
+	"devDependencies": {
+		"@duplojs/code-config": "workspace:*"
+	},
+	"dependencies": {
+		"@duplojs/create": "workspace:*",
+		"@duplojs/lang": "workspace:*",
+		"@duplojs/server": "workspace:*"
+	}
+}

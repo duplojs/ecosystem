@@ -18,6 +18,7 @@ Les `AGENTS.md` et dossiers `.agents` locaux complètent les règles générales
 
 ## Workspace
 
+* `packages/create`: CLI public destiné à créer le template de base d'un projet DuploJS.
 * `packages/lang`: package fondamental de l'écosystème. Fournit les primitives fonctionnelles communes. Son exécution ne dépend d'aucune librairie externe et repose uniquement sur les API du langage JavaScript.
 * `packages/server`: abstrait les API serveur de Node.js, Bun et Deno afin de proposer une interface cohérente entre les différentes plateformes et avec les paradigmes définis par `lang`.
 * `packages/json-web-token`: fournit les outils nécessaires à la gestion des JSON Web Tokens selon les paradigmes de l'écosystème.

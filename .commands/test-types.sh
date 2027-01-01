@@ -37,6 +37,9 @@ pnpm --fail-if-no-match --filter @duplojs/form test:types
 printf "\n${GREEN}@duplojs/http${RESET}\n"
 pnpm --fail-if-no-match --filter @duplojs/http test:types
 
+printf "\n${GREEN}@duplojs/create${RESET}\n"
+pnpm --fail-if-no-match --filter @duplojs/create test:types
+
 printf "\n${GREEN}@duplojs/jsdoc-include${RESET}\n"
 pnpm --fail-if-no-match --filter @duplojs/jsdoc-include test:types
 

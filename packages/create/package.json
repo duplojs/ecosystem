@@ -1,0 +1,56 @@
+{
+  "name": "@duplojs/create",
+  "version": "0.0.0",
+  "license": "MIT",
+  "author": {
+    "name": "DuploJS",
+    "url": "https://github.com/duplojs"
+  },
+  "description": "CLI for scaffolding projects with the DuploJS ecosystem.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/duplojs/ecosystem.git",
+    "directory": "packages/create"
+  },
+  "bugs": {
+    "url": "https://github.com/duplojs/ecosystem/issues"
+  },
+  "type": "module",
+  "bin": {
+    "create-duplojs": "./dist/bin/index.mjs"
+  },
+  "scripts": {
+    "build": "./.commands/build.sh",
+    "test:types": "./.commands/test-types.sh",
+    "test:types:target": "./.commands/test-types-target.sh",
+    "test:lint": "./.commands/test-lint.sh",
+    "test:lint:fix": "./.commands/test-lint.sh --fix"
+  },
+  "devDependencies": {
+    "@duplojs/code-config": "workspace:*",
+    "@types/node": "24.13.3"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "keywords": [
+    "duplojs",
+    "create",
+    "cli",
+    "template"
+  ],
+  "engines": {
+    "node": ">=24.18.0"
+  },
+  "dependencies": {
+    "@duplojs/lang": "workspace:*",
+    "@duplojs/server": "workspace:*"
+  },
+  "exports": {
+    "./package.json": "./package.json"
+  }
+}

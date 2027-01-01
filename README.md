@@ -6,6 +6,7 @@ DuploJS is an ecosystem of TypeScript libraries built on functional programming 
 
 | Package | Description | npm release |
 | --- | --- | --- |
+| `@duplojs/create` | CLI for scaffolding TypeScript projects with DuploJS and its ecosystem. | [npm](https://www.npmjs.com/package/@duplojs/create) |
 | `@duplojs/lang` | Functional primitives, immutable operations, composition, and typing constraints. | [npm](https://www.npmjs.com/package/@duplojs/lang) |
 | `@duplojs/server` | Typed utilities for files, system operations, and CLI commands. | [npm](https://www.npmjs.com/package/@duplojs/server) |
 | `@duplojs/http` | HTTP tools for the DuploJS ecosystem. | [npm](https://www.npmjs.com/package/@duplojs/http) |

@@ -1,6 +1,7 @@
 import { config, type UserConfig, typePattern, referencePattern } from "@duplojs/code-config/commitlint";
 
 const scopes = [
+	"create",
 	"code-config",
 	"eslint",
 	"form",

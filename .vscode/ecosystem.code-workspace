@@ -37,6 +37,10 @@
 			"path": "../packages/code-config"
 		},
 		{
+			"name": "@duplojs/create",
+			"path": "../packages/create"
+		},
+		{
 			"name": "@duplojs/agents-kit",
 			"path": "../packages/agents-kit"
 		},

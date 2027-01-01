@@ -1,0 +1,188 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`generated project > matches the file list and each generated file snapshot > README.md 1`] = `
+"# output
+
+TypeScript project built with DuploJS.
+"
+`;
+
+exports[`generated project > matches the file list and each generated file snapshot > file paths 1`] = `
+[
+  "README.md",
+  "oxlint.config.ts",
+  "package.json",
+  "src/business/applications/index.ts",
+  "src/business/applications/ports/index.ts",
+  "src/business/applications/useCases/index.ts",
+  "src/business/domains/aggregates/index.ts",
+  "src/business/domains/entities/index.ts",
+  "src/business/domains/index.ts",
+  "src/business/domains/refinements/index.ts",
+  "src/business/domains/repositories/index.ts",
+  "src/business/domains/types/index.ts",
+  "src/business/index.ts",
+  "src/index.ts",
+  "src/infrastructure/adapters/index.ts",
+  "src/infrastructure/commands/index.ts",
+  "src/infrastructure/http/checkers/index.ts",
+  "src/infrastructure/http/index.ts",
+  "src/infrastructure/http/routes/index.ts",
+  "src/infrastructure/index.ts",
+  "src/infrastructure/providers/index.ts",
+  "src/infrastructure/useCases/index.ts",
+  "tsconfig.json",
+]
+`;
+
+exports[`generated project > matches the file list and each generated file snapshot > oxlint.config.ts 1`] = `
+"import { engineConfig, createOxlintOverride, oxlint } from "@duplojs/code-config/oxlint";
+
+export default oxlint.defineConfig({
+	extends: [engineConfig],
+	overrides: [
+		createOxlintOverride({
+			files: ["**/*.ts"],
+		}),
+	],
+	ignorePatterns: ["node_modules/**", "dist/**"],
+});
+"
+`;
+
+exports[`generated project > matches the file list and each generated file snapshot > package.json 1`] = `
+"{
+  "name": "output",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test:types": "tsc -p tsconfig.json",
+    "test:lint": "duplojs-oxlint --quiet --config oxlint.config.ts"
+  },
+  "dependencies": {
+    "@duplojs/lang": "0.0.0"
+  },
+  "devDependencies": {
+    "@duplojs/agents-kit": "0.0.0",
+    "@duplojs/code-config": "0.0.0",
+    "typescript": "6.0.3"
+  }
+}"
+`;
+
+exports[`generated project > matches the file list and each generated file snapshot > src/business/applications/index.ts 1`] = `
+"export * from "./ports";
+export * from "./useCases";
+"
+`;
+
+exports[`generated project > matches the file list and each generated file snapshot > src/business/applications/ports/index.ts 1`] = `
+"export {};
+"
+`;
+
+exports[`generated project > matches the file list and each generated file snapshot > src/business/applications/useCases/index.ts 1`] = `
+"export {};
+"
+`;
+
+exports[`generated project > matches the file list and each generated file snapshot > src/business/domains/aggregates/index.ts 1`] = `
+"export {};
+"
+`;
+
+exports[`generated project > matches the file list and each generated file snapshot > src/business/domains/entities/index.ts 1`] = `
+"export {};
+"
+`;
+
+exports[`generated project > matches the file list and each generated file snapshot > src/business/domains/index.ts 1`] = `
+"export * from "./aggregates";
+export * from "./entities";
+export * from "./refinements";
+export type * from "./repositories";
+export * from "./types";
+"
+`;
+
+exports[`generated project > matches the file list and each generated file snapshot > src/business/domains/refinements/index.ts 1`] = `
+"export {};
+"
+`;
+
+exports[`generated project > matches the file list and each generated file snapshot > src/business/domains/repositories/index.ts 1`] = `
+"export {};
+"
+`;
+
+exports[`generated project > matches the file list and each generated file snapshot > src/business/domains/types/index.ts 1`] = `
+"export {};
+"
+`;
+
+exports[`generated project > matches the file list and each generated file snapshot > src/business/index.ts 1`] = `
+"export * from "./applications";
+export * from "./domains";
+"
+`;
+
+exports[`generated project > matches the file list and each generated file snapshot > src/index.ts 1`] = `
+"export * from "./business";
+export * from "./infrastructure";
+"
+`;
+
+exports[`generated project > matches the file list and each generated file snapshot > src/infrastructure/adapters/index.ts 1`] = `
+"export {};
+"
+`;
+
+exports[`generated project > matches the file list and each generated file snapshot > src/infrastructure/commands/index.ts 1`] = `
+"export {};
+"
+`;
+
+exports[`generated project > matches the file list and each generated file snapshot > src/infrastructure/http/checkers/index.ts 1`] = `
+"export {};
+"
+`;
+
+exports[`generated project > matches the file list and each generated file snapshot > src/infrastructure/http/index.ts 1`] = `
+"export * from "./checkers";
+export * from "./routes";
+"
+`;
+
+exports[`generated project > matches the file list and each generated file snapshot > src/infrastructure/http/routes/index.ts 1`] = `
+"export {};
+"
+`;
+
+exports[`generated project > matches the file list and each generated file snapshot > src/infrastructure/index.ts 1`] = `
+"export * from "./adapters";
+export * from "./commands";
+export * from "./providers";
+export * from "./useCases";
+export * from "./http";
+"
+`;
+
+exports[`generated project > matches the file list and each generated file snapshot > src/infrastructure/providers/index.ts 1`] = `
+"export {};
+"
+`;
+
+exports[`generated project > matches the file list and each generated file snapshot > src/infrastructure/useCases/index.ts 1`] = `
+"export {};
+"
+`;
+
+exports[`generated project > matches the file list and each generated file snapshot > tsconfig.json 1`] = `
+"{
+  "extends": "@duplojs/code-config/tsconfig/base.json",
+  "include": [
+    "src/**/*.ts",
+    "oxlint.config.ts"
+  ]
+}"
+`;

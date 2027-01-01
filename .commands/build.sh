@@ -37,3 +37,6 @@ pnpm --fail-if-no-match --filter @duplojs/form build
 
 printf "\n${GREEN}@duplojs/http${RESET}\n"
 pnpm --fail-if-no-match --filter @duplojs/http build
+
+printf "\n${GREEN}@duplojs/create${RESET}\n"
+pnpm --fail-if-no-match --filter @duplojs/create build

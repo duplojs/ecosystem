@@ -378,6 +378,38 @@ importers:
         specifier: workspace:*
         version: link:..
 
+  packages/create:
+    dependencies:
+      '@duplojs/lang':
+        specifier: workspace:*
+        version: link:../lang
+      '@duplojs/server':
+        specifier: workspace:*
+        version: link:../server
+    devDependencies:
+      '@duplojs/code-config':
+        specifier: workspace:*
+        version: link:../code-config
+      '@types/node':
+        specifier: 24.13.3
+        version: 24.13.3
+
+  packages/create/integrations:
+    dependencies:
+      '@duplojs/create':
+        specifier: workspace:*
+        version: link:..
+      '@duplojs/lang':
+        specifier: workspace:*
+        version: link:../../lang
+      '@duplojs/server':
+        specifier: workspace:*
+        version: link:../../server
+    devDependencies:
+      '@duplojs/code-config':
+        specifier: workspace:*
+        version: link:../../code-config
+
   packages/eslint:
     dependencies:
       '@stylistic/eslint-plugin':

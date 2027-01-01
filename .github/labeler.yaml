@@ -6,6 +6,10 @@ wip:
   - changed-files:
       - any-glob-to-any-file: "**/*"
 
+create:
+  - changed-files:
+      - any-glob-to-any-file: "packages/create/**/*"
+
 code-config:
   - changed-files:
       - any-glob-to-any-file: "packages/code-config/**/*"
