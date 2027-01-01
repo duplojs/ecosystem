@@ -37,5 +37,9 @@ export function renderParagraph(
 	const result = DString.join(printableValues, backCharacters[params.back ?? Back.LF]);
 	const indent = resolveIndent(params);
 
-	return DString.replace(result, /(^|\n)/g, ({ matchedValue }) => `${matchedValue}${indent}`);
+	return DString.replace(
+		result,
+		/(?<=\n)|^/g,
+		() => indent,
+	);
 }

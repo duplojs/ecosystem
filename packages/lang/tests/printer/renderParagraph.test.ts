@@ -132,4 +132,22 @@ describe("renderParagraph", () => {
 	it("does not indent when the type is omitted", () => {
 		expect(DPrinter.renderParagraph(["alpha", "beta"], { indentLevel: 2 })).toBe("alpha\nbeta");
 	});
+
+	it("indent even first part is empty string.", () => {
+		const result = DPrinter.renderParagraph(
+			[
+				"",
+				"Server is Ready !",
+				"",
+				"Test on http://localhost:1506/health",
+				"",
+			],
+			{
+				indent: DPrinter.Indent.tab,
+				indentLevel: 1,
+			},
+		);
+
+		expect(result).toBe("\t\n\tServer is Ready !\n\t\n\tTest on http://localhost:1506/health\n\t");
+	});
 });

@@ -90,7 +90,7 @@ describe("CLI entrypoint", () => {
 		expect(writeTextFile).toHaveBeenCalledWith(`${directory}/.vscode/settings.json`, expect.stringContaining("oxlint.config.ts"));
 		expect(writeTextFile).toHaveBeenCalledWith(`${directory}/.vscode/snippets.code-snippets`, expect.stringContaining("dentity"));
 		expect(writeTextFile).toHaveBeenCalledWith(`${directory}/pnpm-workspace.yaml`, "nodeLinker: hoisted\nallowBuilds:\n  esbuild: true\n");
-		expect(writeTextFile).toHaveBeenCalledWith(`${directory}/src/infrastructure/http/main.ts`, expect.stringContaining("const server = await createHttpServer(hub,"));
+		expect(writeTextFile).toHaveBeenCalledWith(`${directory}/src/infrastructure/http/main.ts`, expect.stringContaining("await createHttpServer(hub,"));
 		expect(writeTextFile).toHaveBeenCalledWith(`${directory}/src/business/domains/entities/index.ts`, "export {};\n");
 		expect(writeTextFile).toHaveBeenCalledWith(`${directory}/package.json`, expect.stringContaining(`"name": "${name}"`));
 		expect(writeTextFile).toHaveBeenCalledWith(`${directory}/package.json`, expect.stringContaining("\"@duplojs/lang\": \"1.2.3\""));
