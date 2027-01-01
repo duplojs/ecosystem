@@ -42,7 +42,6 @@ describe("packageJsonTemplate", () => {
 			devDependencies: {
 				"@duplojs/agents-kit": version,
 				"@duplojs/code-config": version,
-				"@duplojs/tools": version,
 				"@types/node": "24.13.3",
 				rolldown: "1.2.7",
 				"rolldown-plugin-dts": "0.29.0-beta.2",

@@ -4,6 +4,6 @@ import { type TemplateEntry } from "@scripts/render";
 export function gitignoreTemplate(): TemplateEntry {
 	return {
 		path: DPath.declarePath(".gitignore"),
-		content: "node_modules/\ndist/\n",
+		content: "node_modules/\ndist/\n.env.local\n",
 	};
 }

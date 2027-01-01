@@ -14,6 +14,7 @@ import { oxlintTemplate } from "./oxlint";
 import { commitlintTemplate } from "./commitlint";
 import { commitMsgTemplate } from "./commitMsg";
 import { prePushTemplate } from "./prePush";
+import { envTemplate } from "./env";
 
 export interface ToplevelEntriesParams {
 	projectName: PackageName;
@@ -32,6 +33,7 @@ export function toplevelEntries(
 			packageVersion,
 		),
 		pnpmWorkspaceTemplate(),
+		envTemplate(),
 		readmeTemplate(projectName),
 		tsconfigConfigTemplate(),
 		tsconfigDomainTemplate(),

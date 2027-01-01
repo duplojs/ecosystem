@@ -6,7 +6,7 @@ describe("infrastructureProvidersTemplate", () => {
 
 		expect(result).toStrictEqual({
 			path: "src/infrastructure/providers/index.ts",
-			content: "export {};\n",
+			content: "export * from \"./envs\";\n",
 		});
 	});
 });

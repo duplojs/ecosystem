@@ -34,7 +34,6 @@ export function packageJsonTemplate(
 			devDependencies: {
 				"@duplojs/agents-kit": packageVersion,
 				"@duplojs/code-config": packageVersion,
-				"@duplojs/tools": packageVersion,
 				"@types/node": "24.13.3",
 				rolldown: "1.2.7",
 				"rolldown-plugin-dts": "0.29.0-beta.2",

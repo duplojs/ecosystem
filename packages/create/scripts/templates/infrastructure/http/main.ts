@@ -6,14 +6,15 @@ export function infrastructureHttpMainTemplate(): TemplateEntry {
 		path: DPath.declarePath("src/infrastructure/http/main.ts"),
 		content: `import { createHub, routeStore } from "@duplojs/http";
 import { createHttpServer } from "@duplojs/http/node";
+import { environment } from "@providers";
 import "./routes";
 
-const hub = createHub({ environment: "DEV" })
+const hub = createHub({ environment: environment.ENVIRONMENT })
 	.register(routeStore.getAll());
 
 const server = await createHttpServer(hub, {
-	host: "localhost",
-	port: 3000,
+	host: environment.HOST,
+	port: environment.PORT,
 });
 `,
 	};

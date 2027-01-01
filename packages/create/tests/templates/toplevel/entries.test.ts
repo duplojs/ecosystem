@@ -19,6 +19,7 @@ describe("toplevelEntries", () => {
 		expect(paths).toStrictEqual([
 			"package.json",
 			"pnpm-workspace.yaml",
+			".env",
 			"README.md",
 			"tsconfig.config.json",
 			"src/business/domains/tsconfig.json",

@@ -19,6 +19,7 @@ describe("templateEntries", () => {
 		expect(paths).toStrictEqual([
 			"package.json",
 			"pnpm-workspace.yaml",
+			".env",
 			"README.md",
 			"tsconfig.config.json",
 			"src/business/domains/tsconfig.json",
@@ -45,6 +46,7 @@ describe("templateEntries", () => {
 			"src/infrastructure/adapters/index.ts",
 			"src/infrastructure/commands/index.ts",
 			"src/infrastructure/providers/index.ts",
+			"src/infrastructure/providers/envs.ts",
 			"src/infrastructure/useCases/index.ts",
 			"src/infrastructure/http/routes/index.ts",
 			"src/infrastructure/http/routes/health.ts",

@@ -1,18 +1,26 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`generated project > matches the file list and each generated file snapshot > .gitignore 1`] = `
-"node_modules/
-dist/
+exports[`generated project > generates, snapshots and installs the project > .env 1`] = `
+"HOST=localhost
+PORT=1506
+ENVIRONMENT=DEV
 "
 `;
 
-exports[`generated project > matches the file list and each generated file snapshot > .husky/commit-msg 1`] = `
+exports[`generated project > generates, snapshots and installs the project > .gitignore 1`] = `
+"node_modules/
+dist/
+.env.local
+"
+`;
+
+exports[`generated project > generates, snapshots and installs the project > .husky/commit-msg 1`] = `
 "#!/usr/bin/env sh
 pnpm exec duplojs-commitlint --edit "$1"
 "
 `;
 
-exports[`generated project > matches the file list and each generated file snapshot > .husky/pre-push 1`] = `
+exports[`generated project > generates, snapshots and installs the project > .husky/pre-push 1`] = `
 "#!/usr/bin/env sh
 
 pnpm test:types
@@ -20,7 +28,7 @@ pnpm test:lint
 "
 `;
 
-exports[`generated project > matches the file list and each generated file snapshot > .vscode/extensions.json 1`] = `
+exports[`generated project > generates, snapshots and installs the project > .vscode/extensions.json 1`] = `
 "{
   "recommendations": [
     "oxc.oxc-vscode",
@@ -29,7 +37,7 @@ exports[`generated project > matches the file list and each generated file snaps
 }"
 `;
 
-exports[`generated project > matches the file list and each generated file snapshot > .vscode/settings.json 1`] = `
+exports[`generated project > generates, snapshots and installs the project > .vscode/settings.json 1`] = `
 "{
   "editor.tabSize": 4,
   "editor.insertSpaces": false,
@@ -62,7 +70,7 @@ exports[`generated project > matches the file list and each generated file snaps
 }"
 `;
 
-exports[`generated project > matches the file list and each generated file snapshot > .vscode/snippets.code-snippets 1`] = `
+exports[`generated project > generates, snapshots and installs the project > .vscode/snippets.code-snippets 1`] = `
 "{
   "DuploJS entity": {
     "prefix": "dentity",
@@ -176,12 +184,50 @@ exports[`generated project > matches the file list and each generated file snaps
 }"
 `;
 
-exports[`generated project > matches the file list and each generated file snapshot > README.md 1`] = `
+exports[`generated project > generates, snapshots and installs the project > README.md 1`] = `
 "# output
 
 TypeScript project built with DuploJS.
 
-Run the project with \`pnpm start\`.
+## Getting started
+
+Use Node.js 24.18.0 or newer and pnpm.
+Dependencies are installed during project creation. After cloning the project, run \`pnpm install\`.
+
+Start the HTTP server from the project directory:
+
+\`\`\`sh
+pnpm start
+\`\`\`
+
+The health route is available at \`http://localhost:1506/health\` with the default configuration.
+
+## Commands
+
+| Command | Description |
+| --- | --- |
+| \`pnpm install\` | Install the project dependencies. |
+| \`pnpm start\` | Run the HTTP server from its TypeScript entrypoint with TSX. |
+| \`pnpm build:sdk\` | Generate HTTP route types in \`dist/sdk/routes\` and shared domain slices in \`dist/sdk/slices\`. |
+| \`pnpm test:types\` | Check the types of the application and configuration files. |
+| \`pnpm test:lint\` | Check the code with Oxlint. |
+| \`pnpm test:lint --fix\` | Apply automatic Oxlint fixes. |
+
+## Environment
+
+The versioned \`.env\` file provides the development defaults:
+
+\`\`\`dotenv
+HOST=localhost
+PORT=1506
+ENVIRONMENT=DEV
+\`\`\`
+
+The provider in \`src/infrastructure/providers/envs.ts\` loads and validates these values.
+Existing process variables take precedence over \`.env\`.
+The \`.env.local\` file is ignored by Git.
+
+## Editor
 
 Open the project in VS Code and install the recommended Oxc and TypeScript 7 extensions.
 Workspace settings use the project's TypeScript version and apply Oxlint fixes on save.
@@ -190,15 +236,16 @@ Inside an entity namespace, use \`dnewtype\` and \`dtaggedobject\` to declare ex
 "
 `;
 
-exports[`generated project > matches the file list and each generated file snapshot > commitlint.config.ts 1`] = `
+exports[`generated project > generates, snapshots and installs the project > commitlint.config.ts 1`] = `
 "import * as DCommitlint from "@duplojs/code-config/commitlint";
 
 export default DCommitlint.config;
 "
 `;
 
-exports[`generated project > matches the file list and each generated file snapshot > file paths 1`] = `
+exports[`generated project > generates, snapshots and installs the project > file paths 1`] = `
 [
+  ".env",
   ".gitignore",
   ".husky/commit-msg",
   ".husky/pre-push",
@@ -228,6 +275,7 @@ exports[`generated project > matches the file list and each generated file snaps
   "src/infrastructure/http/main.ts",
   "src/infrastructure/http/routes/health.ts",
   "src/infrastructure/http/routes/index.ts",
+  "src/infrastructure/providers/envs.ts",
   "src/infrastructure/providers/index.ts",
   "src/infrastructure/useCases/index.ts",
   "tsconfig.config.json",
@@ -235,7 +283,7 @@ exports[`generated project > matches the file list and each generated file snaps
 ]
 `;
 
-exports[`generated project > matches the file list and each generated file snapshot > oxlint.config.ts 1`] = `
+exports[`generated project > generates, snapshots and installs the project > oxlint.config.ts 1`] = `
 "import { engineConfig, createOxlintOverride, oxlint } from "@duplojs/code-config/oxlint";
 
 export default oxlint.defineConfig({
@@ -250,7 +298,7 @@ export default oxlint.defineConfig({
 "
 `;
 
-exports[`generated project > matches the file list and each generated file snapshot > package.json 1`] = `
+exports[`generated project > generates, snapshots and installs the project > package.json 1`] = `
 "{
   "name": "output",
   "private": true,
@@ -277,7 +325,6 @@ exports[`generated project > matches the file list and each generated file snaps
   "devDependencies": {
     "@duplojs/agents-kit": "0.0.0",
     "@duplojs/code-config": "0.0.0",
-    "@duplojs/tools": "0.0.0",
     "@types/node": "24.13.3",
     "rolldown": "1.2.7",
     "rolldown-plugin-dts": "0.29.0-beta.2",
@@ -288,14 +335,14 @@ exports[`generated project > matches the file list and each generated file snaps
 }"
 `;
 
-exports[`generated project > matches the file list and each generated file snapshot > pnpm-workspace.yaml 1`] = `
+exports[`generated project > generates, snapshots and installs the project > pnpm-workspace.yaml 1`] = `
 "nodeLinker: hoisted
 allowBuilds:
   esbuild: true
 "
 `;
 
-exports[`generated project > matches the file list and each generated file snapshot > rolldown.sdk.config.ts 1`] = `
+exports[`generated project > generates, snapshots and installs the project > rolldown.sdk.config.ts 1`] = `
 "import { defineConfig } from "rolldown";
 import { dts } from "rolldown-plugin-dts";
 import { generateRoutesTypesRolldown, generateSlicesRolldown } from "@duplojs/http/codeGenerator";
@@ -364,18 +411,18 @@ export default defineConfig([
 "
 `;
 
-exports[`generated project > matches the file list and each generated file snapshot > src/business/applications/index.ts 1`] = `
+exports[`generated project > generates, snapshots and installs the project > src/business/applications/index.ts 1`] = `
 "export * from "./ports";
 export * from "./useCases";
 "
 `;
 
-exports[`generated project > matches the file list and each generated file snapshot > src/business/applications/ports/index.ts 1`] = `
+exports[`generated project > generates, snapshots and installs the project > src/business/applications/ports/index.ts 1`] = `
 "export {};
 "
 `;
 
-exports[`generated project > matches the file list and each generated file snapshot > src/business/applications/tsconfig.json 1`] = `
+exports[`generated project > generates, snapshots and installs the project > src/business/applications/tsconfig.json 1`] = `
 "{
   "extends": "@duplojs/code-config/tsconfig/base.json",
   "compilerOptions": {
@@ -391,22 +438,22 @@ exports[`generated project > matches the file list and each generated file snaps
 }"
 `;
 
-exports[`generated project > matches the file list and each generated file snapshot > src/business/applications/useCases/index.ts 1`] = `
+exports[`generated project > generates, snapshots and installs the project > src/business/applications/useCases/index.ts 1`] = `
 "export {};
 "
 `;
 
-exports[`generated project > matches the file list and each generated file snapshot > src/business/domains/aggregates/index.ts 1`] = `
+exports[`generated project > generates, snapshots and installs the project > src/business/domains/aggregates/index.ts 1`] = `
 "export {};
 "
 `;
 
-exports[`generated project > matches the file list and each generated file snapshot > src/business/domains/entities/index.ts 1`] = `
+exports[`generated project > generates, snapshots and installs the project > src/business/domains/entities/index.ts 1`] = `
 "export {};
 "
 `;
 
-exports[`generated project > matches the file list and each generated file snapshot > src/business/domains/index.ts 1`] = `
+exports[`generated project > generates, snapshots and installs the project > src/business/domains/index.ts 1`] = `
 "export * from "./aggregates";
 export * from "./entities";
 export * from "./refinements";
@@ -415,17 +462,17 @@ export * from "./types";
 "
 `;
 
-exports[`generated project > matches the file list and each generated file snapshot > src/business/domains/refinements/index.ts 1`] = `
+exports[`generated project > generates, snapshots and installs the project > src/business/domains/refinements/index.ts 1`] = `
 "export {};
 "
 `;
 
-exports[`generated project > matches the file list and each generated file snapshot > src/business/domains/repositories/index.ts 1`] = `
+exports[`generated project > generates, snapshots and installs the project > src/business/domains/repositories/index.ts 1`] = `
 "export {};
 "
 `;
 
-exports[`generated project > matches the file list and each generated file snapshot > src/business/domains/tsconfig.json 1`] = `
+exports[`generated project > generates, snapshots and installs the project > src/business/domains/tsconfig.json 1`] = `
 "{
   "extends": "@duplojs/code-config/tsconfig/base.json",
   "include": [
@@ -434,42 +481,43 @@ exports[`generated project > matches the file list and each generated file snaps
 }"
 `;
 
-exports[`generated project > matches the file list and each generated file snapshot > src/business/domains/types/index.ts 1`] = `
+exports[`generated project > generates, snapshots and installs the project > src/business/domains/types/index.ts 1`] = `
 "export {};
 "
 `;
 
-exports[`generated project > matches the file list and each generated file snapshot > src/infrastructure/adapters/index.ts 1`] = `
+exports[`generated project > generates, snapshots and installs the project > src/infrastructure/adapters/index.ts 1`] = `
 "export {};
 "
 `;
 
-exports[`generated project > matches the file list and each generated file snapshot > src/infrastructure/commands/index.ts 1`] = `
+exports[`generated project > generates, snapshots and installs the project > src/infrastructure/commands/index.ts 1`] = `
 "export {};
 "
 `;
 
-exports[`generated project > matches the file list and each generated file snapshot > src/infrastructure/http/checkers/index.ts 1`] = `
+exports[`generated project > generates, snapshots and installs the project > src/infrastructure/http/checkers/index.ts 1`] = `
 "export {};
 "
 `;
 
-exports[`generated project > matches the file list and each generated file snapshot > src/infrastructure/http/main.ts 1`] = `
+exports[`generated project > generates, snapshots and installs the project > src/infrastructure/http/main.ts 1`] = `
 "import { createHub, routeStore } from "@duplojs/http";
 import { createHttpServer } from "@duplojs/http/node";
+import { environment } from "@providers";
 import "./routes";
 
-const hub = createHub({ environment: "DEV" })
+const hub = createHub({ environment: environment.ENVIRONMENT })
 	.register(routeStore.getAll());
 
 const server = await createHttpServer(hub, {
-	host: "localhost",
-	port: 3000,
+	host: environment.HOST,
+	port: environment.PORT,
 });
 "
 `;
 
-exports[`generated project > matches the file list and each generated file snapshot > src/infrastructure/http/routes/health.ts 1`] = `
+exports[`generated project > generates, snapshots and installs the project > src/infrastructure/http/routes/health.ts 1`] = `
 "import { useRouteBuilder } from "@duplojs/http";
 
 useRouteBuilder("GET", "/health")
@@ -477,17 +525,43 @@ useRouteBuilder("GET", "/health")
 "
 `;
 
-exports[`generated project > matches the file list and each generated file snapshot > src/infrastructure/http/routes/index.ts 1`] = `
+exports[`generated project > generates, snapshots and installs the project > src/infrastructure/http/routes/index.ts 1`] = `
 "import "./health";
 "
 `;
 
-exports[`generated project > matches the file list and each generated file snapshot > src/infrastructure/providers/index.ts 1`] = `
-"export {};
+exports[`generated project > generates, snapshots and installs the project > src/infrastructure/providers/envs.ts 1`] = `
+"import * as DSCommon from "@duplojs/server/common";
+import * as DDataStructure from "@duplojs/lang/dataStructure";
+import * as DPath from "@duplojs/lang/path";
+
+export const environment = await DSCommon.environmentVariableOrThrow(
+	{
+		HOST: DDataStructure.literal([
+			"localhost",
+			"127.0.0.1",
+			"0.0.0.0",
+			"::1",
+			"::",
+		]),
+		PORT: DDataStructure.number(),
+		ENVIRONMENT: DDataStructure.literal(["DEV", "PROD"]),
+	},
+	{
+		includedEnvironmentFiles: [DPath.declarePath(".env")],
+		override: false,
+		justRead: true,
+	},
+);
 "
 `;
 
-exports[`generated project > matches the file list and each generated file snapshot > src/infrastructure/useCases/index.ts 1`] = `
+exports[`generated project > generates, snapshots and installs the project > src/infrastructure/providers/index.ts 1`] = `
+"export * from "./envs";
+"
+`;
+
+exports[`generated project > generates, snapshots and installs the project > src/infrastructure/useCases/index.ts 1`] = `
 "import * as DInvocation from "@duplojs/lang/invocation";
 import * as UseCases from "@applications/useCases";
 import * as Adapters from "@adapters";
@@ -499,7 +573,7 @@ export const useCases = DInvocation.resolveReaders(
 "
 `;
 
-exports[`generated project > matches the file list and each generated file snapshot > tsconfig.config.json 1`] = `
+exports[`generated project > generates, snapshots and installs the project > tsconfig.config.json 1`] = `
 "{
   "extends": "@duplojs/code-config/tsconfig/base.json",
   "compilerOptions": {
@@ -515,7 +589,7 @@ exports[`generated project > matches the file list and each generated file snaps
 }"
 `;
 
-exports[`generated project > matches the file list and each generated file snapshot > tsconfig.json 1`] = `
+exports[`generated project > generates, snapshots and installs the project > tsconfig.json 1`] = `
 "{
   "extends": "@duplojs/code-config/tsconfig/base.json",
   "compilerOptions": {
