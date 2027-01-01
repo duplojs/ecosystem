@@ -18,6 +18,7 @@ describe("templateEntries", () => {
 
 		expect(paths).toStrictEqual([
 			"package.json",
+			"pnpm-workspace.yaml",
 			"README.md",
 			"tsconfig.json",
 			"oxlint.config.ts",

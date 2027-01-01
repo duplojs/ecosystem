@@ -12,12 +12,19 @@ import { renderTemplateEntries } from "@scripts/render";
 import { templateEntries } from "@scripts/templates";
 import { getVersion } from "@scripts/getVersion";
 import { normalizePackageName } from "@scripts/normalizePackageName";
+import { initializeProject } from "@scripts/initializeProject";
 
 const command = await DSCommand.exec(
 	{
 		displayName: "create-duplojs",
 		description: "Create a TypeScript project with DuploJS",
 		options: [
+			DSCommand.createBooleanOption("skip-install", {
+				description: "Generate files without installing dependencies, skills or agent instructions",
+			}),
+			DSCommand.createBooleanOption("only-install", {
+				description: "Install dependencies, skills and agent instructions without generating files",
+			}),
 			DSCommand.createBooleanOption("force", {
 				description: "Write into a non-empty directory and overwrite files with matching names",
 			}),
@@ -34,6 +41,12 @@ const command = await DSCommand.exec(
 		],
 	},
 	async({ args, options }) => {
+		if (options["skip-install"] && options["only-install"]) {
+			DCommon.print("Options --skip-install and --only-install cannot be used together.", "error");
+			DSCommon.exitProcess(1);
+			return;
+		}
+
 		const currentWorkDirectory = DCommon.pipe(
 			DSCommon.getCurrentWorkDirectory(),
 			DEither.unwrapRight,
@@ -52,6 +65,17 @@ const command = await DSCommand.exec(
 				?? DPath.declarePath("duplojs-project"),
 			],
 		);
+
+		if (options["only-install"]) {
+			const result = initializeProject(projectDirectory);
+
+			if (DEither.isLeft(result)) {
+				DCommon.print(result, "error");
+				DSCommon.exitProcess(1);
+			}
+
+			return;
+		}
 
 		const projectName = DCommon.pipe(
 			DEither.rightPipe(
@@ -80,34 +104,58 @@ const command = await DSCommand.exec(
 			return;
 		}
 
-		const result = await DEither.rightAsyncPipe(
-			DSFile.makeDirectory(
-				projectDirectory,
-				{ recursive: true },
-			),
-			() => options.force
-				? DEither.ok()
-				: DEither.rightAsyncPipe(
-					DSFile.readDirectory(projectDirectory),
-					(entries) => DArray.lengthEqual(entries, 0)
-						? DEither.ok()
-						: DEither.left("project-directory-not-empty", projectDirectory),
-				),
-			() => renderTemplateEntries(
-				projectDirectory,
-				templateEntries({
-					projectName,
-					packageVersion,
-				}),
-			),
+		const directoryCreation = await DSFile.makeDirectory(
+			projectDirectory,
+			{ recursive: true },
 		);
 
-		if (DEither.isLeft(result)) {
-			const message = DEither.hasInformation(result, "project-directory-not-empty")
-				? `Directory "${DEither.unwrapLeft(result)}" is not empty. Use --force to write into it.`
-				: result;
+		if (DEither.isLeft(directoryCreation)) {
+			DCommon.print(directoryCreation, "error");
+			DSCommon.exitProcess(1);
+			return;
+		}
 
-			DCommon.print(message, "error");
+		if (!options.force) {
+			const entries = await DCommon.asyncPipe(
+				DSFile.readDirectory(projectDirectory),
+				DEither.unwrapRight,
+			);
+
+			if (DEither.isLeft(entries)) {
+				DCommon.print(entries, "error");
+				DSCommon.exitProcess(1);
+				return;
+			}
+
+			if (!DArray.lengthEqual(entries, 0)) {
+				DCommon.print(`Directory "${projectDirectory}" is not empty. Use --force to write into it.`, "error");
+				DSCommon.exitProcess(1);
+				return;
+			}
+		}
+
+		const rendering = await renderTemplateEntries(
+			projectDirectory,
+			templateEntries({
+				projectName,
+				packageVersion,
+			}),
+		);
+
+		if (DEither.isLeft(rendering)) {
+			DCommon.print(rendering, "error");
+			DSCommon.exitProcess(1);
+			return;
+		}
+
+		if (options["skip-install"]) {
+			return;
+		}
+
+		const initialization = initializeProject(projectDirectory);
+
+		if (DEither.isLeft(initialization)) {
+			DCommon.print(initialization, "error");
 			DSCommon.exitProcess(1);
 		}
 	},

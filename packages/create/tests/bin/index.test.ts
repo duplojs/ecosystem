@@ -1,7 +1,10 @@
+import * as ChildProcess from "node:child_process";
 import * as DPath from "@duplojs/lang/path";
 import * as DEither from "@duplojs/lang/either";
 import * as DSFile from "@duplojs/server/file";
 import * as Server from "@duplojs/server";
+
+vi.mock("node:child_process", () => ({ execSync: vi.fn() }));
 
 describe("CLI entrypoint", () => {
 	let server = Server;
@@ -15,6 +18,7 @@ describe("CLI entrypoint", () => {
 	beforeEach(async() => {
 		vi.resetModules();
 		vi.clearAllMocks();
+		vi.mocked(ChildProcess.execSync).mockReset();
 		server = await import("@duplojs/server");
 		server.setEnvironment("TEST");
 		server.TESTImplementation.set("exitProcess", exitProcess);
@@ -81,11 +85,26 @@ describe("CLI entrypoint", () => {
 
 		expect(makeDirectory).toHaveBeenCalledExactlyOnceWith(directory, { recursive: true });
 		expect(readDirectory).toHaveBeenCalledExactlyOnceWith(directory);
-		expect(writeTextFile).toHaveBeenCalledTimes(23);
+		expect(writeTextFile).toHaveBeenCalledTimes(24);
+		expect(writeTextFile).toHaveBeenCalledWith(`${directory}/pnpm-workspace.yaml`, "nodeLinker: hoisted\nallowBuilds:\n  esbuild: true\n");
 		expect(writeTextFile).toHaveBeenCalledWith(`${directory}/src/index.ts`, "export * from \"./business\";\nexport * from \"./infrastructure\";\n");
 		expect(writeTextFile).toHaveBeenCalledWith(`${directory}/src/business/domains/entities/index.ts`, "export {};\n");
 		expect(writeTextFile).toHaveBeenCalledWith(`${directory}/package.json`, expect.stringContaining(`"name": "${name}"`));
 		expect(writeTextFile).toHaveBeenCalledWith(`${directory}/package.json`, expect.stringContaining("\"@duplojs/lang\": \"1.2.3\""));
+		expect(ChildProcess.execSync).toHaveBeenCalledTimes(3);
+		expect(ChildProcess.execSync).toHaveBeenNthCalledWith(1, "pnpm install", {
+			cwd: directory,
+			stdio: "inherit",
+		});
+		expect(ChildProcess.execSync).toHaveBeenNthCalledWith(2, "pnpm exec duplojs-agents-kit skills install", {
+			cwd: directory,
+			stdio: "inherit",
+		});
+		expect(ChildProcess.execSync).toHaveBeenNthCalledWith(3, "pnpm exec duplojs-agents-kit setup", {
+			cwd: directory,
+			stdio: "inherit",
+		});
+		expect(writeTextFile).toHaveBeenCalledBefore(vi.mocked(ChildProcess.execSync));
 		expect(exitProcess).not.toHaveBeenCalled();
 	});
 
@@ -204,7 +223,7 @@ describe("CLI entrypoint", () => {
 
 		expect(makeDirectory).toHaveBeenCalledExactlyOnceWith("/workspace/my-project", { recursive: true });
 		expect(readDirectory).not.toHaveBeenCalled();
-		expect(writeTextFile).toHaveBeenCalledTimes(23);
+		expect(writeTextFile).toHaveBeenCalledTimes(24);
 		expect(exitProcess).not.toHaveBeenCalled();
 		expect(error).not.toHaveBeenCalled();
 	});
@@ -220,6 +239,110 @@ describe("CLI entrypoint", () => {
 		expect(error).toHaveBeenCalledExactlyOnceWith(failure);
 		expect(exitProcess).toHaveBeenCalledExactlyOnceWith(1);
 		expect(failingWrite).toHaveBeenCalledOnce();
+		expect(ChildProcess.execSync).not.toHaveBeenCalled();
+	});
+
+	it("generates all files without initializing when --skip-install is supplied", async() => {
+		server.TESTImplementation.set("getProcessArguments", () => ["my-project", "--skip-install"]);
+
+		await import("@scripts/bin");
+
+		expect(writeTextFile).toHaveBeenCalledTimes(24);
+		expect(ChildProcess.execSync).not.toHaveBeenCalled();
+		expect(exitProcess).not.toHaveBeenCalled();
+	});
+
+	it.each([
+		{
+			args: ["my-project", "--only-install"],
+			directory: "/workspace/my-project",
+		},
+		{
+			args: ["--only-install"],
+			directory: "/workspace/duplojs-project",
+		},
+		{
+			args: [".", "--only-install"],
+			directory: "/workspace",
+		},
+		{
+			args: ["!!!", "--only-install", "--force"],
+			directory: "/workspace/!!!",
+		},
+	])("initializes $directory without generating or inspecting files", async({ args, directory }) => {
+		server.TESTImplementation.set("getProcessArguments", () => args);
+
+		await import("@scripts/bin");
+
+		expect(readJsonFile).not.toHaveBeenCalled();
+		expect(makeDirectory).not.toHaveBeenCalled();
+		expect(readDirectory).not.toHaveBeenCalled();
+		expect(ensureDirectory).not.toHaveBeenCalled();
+		expect(writeTextFile).not.toHaveBeenCalled();
+		expect(ChildProcess.execSync).toHaveBeenCalledTimes(3);
+		expect(ChildProcess.execSync).toHaveBeenNthCalledWith(1, "pnpm install", {
+			cwd: directory,
+			stdio: "inherit",
+		});
+		expect(ChildProcess.execSync).toHaveBeenNthCalledWith(2, "pnpm exec duplojs-agents-kit skills install", {
+			cwd: directory,
+			stdio: "inherit",
+		});
+		expect(ChildProcess.execSync).toHaveBeenNthCalledWith(3, "pnpm exec duplojs-agents-kit setup", {
+			cwd: directory,
+			stdio: "inherit",
+		});
+		expect(exitProcess).not.toHaveBeenCalled();
+	});
+
+	it("rejects --skip-install combined with --only-install before doing any work", async() => {
+		server.TESTImplementation.set("getProcessArguments", () => ["my-project", "--skip-install", "--only-install"]);
+		const error = vi.spyOn(console, "error").mockImplementation(() => {});
+
+		await import("@scripts/bin");
+
+		expect(error).toHaveBeenCalledExactlyOnceWith("Options --skip-install and --only-install cannot be used together.");
+		expect(exitProcess).toHaveBeenCalledExactlyOnceWith(1);
+		expect(makeDirectory).not.toHaveBeenCalled();
+		expect(writeTextFile).not.toHaveBeenCalled();
+		expect(ChildProcess.execSync).not.toHaveBeenCalled();
+	});
+
+	it("reports an initialization failure in --only-install mode without writing files", async() => {
+		server.TESTImplementation.set("getProcessArguments", () => ["my-project", "--only-install"]);
+		const cause = new Error("pnpm install failed");
+		vi.mocked(ChildProcess.execSync).mockImplementationOnce(() => {
+			throw cause;
+		});
+		const error = vi.spyOn(console, "error").mockImplementation(() => {});
+
+		await import("@scripts/bin");
+
+		expect(error).toHaveBeenCalledExactlyOnceWith(DEither.left("project-initialization-error", {
+			command: "pnpm install",
+			cause,
+		}));
+		expect(exitProcess).toHaveBeenCalledExactlyOnceWith(1);
+		expect(writeTextFile).not.toHaveBeenCalled();
+		expect(ChildProcess.execSync).toHaveBeenCalledOnce();
+	});
+
+	it("reports an initialization failure after rendering the project", async() => {
+		const cause = new Error("pnpm install failed");
+		vi.mocked(ChildProcess.execSync).mockImplementationOnce(() => {
+			throw cause;
+		});
+		const error = vi.spyOn(console, "error").mockImplementation(() => {});
+
+		await import("@scripts/bin");
+
+		expect(writeTextFile).toHaveBeenCalledTimes(24);
+		expect(error).toHaveBeenCalledExactlyOnceWith(DEither.left("project-initialization-error", {
+			command: "pnpm install",
+			cause,
+		}));
+		expect(exitProcess).toHaveBeenCalledExactlyOnceWith(1);
+		expect(ChildProcess.execSync).toHaveBeenCalledOnce();
 	});
 
 	it("prints help without generating a project", async() => {
@@ -230,6 +353,8 @@ describe("CLI entrypoint", () => {
 
 		expect(log).toHaveBeenCalled();
 		expect(log).toHaveBeenCalledWith(expect.stringContaining("force"));
+		expect(log).toHaveBeenCalledWith(expect.stringContaining("skip-install"));
+		expect(log).toHaveBeenCalledWith(expect.stringContaining("only-install"));
 		expect(readJsonFile).not.toHaveBeenCalled();
 		expect(makeDirectory).not.toHaveBeenCalled();
 		expect(writeTextFile).not.toHaveBeenCalled();

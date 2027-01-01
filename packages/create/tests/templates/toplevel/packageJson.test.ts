@@ -20,7 +20,15 @@ describe("packageJsonTemplate", () => {
 			name: "my-project",
 			private: true,
 			type: "module",
+			packageManager: "pnpm@12.3.4",
+			devEngines: {
+				packageManager: {
+					name: "pnpm",
+					onFail: "error",
+				},
+			},
 			scripts: {
+				start: "tsx src/index.ts",
 				"test:types": "tsc -p tsconfig.json",
 				"test:lint": "duplojs-oxlint --quiet --config oxlint.config.ts",
 			},
@@ -28,6 +36,7 @@ describe("packageJsonTemplate", () => {
 			devDependencies: {
 				"@duplojs/agents-kit": version,
 				"@duplojs/code-config": version,
+				tsx: "4.23.18",
 				typescript: "6.0.3",
 			},
 		});

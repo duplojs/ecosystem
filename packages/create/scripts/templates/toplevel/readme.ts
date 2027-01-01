@@ -8,6 +8,8 @@ export function readmeTemplate(
 	const content = `# ${projectName}
 
 TypeScript project built with DuploJS.
+
+Run the project with \`pnpm start\`.
 `;
 
 	return {

@@ -4,6 +4,8 @@ exports[`generated project > matches the file list and each generated file snaps
 "# output
 
 TypeScript project built with DuploJS.
+
+Run the project with \`pnpm start\`.
 "
 `;
 
@@ -12,6 +14,7 @@ exports[`generated project > matches the file list and each generated file snaps
   "README.md",
   "oxlint.config.ts",
   "package.json",
+  "pnpm-workspace.yaml",
   "src/business/applications/index.ts",
   "src/business/applications/ports/index.ts",
   "src/business/applications/useCases/index.ts",
@@ -55,7 +58,15 @@ exports[`generated project > matches the file list and each generated file snaps
   "name": "output",
   "private": true,
   "type": "module",
+  "packageManager": "pnpm@12.3.4",
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "onFail": "error"
+    }
+  },
   "scripts": {
+    "start": "tsx src/index.ts",
     "test:types": "tsc -p tsconfig.json",
     "test:lint": "duplojs-oxlint --quiet --config oxlint.config.ts"
   },
@@ -65,9 +76,17 @@ exports[`generated project > matches the file list and each generated file snaps
   "devDependencies": {
     "@duplojs/agents-kit": "0.0.0",
     "@duplojs/code-config": "0.0.0",
+    "tsx": "4.23.18",
     "typescript": "6.0.3"
   }
 }"
+`;
+
+exports[`generated project > matches the file list and each generated file snapshot > pnpm-workspace.yaml 1`] = `
+"nodeLinker: hoisted
+allowBuilds:
+  esbuild: true
+"
 `;
 
 exports[`generated project > matches the file list and each generated file snapshot > src/business/applications/index.ts 1`] = `
