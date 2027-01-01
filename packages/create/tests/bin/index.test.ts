@@ -85,9 +85,9 @@ describe("CLI entrypoint", () => {
 
 		expect(makeDirectory).toHaveBeenCalledExactlyOnceWith(directory, { recursive: true });
 		expect(readDirectory).toHaveBeenCalledExactlyOnceWith(directory);
-		expect(writeTextFile).toHaveBeenCalledTimes(27);
+		expect(writeTextFile).toHaveBeenCalledTimes(31);
 		expect(writeTextFile).toHaveBeenCalledWith(`${directory}/pnpm-workspace.yaml`, "nodeLinker: hoisted\nallowBuilds:\n  esbuild: true\n");
-		expect(writeTextFile).toHaveBeenCalledWith(`${directory}/src/index.ts`, "export * from \"./business\";\nexport * from \"./infrastructure\";\n");
+		expect(writeTextFile).toHaveBeenCalledWith(`${directory}/src/infrastructure/http/main.ts`, expect.stringContaining("const server = await createHttpServer(hub,"));
 		expect(writeTextFile).toHaveBeenCalledWith(`${directory}/src/business/domains/entities/index.ts`, "export {};\n");
 		expect(writeTextFile).toHaveBeenCalledWith(`${directory}/package.json`, expect.stringContaining(`"name": "${name}"`));
 		expect(writeTextFile).toHaveBeenCalledWith(`${directory}/package.json`, expect.stringContaining("\"@duplojs/lang\": \"1.2.3\""));
@@ -223,7 +223,7 @@ describe("CLI entrypoint", () => {
 
 		expect(makeDirectory).toHaveBeenCalledExactlyOnceWith("/workspace/my-project", { recursive: true });
 		expect(readDirectory).not.toHaveBeenCalled();
-		expect(writeTextFile).toHaveBeenCalledTimes(27);
+		expect(writeTextFile).toHaveBeenCalledTimes(31);
 		expect(exitProcess).not.toHaveBeenCalled();
 		expect(error).not.toHaveBeenCalled();
 	});
@@ -247,7 +247,7 @@ describe("CLI entrypoint", () => {
 
 		await import("@scripts/bin");
 
-		expect(writeTextFile).toHaveBeenCalledTimes(27);
+		expect(writeTextFile).toHaveBeenCalledTimes(31);
 		expect(ChildProcess.execSync).not.toHaveBeenCalled();
 		expect(exitProcess).not.toHaveBeenCalled();
 	});
@@ -336,7 +336,7 @@ describe("CLI entrypoint", () => {
 
 		await import("@scripts/bin");
 
-		expect(writeTextFile).toHaveBeenCalledTimes(27);
+		expect(writeTextFile).toHaveBeenCalledTimes(31);
 		expect(error).toHaveBeenCalledExactlyOnceWith(DEither.left("project-initialization-error", {
 			command: "pnpm install",
 			cause,

@@ -1,12 +1,13 @@
 import { type TemplateEntry } from "@scripts/render";
-import { infrastructureHttpRoutesTemplate } from "./routes";
+import { infrastructureHttpRoutesTemplate, infrastructureHttpHealthTemplate } from "./routes";
 import { infrastructureHttpCheckersTemplate } from "./checkers";
-import { infrastructureHttpTemplate } from "./indexTemplate";
+import { infrastructureHttpMainTemplate } from "./main";
 
 export function infrastructureHttpEntries(): readonly TemplateEntry[] {
 	return [
 		infrastructureHttpRoutesTemplate(),
+		infrastructureHttpHealthTemplate(),
 		infrastructureHttpCheckersTemplate(),
-		infrastructureHttpTemplate(),
+		infrastructureHttpMainTemplate(),
 	];
 }

@@ -12,8 +12,9 @@ describe("infrastructureHttpEntries", () => {
 
 		expect(paths).toStrictEqual([
 			"src/infrastructure/http/routes/index.ts",
+			"src/infrastructure/http/routes/health.ts",
 			"src/infrastructure/http/checkers/index.ts",
-			"src/infrastructure/http/index.ts",
+			"src/infrastructure/http/main.ts",
 		]);
 	});
 });

@@ -6,7 +6,7 @@ describe("infrastructureHttpRoutesTemplate", () => {
 
 		expect(result).toStrictEqual({
 			path: "src/infrastructure/http/routes/index.ts",
-			content: "export {};\n",
+			content: "import \"./health\";\n",
 		});
 	});
 });

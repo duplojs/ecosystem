@@ -10,7 +10,7 @@ import * as DSPath from "@duplojs/server/path";
 
 const integrationDirectory = DSPath.createAbsoluteOrThrow(import.meta.dirname);
 const outputDirectory = DPath.resolveFrom(integrationDirectory, [DPath.declarePath("output")]);
-const entrypoint = DPath.resolveFrom(outputDirectory, [DPath.declarePath("src/index.ts")]);
+const entrypoint = DPath.resolveFrom(outputDirectory, [DPath.declarePath("src/infrastructure/http/main.ts")]);
 const sourceDirectory = DPath.resolveFrom(outputDirectory, [DPath.declarePath("src")]);
 const workspaceFile = DPath.resolveFrom(outputDirectory, [DPath.declarePath("pnpm-workspace.yaml")]);
 
@@ -54,7 +54,27 @@ function runOutputCommand(args: readonly string[], timeout = 30_000) {
 	});
 }
 
-async function runProjectCommand(command: "start" | "test:types" | "test:lint") {
+function checkConsumerTypes(path: string) {
+	return runOutputCommand([
+		"exec",
+		"tsc",
+		"--ignoreConfig",
+		"--noEmit",
+		"--strict",
+		"--skipLibCheck",
+		"--types",
+		"node",
+		"--target",
+		"ESNext",
+		"--module",
+		"ESNext",
+		"--moduleResolution",
+		"Bundler",
+		path,
+	]);
+}
+
+async function runProjectCommand(command: "test:types" | "test:lint" | "build:sdk") {
 	const files = await DCommon.asyncPipe(
 		DSFile.readDirectory(sourceDirectory, {
 			recursive: true,
@@ -74,6 +94,7 @@ async function runProjectCommand(command: "start" | "test:types" | "test:lint") 
 			"--no-ignore",
 			"oxlint.config.ts",
 			"commitlint.config.ts",
+			"rolldown.sdk.config.ts",
 			...lintPaths,
 		]
 		: ["run", command];
@@ -192,8 +213,10 @@ describe("generated project", () => {
 			await DCommon.asyncPipe(
 				DSFile.appendTextFile(workspaceFile, `
 overrides:
+  "@duplojs/http": "file:../../../http"
   "@duplojs/lang": "file:../../../lang"
   "@duplojs/server": "file:../../../server"
+  "@duplojs/tools": "file:../../../tools"
   "@duplojs/agents-kit": "file:../../../agents-kit"
   "@duplojs/code-config": "file:../../../code-config"
 `),
@@ -283,11 +306,234 @@ overrides:
 			expect(instructions).toContain("@duplojs/agents-kit/docs/concepts.llms.md");
 		});
 
-		it.each(["start", "test:types", "test:lint"] as const)("passes the generated %s command", async(command) => {
+		it.each(["test:types", "test:lint"] as const)("passes the generated %s command", async(command) => {
 			const result = await runProjectCommand(command);
 
 			expect(result.error).toBeUndefined();
 			expect(result.status, result.stdout + result.stderr).toBe(0);
+		}, 30_000);
+
+		it("starts the HTTP entrypoint and serves the health route", () => {
+			const result = runOutputCommand(["exec", "tsx", "--eval", `
+void import("./src/infrastructure/http/main.ts").then(async() => {
+	const response = await fetch("http://localhost:3000/health");
+	console.log(JSON.stringify({
+		status: response.status,
+		information: response.headers.get("information"),
+		body: await response.text(),
+	}));
+	process.exit(0);
+});
+`]);
+
+			expect(result.error).toBeUndefined();
+			expect(result.status, result.stdout + result.stderr).toBe(0);
+			expect(JSON.parse(result.stdout)).toStrictEqual({
+				status: 200,
+				information: "health",
+				body: "OK",
+			});
+		});
+
+		it("generates usable HTTP contracts with the SDK configuration", async() => {
+			const result = await runProjectCommand("build:sdk");
+
+			expect(result.error).toBeUndefined();
+			expect(result.status, result.stdout + result.stderr).toBe(0);
+
+			const contractsPath = DPath.resolveFrom(outputDirectory, [DPath.declarePath("dist/sdk/routes/routes.d.ts")]);
+			const contracts = await DCommon.asyncPipe(
+				DSFile.readTextFile(contractsPath),
+				DEither.unwrapByInformationOrThrow("file-system-read-text-file"),
+			);
+
+			expect(contracts).toContain("/health");
+			expect(contracts).toContain("GET");
+			expect(contracts).toContain("export type Routes =");
+			expect(contracts).not.toContain("Routes = never");
+
+			const consumerPath = DPath.resolveFrom(outputDirectory, [DPath.declarePath("route-contract.test.ts")]);
+
+			try {
+				await DCommon.asyncPipe(
+					DSFile.writeTextFile(consumerPath, `import { createHttpClient } from "@duplojs/http/client";
+import type { Routes } from "./dist/sdk/routes/routes";
+
+const client = createHttpClient<Routes>({ baseUrl: "http://localhost:3000" });
+client.get("/health");
+// @ts-expect-error only declared routes are available
+client.get("/unknown");
+`),
+					DEither.unwrapByInformationOrThrow("file-system-write-text-file"),
+				);
+				const consumer = checkConsumerTypes("route-contract.test.ts");
+
+				expect(consumer.error).toBeUndefined();
+				expect(consumer.status, consumer.stdout + consumer.stderr).toBe(0);
+			} finally {
+				await DCommon.asyncPipe(
+					DSFile.remove(consumerPath),
+					DEither.unwrapByInformationOrThrow("file-system-remove"),
+				);
+			}
+		}, 60_000);
+
+		it("exports selected backend values, utilities and types as client slices", async() => {
+			const selectedPath = DPath.resolveFrom(outputDirectory, [DPath.declarePath("src/business/domains/types/sdkFixture.ts")]);
+			const unselectedPath = DPath.resolveFrom(outputDirectory, [DPath.declarePath("src/business/domains/repositories/sdkFixture.ts")]);
+			const consumerPath = DPath.resolveFrom(outputDirectory, [DPath.declarePath("sdk-slices.test.ts")]);
+
+			try {
+				await DCommon.asyncPipe(
+					DSFile.writeTextFile(selectedPath, `export const selectedValue = "shared";
+export interface SharedValue { value: string; }
+export function formatLabel(input: SharedValue) {
+	return "shared:" + input.value;
+}
+`),
+					DEither.unwrapByInformationOrThrow("file-system-write-text-file"),
+				);
+				await DCommon.asyncPipe(
+					DSFile.writeTextFile(unselectedPath, "export const serverOnlyValue = \"server-only\";\n"),
+					DEither.unwrapByInformationOrThrow("file-system-write-text-file"),
+				);
+
+				const build = await runProjectCommand("build:sdk");
+
+				expect(build.error).toBeUndefined();
+				expect(build.status, build.stdout + build.stderr).toBe(0);
+
+				const runtime = runOutputCommand(["exec", "node", "--input-type=module", "--eval", `
+import { Domains } from "./dist/sdk/slices/index.js";
+console.log(JSON.stringify({
+	value: Domains.selectedValue,
+	label: Domains.formatLabel({ value: "client" }),
+	serverOnly: "serverOnlyValue" in Domains,
+}));
+`]);
+
+				expect(runtime.error).toBeUndefined();
+				expect(runtime.status, runtime.stdout + runtime.stderr).toBe(0);
+				expect(JSON.parse(runtime.stdout)).toStrictEqual({
+					value: "shared",
+					label: "shared:client",
+					serverOnly: false,
+				});
+
+				await DCommon.asyncPipe(
+					DSFile.writeTextFile(consumerPath, `import { Domains } from "./dist/sdk/slices/index.js";
+
+const input: Domains.SharedValue = { value: "client" };
+const label: string = Domains.formatLabel(input);
+const value: "shared" = Domains.selectedValue;
+// @ts-expect-error repository exports were not selected for clients
+Domains.serverOnlyValue;
+`),
+					DEither.unwrapByInformationOrThrow("file-system-write-text-file"),
+				);
+				const consumer = checkConsumerTypes("sdk-slices.test.ts");
+
+				expect(consumer.error).toBeUndefined();
+				expect(consumer.status, consumer.stdout + consumer.stderr).toBe(0);
+			} finally {
+				for (const path of [selectedPath, unselectedPath, consumerPath]) {
+					await DCommon.asyncPipe(
+						DSFile.remove(path),
+						DEither.unwrapByInformationOrThrow("file-system-remove"),
+					);
+				}
+			}
+		}, 60_000);
+
+		it.each([
+			{
+				layer: "domain",
+				project: "src/business/domains/tsconfig.json",
+				source: "src/business/domains/overrideFixture.ts",
+				downstream: "src/business/applications/overrideFixture.ts",
+				module: "../domains/overrideFixture",
+			},
+			{
+				layer: "application",
+				project: "src/business/applications/tsconfig.json",
+				source: "src/business/applications/overrideFixture.ts",
+				downstream: "src/infrastructure/overrideFixture.ts",
+				module: "../business/applications/overrideFixture",
+			},
+		] as const)("keeps downstream overrides out of the local $layer context", async({ project, source, downstream, module }) => {
+			const sourcePath = DPath.resolveFrom(outputDirectory, [DPath.declarePath(source)]);
+			const downstreamPath = DPath.resolveFrom(outputDirectory, [DPath.declarePath(downstream)]);
+
+			try {
+				await DCommon.asyncPipe(
+					DSFile.writeTextFile(sourcePath, `export interface Override {}
+export type Layer = Override extends { layer: infer Value } ? Value : "local";
+export const localLayer: Layer = "local";
+`),
+					DEither.unwrapByInformationOrThrow("file-system-write-text-file"),
+				);
+				await DCommon.asyncPipe(
+					DSFile.writeTextFile(downstreamPath, `import "${module}";
+declare module "${module}" {
+	interface Override { layer: "downstream"; }
+}
+`),
+					DEither.unwrapByInformationOrThrow("file-system-write-text-file"),
+				);
+
+				const local = runOutputCommand(["exec", "tsc", "-p", project]);
+
+				expect(local.error).toBeUndefined();
+				expect(local.status, local.stdout + local.stderr).toBe(0);
+
+				const global = await runProjectCommand("test:types");
+
+				expect(global.error).toBeUndefined();
+				expect(global.status).toBeGreaterThan(0);
+				expect(global.stdout + global.stderr).toContain("TS2322");
+			} finally {
+				await DCommon.asyncPipe(
+					DSFile.remove(sourcePath),
+					DEither.unwrapByInformationOrThrow("file-system-remove"),
+				);
+				await DCommon.asyncPipe(
+					DSFile.remove(downstreamPath),
+					DEither.unwrapByInformationOrThrow("file-system-remove"),
+				);
+			}
+		}, 30_000);
+
+		it.each([
+			"src/business/domains/types/index.ts",
+			"src/business/applications/ports/index.ts",
+			"src/business/index.ts",
+			"src/infrastructure/adapters/index.ts",
+			"commitlint.config.ts",
+			"oxlint.config.ts",
+			"rolldown.sdk.config.ts",
+		] as const)("detects a type error in the global check for %s", async(relativePath) => {
+			const path = DPath.resolveFrom(outputDirectory, [DPath.declarePath(relativePath)]);
+			const original = await DCommon.asyncPipe(
+				DSFile.readTextFile(path),
+				DEither.unwrapByInformationOrThrow("file-system-read-text-file"),
+			);
+
+			try {
+				await DCommon.asyncPipe(
+					DSFile.appendTextFile(path, "\nexport const invalidValue: string = 42;\n"),
+					DEither.unwrapByInformationOrThrow("file-system-append-text-file"),
+				);
+				const result = await runProjectCommand("test:types");
+
+				expect(result.error).toBeUndefined();
+				expect(result.status).toBeGreaterThan(0);
+				expect(result.stdout + result.stderr).toContain("TS2322");
+			} finally {
+				await DCommon.asyncPipe(
+					DSFile.writeTextFile(path, original),
+					DEither.unwrapByInformationOrThrow("file-system-write-text-file"),
+				);
+			}
 		}, 30_000);
 
 		it.each([

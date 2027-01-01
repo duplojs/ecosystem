@@ -4,7 +4,6 @@ import { infrastructureCommandsTemplate } from "./commands";
 import { infrastructureProvidersTemplate } from "./providers";
 import { infrastructureUseCasesTemplate } from "./useCases";
 import { infrastructureHttpEntries } from "./http";
-import { infrastructureIndexTemplate } from "./indexTemplate";
 
 export function infrastructureEntries(): readonly TemplateEntry[] {
 	return [
@@ -13,6 +12,5 @@ export function infrastructureEntries(): readonly TemplateEntry[] {
 		infrastructureProvidersTemplate(),
 		infrastructureUseCasesTemplate(),
 		...infrastructureHttpEntries(),
-		infrastructureIndexTemplate(),
 	];
 }

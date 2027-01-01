@@ -2,7 +2,7 @@ import * as DPath from "@duplojs/lang/path";
 import { type TemplateEntry } from "@scripts/render";
 
 export function infrastructureHttpRoutesTemplate(): TemplateEntry {
-	const content = `export {};
+	const content = `import "./health";
 `;
 
 	return {
