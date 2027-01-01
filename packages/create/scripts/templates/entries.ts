@@ -2,12 +2,13 @@ import { type TemplateEntry } from "@scripts/render";
 import { applicationsEntries } from "./applications";
 import { domainsEntries } from "./domains";
 import { infrastructureEntries } from "./infrastructure";
-import { businessTemplate, toplevelEntries, type ToplevelEntriesParams } from "./toplevel";
+import { toplevelEntries, type ToplevelEntriesParams } from "./toplevel";
+import { vscodeEntries } from "./vscode";
 
 export function templateEntries(params: ToplevelEntriesParams): readonly TemplateEntry[] {
 	return [
 		...toplevelEntries(params),
-		businessTemplate(),
+		...vscodeEntries(),
 		...domainsEntries(),
 		...applicationsEntries(),
 		...infrastructureEntries(),

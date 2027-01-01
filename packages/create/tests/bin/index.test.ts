@@ -85,7 +85,10 @@ describe("CLI entrypoint", () => {
 
 		expect(makeDirectory).toHaveBeenCalledExactlyOnceWith(directory, { recursive: true });
 		expect(readDirectory).toHaveBeenCalledExactlyOnceWith(directory);
-		expect(writeTextFile).toHaveBeenCalledTimes(31);
+		expect(writeTextFile).toHaveBeenCalledTimes(33);
+		expect(writeTextFile).toHaveBeenCalledWith(`${directory}/.vscode/extensions.json`, expect.stringContaining("oxc.oxc-vscode"));
+		expect(writeTextFile).toHaveBeenCalledWith(`${directory}/.vscode/settings.json`, expect.stringContaining("oxlint.config.ts"));
+		expect(writeTextFile).toHaveBeenCalledWith(`${directory}/.vscode/snippets.code-snippets`, expect.stringContaining("dentity"));
 		expect(writeTextFile).toHaveBeenCalledWith(`${directory}/pnpm-workspace.yaml`, "nodeLinker: hoisted\nallowBuilds:\n  esbuild: true\n");
 		expect(writeTextFile).toHaveBeenCalledWith(`${directory}/src/infrastructure/http/main.ts`, expect.stringContaining("const server = await createHttpServer(hub,"));
 		expect(writeTextFile).toHaveBeenCalledWith(`${directory}/src/business/domains/entities/index.ts`, "export {};\n");
@@ -223,7 +226,7 @@ describe("CLI entrypoint", () => {
 
 		expect(makeDirectory).toHaveBeenCalledExactlyOnceWith("/workspace/my-project", { recursive: true });
 		expect(readDirectory).not.toHaveBeenCalled();
-		expect(writeTextFile).toHaveBeenCalledTimes(31);
+		expect(writeTextFile).toHaveBeenCalledTimes(33);
 		expect(exitProcess).not.toHaveBeenCalled();
 		expect(error).not.toHaveBeenCalled();
 	});
@@ -247,7 +250,7 @@ describe("CLI entrypoint", () => {
 
 		await import("@scripts/bin");
 
-		expect(writeTextFile).toHaveBeenCalledTimes(31);
+		expect(writeTextFile).toHaveBeenCalledTimes(33);
 		expect(ChildProcess.execSync).not.toHaveBeenCalled();
 		expect(exitProcess).not.toHaveBeenCalled();
 	});
@@ -336,7 +339,7 @@ describe("CLI entrypoint", () => {
 
 		await import("@scripts/bin");
 
-		expect(writeTextFile).toHaveBeenCalledTimes(31);
+		expect(writeTextFile).toHaveBeenCalledTimes(33);
 		expect(error).toHaveBeenCalledExactlyOnceWith(DEither.left("project-initialization-error", {
 			command: "pnpm install",
 			cause,

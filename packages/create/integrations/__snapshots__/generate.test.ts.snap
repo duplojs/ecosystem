@@ -20,12 +20,173 @@ pnpm test:lint
 "
 `;
 
+exports[`generated project > matches the file list and each generated file snapshot > .vscode/extensions.json 1`] = `
+"{
+  "recommendations": [
+    "oxc.oxc-vscode",
+    "TypeScriptTeam.native-preview"
+  ]
+}"
+`;
+
+exports[`generated project > matches the file list and each generated file snapshot > .vscode/settings.json 1`] = `
+"{
+  "editor.tabSize": 4,
+  "editor.insertSpaces": false,
+  "editor.detectIndentation": false,
+  "editor.formatOnSave": false,
+  "editor.codeActionsOnSave": {
+    "source.fixAll.oxc": "always"
+  },
+  "[yaml]": {
+    "editor.tabSize": 2,
+    "editor.insertSpaces": true
+  },
+  "[json]": {
+    "editor.tabSize": 2,
+    "editor.insertSpaces": true
+  },
+  "[jsonc]": {
+    "editor.tabSize": 2,
+    "editor.insertSpaces": true
+  },
+  "js/ts.experimental.useTsgo": true,
+  "js/ts.tsdk.path": "./node_modules/typescript",
+  "js/ts.format.enabled": false,
+  "js/ts.updateImportsOnFileMove.enabled": "prompt",
+  "oxc.enable.oxlint": true,
+  "oxc.enable.oxfmt": false,
+  "oxc.path.oxlint": "./node_modules/.bin/duplojs-oxlint",
+  "oxc.configPath": "oxlint.config.ts",
+  "prettier.enable": false
+}"
+`;
+
+exports[`generated project > matches the file list and each generated file snapshot > .vscode/snippets.code-snippets 1`] = `
+"{
+  "DuploJS entity": {
+    "prefix": "dentity",
+    "scope": "typescript",
+    "body": [
+      "import * as DDataStructure from \\"@duplojs/lang/dataStructure\\";",
+      "import * as DModeling from \\"@duplojs/lang/modeling\\";",
+      "",
+      "export namespace $1 {",
+      "\\tconst namespace = DModeling.createEntityNamespace(\\"$1\\");",
+      "",
+      "\\texport const Id = namespace.createNewType(\\"Id\\", DDataStructure.string(), [DDataStructure.uuid()]);",
+      "\\texport type Id = DDataStructure.StructureValue<typeof Id>;",
+      "",
+      "\\t$0",
+      "",
+      "\\texport const Entity = namespace.createEntity(() => ({",
+      "\\t\\tid: Id,",
+      "\\t}));",
+      "\\texport type Entity = DDataStructure.StructureValue<typeof Entity>;",
+      "}"
+    ],
+    "description": "Initialize an entity file with its namespace, UUID Id, structure and inferred types."
+  },
+  "DuploJS entity NewType": {
+    "prefix": "dnewtype",
+    "scope": "typescript",
+    "body": [
+      "export const $1 = namespace.createNewType(\\"$1\\", $2, [$3]);",
+      "export type $1 = DDataStructure.StructureValue<typeof $1>;",
+      "$0"
+    ],
+    "description": "Declare an exported NewType and its inferred type inside an existing entity namespace."
+  },
+  "DuploJS tagged object": {
+    "prefix": "dtaggedobject",
+    "scope": "typescript",
+    "body": [
+      "export const $1 = namespace.createTaggedObject(\\"$1\\", {",
+      "\\t$0",
+      "});",
+      "export type $1 = DDataStructure.StructureValue<typeof $1>;"
+    ],
+    "description": "Declare an exported tagged object and its inferred type inside an existing entity namespace."
+  },
+  "DuploJS fact": {
+    "prefix": "dfact",
+    "scope": "typescript",
+    "body": [
+      "import * as DModeling from \\"@duplojs/lang/modeling\\";",
+      "",
+      "export interface $1Params {",
+      "\\tid: $2.Id;",
+      "\\t$0",
+      "}",
+      "",
+      "export const $1Fact = DModeling.createFact<",
+      "\\t\\"$1\\",",
+      "\\t$1Params,",
+      "\\ttypeof $2.Entity",
+      ">(\\"$1\\")(",
+      "\\t({ applyFact }) => (params: $1Params) => {",
+      "\\t\\tconst entity = $2.Entity.new(params);",
+      "",
+      "\\t\\treturn applyFact(entity, params);",
+      "\\t},",
+      ");",
+      "export type $1Fact = DModeling.GetFact<typeof $1Fact>;"
+    ],
+    "description": "Initialize an entity creation fact file with imports, typed parameters and the inferred fact type."
+  },
+  "DuploJS aggregate": {
+    "prefix": "daggregate",
+    "scope": "typescript",
+    "body": [
+      "import * as DInvocation from \\"@duplojs/lang/invocation\\";",
+      "",
+      "export const $1 = DInvocation.createWorkflow(",
+      "\\t({ commit, breakIfLeft }) => function *(params: Parameters<typeof $2.run>[0]) {",
+      "\\t\\tconst entity = yield *breakIfLeft($2.run(params));",
+      "",
+      "\\t\\t$0",
+      "",
+      "\\t\\tyield *commit(\\"$3\\", entity);",
+      "",
+      "\\t\\treturn entity;",
+      "\\t},",
+      ");"
+    ],
+    "description": "Initialize an aggregate workflow file that applies a fact, propagates refusals and requests a commit."
+  },
+  "DuploJS use case": {
+    "prefix": "dusecase",
+    "scope": "typescript",
+    "body": [
+      "import * as DInvocation from \\"@duplojs/lang/invocation\\";",
+      "",
+      "export const $1 = DInvocation.createReader(",
+      "\\t{ $3 },",
+      "\\t({ $4 }) => (params: Parameters<typeof $2>[0]) => DInvocation.consumeWorkflow(",
+      "\\t\\t$2(params),",
+      "\\t\\t{",
+      "\\t\\t\\t\\"commit/$5\\": $4.save,",
+      "\\t\\t\\t$0",
+      "\\t\\t},",
+      "\\t),",
+      ");"
+    ],
+    "description": "Initialize a use case file with its aggregate, injected repository port and workflow consumer."
+  }
+}"
+`;
+
 exports[`generated project > matches the file list and each generated file snapshot > README.md 1`] = `
 "# output
 
 TypeScript project built with DuploJS.
 
 Run the project with \`pnpm start\`.
+
+Open the project in VS Code and install the recommended Oxc and TypeScript 7 extensions.
+Workspace settings use the project's TypeScript version and apply Oxlint fixes on save.
+Initialize business files with \`dentity\`, \`dfact\`, \`daggregate\` and \`dusecase\`.
+Inside an entity namespace, use \`dnewtype\` and \`dtaggedobject\` to declare exported NewTypes and tagged objects.
 "
 `;
 
@@ -41,6 +202,9 @@ exports[`generated project > matches the file list and each generated file snaps
   ".gitignore",
   ".husky/commit-msg",
   ".husky/pre-push",
+  ".vscode/extensions.json",
+  ".vscode/settings.json",
+  ".vscode/snippets.code-snippets",
   "README.md",
   "commitlint.config.ts",
   "oxlint.config.ts",
@@ -58,7 +222,6 @@ exports[`generated project > matches the file list and each generated file snaps
   "src/business/domains/repositories/index.ts",
   "src/business/domains/tsconfig.json",
   "src/business/domains/types/index.ts",
-  "src/business/index.ts",
   "src/infrastructure/adapters/index.ts",
   "src/infrastructure/commands/index.ts",
   "src/infrastructure/http/checkers/index.ts",
@@ -215,6 +378,13 @@ exports[`generated project > matches the file list and each generated file snaps
 exports[`generated project > matches the file list and each generated file snapshot > src/business/applications/tsconfig.json 1`] = `
 "{
   "extends": "@duplojs/code-config/tsconfig/base.json",
+  "compilerOptions": {
+    "paths": {
+      "@domains": [
+        "../domains/index.ts"
+      ]
+    }
+  },
   "include": [
     "**/*.ts"
   ]
@@ -269,12 +439,6 @@ exports[`generated project > matches the file list and each generated file snaps
 "
 `;
 
-exports[`generated project > matches the file list and each generated file snapshot > src/business/index.ts 1`] = `
-"export * from "./applications";
-export * from "./domains";
-"
-`;
-
 exports[`generated project > matches the file list and each generated file snapshot > src/infrastructure/adapters/index.ts 1`] = `
 "export {};
 "
@@ -324,7 +488,14 @@ exports[`generated project > matches the file list and each generated file snaps
 `;
 
 exports[`generated project > matches the file list and each generated file snapshot > src/infrastructure/useCases/index.ts 1`] = `
-"export {};
+"import * as DInvocation from "@duplojs/lang/invocation";
+import * as UseCases from "@applications/useCases";
+import * as Adapters from "@adapters";
+
+export const useCases = DInvocation.resolveReaders(
+	UseCases,
+	Adapters,
+);
 "
 `;
 
@@ -350,7 +521,27 @@ exports[`generated project > matches the file list and each generated file snaps
   "compilerOptions": {
     "types": [
       "node"
-    ]
+    ],
+    "paths": {
+      "@domains": [
+        "./src/business/domains/index.ts"
+      ],
+      "@applications": [
+        "./src/business/applications/index.ts"
+      ],
+      "@applications/useCases": [
+        "./src/business/applications/useCases/index.ts"
+      ],
+      "@providers": [
+        "./src/infrastructure/providers/index.ts"
+      ],
+      "@useCases": [
+        "./src/infrastructure/useCases/index.ts"
+      ],
+      "@adapters": [
+        "./src/infrastructure/adapters/index.ts"
+      ]
+    }
   },
   "include": [
     "src/**/*.ts"

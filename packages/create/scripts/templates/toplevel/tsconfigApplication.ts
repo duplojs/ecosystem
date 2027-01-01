@@ -6,6 +6,11 @@ export function tsconfigApplicationTemplate(): TemplateEntry {
 		path: DPath.declarePath("src/business/applications/tsconfig.json"),
 		content: JSON.stringify({
 			extends: "@duplojs/code-config/tsconfig/base.json",
+			compilerOptions: {
+				paths: {
+					"@domains": ["../domains/index.ts"],
+				},
+			},
 			include: ["**/*.ts"],
 		}, null, 2),
 	};

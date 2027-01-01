@@ -9,7 +9,7 @@ describe("readmeTemplate", () => {
 
 		expect(result).toStrictEqual({
 			path: "README.md",
-			content: `# ${name}\n\nTypeScript project built with DuploJS.\n\nRun the project with \`pnpm start\`.\n`,
+			content: `# ${name}\n\nTypeScript project built with DuploJS.\n\nRun the project with \`pnpm start\`.\n\nOpen the project in VS Code and install the recommended Oxc and TypeScript 7 extensions.\nWorkspace settings use the project's TypeScript version and apply Oxlint fixes on save.\nInitialize business files with \`dentity\`, \`dfact\`, \`daggregate\` and \`dusecase\`.\nInside an entity namespace, use \`dnewtype\` and \`dtaggedobject\` to declare exported NewTypes and tagged objects.\n`,
 		});
 	});
 });
